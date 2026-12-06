@@ -262,6 +262,7 @@ footer a:hover { color: var(--text); }
 .js .gf-bar { display: flex; }
 .gf-seg { display: inline-flex; padding: 3px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--line-hi); }
 .gf-seg button { font: inherit; font-size: 14px; line-height: 21px; height: 30px; padding: 0 12px; border: 0; border-radius: 999px; background: none; color: var(--text-muted); cursor: pointer; }
+.gf-seg[hidden] { display: none; }
 .gf-seg button:hover { color: var(--text); }
 .gf-seg button[aria-pressed="true"] { background: var(--text); color: var(--bg); }
 .gf-find { position: relative; flex: 0 1 300px; min-width: 200px; }
@@ -285,6 +286,8 @@ footer a:hover { color: var(--text); }
 .gf-q { color: var(--text-muted); } .gf-rest { color: var(--text-dim); }
 .gf-frame { position: relative; border-radius: 6px; }
 .js .gf-frame { height: clamp(468px, 40vw, 642px); touch-action: pan-y; cursor: crosshair; -webkit-tap-highlight-color: transparent; }
+/* the scale hangs in the page margin, so the plot's left edge is the text's left edge (46px = the chart's own left margin, gf-chart.js) */
+@media (min-width: 768px) { .js .gf-frame { margin-left: -46px; } }   /* from 768px the page margin is 54px or more; below that "#2,000" would touch the window's edge */
 .gf-frame:focus-visible { outline: 2px solid var(--signal-text); outline-offset: 6px; }
 .gf-frame svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; overflow: visible; }
 .gf-labs { pointer-events: none; }
@@ -299,9 +302,22 @@ footer a:hover { color: var(--text); }
 .gf-mark { stroke: var(--text-dim); stroke-width: 1; stroke-dasharray: 2 3; }
 .gf svg .gf-markt { font-size: 11px; }
 .gf-ln { fill: none; stroke: var(--text); stroke-opacity: .14; stroke-width: 1; stroke-linejoin: round; stroke-linecap: round; }
-.gf-ln.o { stroke-dasharray: 4 3; stroke-linecap: butt; }
+/* families with an optical-size axis: a soft glow in place of the old dashes, on a checkbox (.gf-oz on the figure) */
+.gf:not(.gf-oz) .gf-ln.o { stroke-dasharray: 4 3; stroke-linecap: butt; }   /* box off: the dashes come back */
+.gf-oz .gf-ln.o { stroke-opacity: var(--gf-oz-op, .55); filter: drop-shadow(0 0 var(--gf-glow-r, 3.5px) rgb(255 255 255 / var(--gf-glow, .65))); }
+.gf-oz .gf-ln.gf-pin.o, .gf-oz .gf-field.dim ~ .gf-pins .gf-ln.gf-pin.o { stroke-opacity: 1; /* a colored halo is far dimmer than a white one, so the pinned glow stacks up to three: --gf-glow-pin runs 0 to 3 */
+  filter: drop-shadow(0 0 var(--gf-glow-r, 3.5px) color-mix(in srgb, currentColor calc(clamp(0, var(--gf-glow-pin, 1.55) - 0, 1) * 100%), transparent)) drop-shadow(0 0 var(--gf-glow-r, 3.5px) color-mix(in srgb, currentColor calc(clamp(0, var(--gf-glow-pin, 1.55) - 1, 1) * 100%), transparent)) drop-shadow(0 0 var(--gf-glow-r, 3.5px) color-mix(in srgb, currentColor calc(clamp(0, var(--gf-glow-pin, 1.55) - 2, 1) * 100%), transparent)); }
+.gf-oz .gf-field.dim .gf-ln.o { stroke-opacity: .3; }
+@media (prefers-color-scheme: light) { .gf-oz .gf-ln.o { stroke-opacity: .6; filter: drop-shadow(0 0 3px rgb(0 0 0 / .35)); } }
+.gf-check { display: inline-flex; align-items: center; gap: 9px; min-height: 36px; font-size: 14px; line-height: 21px; color: var(--text-muted); cursor: pointer; }
+.gf-check input { width: 15px; height: 15px; margin: 0; accent-color: var(--text); }
 .gf-ln.gf-pin { stroke-opacity: 1; stroke-width: 1.5; }
 .gf-ln.gf-ro { stroke: var(--signal-text); stroke-opacity: 1; stroke-width: 3; }
+.gf-under { visibility: hidden; }   /* the rolled-over family's own line, hidden under the acid one */
+.gf-roend { fill: var(--signal); }
+.gf-ln.gf-ants { stroke-dasharray: 5 3; stroke-linecap: butt; animation: gf-ants .5s linear infinite; }
+@keyframes gf-ants { to { stroke-dashoffset: -8; } }
+@media (prefers-reduced-motion: reduce) { .gf-ln.gf-ants { animation: none; } }
 .gf-obs { stroke: none; }
 .gf-field { transition: opacity .24s cubic-bezier(.2,.7,.2,1); }
 .gf-field.dim { opacity: .45; }
@@ -322,6 +338,9 @@ footer a:hover { color: var(--text); }
   background: url("../assets/about-ring/hdr-acid-dark-500.avif") 0 0 / 100% 100%; dynamic-range-limit: no-limit;
   -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
 @media (dynamic-range: high) and (prefers-color-scheme: dark) { .gf-hdr.on { visibility: visible; } }
+/* the HDR layer marches its own dashes (an animation inside the mask image). Two clocks never stay in
+   phase, so where that layer shows, the SDR dashes under it are hidden and only one set of ants is drawn. */
+@media (dynamic-range: high) and (prefers-color-scheme: dark) { .gf-hover .gf-ln.gf-ants { stroke-opacity: 0; } }
 .reason .gf-cap { margin-top: 18px; font-size: 14px; line-height: 21px; color: var(--text-dim); max-width: 62em; }
 .reason .gf-cap + .gf-cap { margin-top: 9px; }
 /* the caption and source note sit under a closed disclosure: a triangle that turns when it opens */
@@ -441,8 +460,8 @@ footer a:hover { color: var(--text); }
     <p>Open does not mean unpaid. A company commissions a typeface because it needs one; that commission pays for the drawing. The license then hands the result to everybody else.</p>
     <p><b>The client gets a typeface the whole world helps carry.</b> It turns up in other people’s products, tutorials, and templates, with the client’s name on it. No ad buy does that.</p>
   </div>
-  <figure class="gf" id="gf" data-src="gf-popularity.json?v=1" aria-label="Google Fonts popularity, 2020 to 2026">
-    <p class="gf-lede">Google Fonts’ 150 most-used families, plus Cal Sans and every lower-ranked family with an optical-size axis (dashed).</p>
+  <figure class="gf gf-oz" id="gf" data-src="gf-popularity.json?v=2" aria-label="Google Fonts popularity, 2020 to 2026">
+    <p class="gf-lede">Google Fonts’ 150 most-used families, plus Cal Sans and every lower-ranked family with an optical-size axis.</p>
     <div class="gf-frame" tabindex="0" role="group" aria-roledescription="chart" aria-label="Google Fonts families by rank, 2020 to 2026. Arrow keys move between snapshots and families; Enter pins.">
       <svg class="gf-svg" aria-hidden="true"></svg>
       <svg class="gf-labs" aria-hidden="true"></svg>
@@ -451,8 +470,11 @@ footer a:hover { color: var(--text); }
     </div>
     <div class="gf-bar">
       <div class="gf-seg" role="group" aria-label="Measure"><button type="button" data-m="rank" aria-pressed="true">Rank</button><button type="button" data-m="views" aria-pressed="false">Views a year</button></div>
+      <div class="gf-seg" role="group" aria-label="Scale"><button type="button" data-s="log" aria-pressed="true">Logarithmic</button><button type="button" data-s="lin" aria-pressed="false">Linear</button></div>
+      <div class="gf-seg gf-zoom" role="group" aria-label="Top of the chart" hidden></div>
+      <label class="gf-check"><input type="checkbox" class="gf-ozbox" checked> Glow optical-size families</label>
       <div class="gf-find"><input type="search" placeholder="Find a family" aria-label="Find a family to pin" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="gf-list" autocomplete="off" spellcheck="false"><ul class="gf-list" id="gf-list" role="listbox" aria-label="Families, by rank today" aria-multiselectable="true" hidden></ul></div>
-      <p class="gf-count"><span class="gf-count-n">8</span> of 10 pinned · <button type="button" class="gf-reset">Reset</button></p>
+      <p class="gf-count"><span class="gf-count-n">7</span> of 10 pinned · <button type="button" class="gf-reset">Reset</button></p>
     </div>
     <div class="gf-slot" aria-live="polite"></div>
     <figcaption>
@@ -526,7 +548,7 @@ footer a:hover { color: var(--text); }
 })();
 </script>
 <script src="bricks.js?v=12"></script>
-<script src="gf-chart.js?v=6" defer></script>
+<script src="gf-chart.js?v=15" defer></script>
 <script src="../shared/src/scrollover.js" defer></script>
 <script>
 (function () {

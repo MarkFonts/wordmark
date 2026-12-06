@@ -14,7 +14,7 @@
 
   var $ = function (s) { return root.querySelector(s); };
   var NS = 'http://www.w3.org/2000/svg';
-  var frame = $('.gf-frame'), svg = $('.gf-svg'), labs = $('.gf-labs'), hdr = $('.gf-hdr'), slot = $('.gf-slot');
+  var zoomEl = $('.gf-zoom'), frame = $('.gf-frame'), svg = $('.gf-svg'), labs = $('.gf-labs'), hdr = $('.gf-hdr'), slot = $('.gf-slot');
   var input = $('.gf-find input'), list = $('.gf-list'), count = $('.gf-count-n'), resetB = $('.gf-reset');
   var reduced = matchMedia('(prefers-reduced-motion: reduce)'), lightMq = matchMedia('(prefers-color-scheme: light)');
   var theme = function () { return lightMq.matches ? 'light' : 'dark'; };
@@ -27,11 +27,18 @@
     light: { v: ['#7D3AC1', '#DB4CB2', '#AF4BCE', '#EB548C', '#29066B', '#531FA0'], b: ['#176BA0', '#142459', '#1889BF', '#165090'] }
   };
   var CAP = 10;
-  var DEFAULT_PINS = ['Google Sans', 'Inter', 'Montserrat', 'Noto Sans JP', 'Poppins', 'Lato', 'Geist', 'Cal Sans'];
+  var DEFAULT_PINS = ['Roboto', 'Open Sans', 'Google Sans', 'Inter', 'Poppins', 'Geist', 'Cal Sans'];
+  // the three families that gained an optical-size axis after they launched: the day the version with
+  // the axis landed in google/fonts (METADATA.pb history). Their lines are plain up to that day.
+  // Inter is the exception: Nov 19, 2023 is when Inter 4.0 shipped upstream with the axis (Mark's call);
+  // Google Fonts did not carry that version until June 6, 2024.
+  var OPSZ_FROM = { 'Nunito Sans': Date.UTC(2023, 2, 3), 'Inter': Date.UTC(2023, 10, 19), 'Merriweather': Date.UTC(2025, 0, 29) };
   var MARK = { t: Date.UTC(2025, 1, 24), label: 'Claude Code shipped, Feb 2025' };
   var GAP = 183 * 864e5, STEP = 15, MINSTEP = 13, STAGGER = 25;
 
-  var DATES, T, N, F, FINAL, ORDER, pins = [], cur = null, mode = 'rank';
+  var DATES, T, N, F, FINAL, ORDER, pins = [], cur = null, mode = 'rank', lin = false, zoom = 0;
+  // linear only: how far the ruler reaches. Each step cuts the range so the crowded end opens up; lines past it run off the plot.
+  var ZOOM = { rank: [2000, 500, 150, 50, 10], views: [4e12, 1e12, 1e11, 1e10, 1e9] };
   var G = null, P = null, COL = {}, nameW = [], short = [], maxNameW = 0;
   var gAxis, gMark, gLines, gField, gPins, gHover, yearEls = [];
   var revealed = false, revealAt = 0, tween = null, ready = false;
@@ -62,8 +69,9 @@
     FINAL = F.map(function (f) { return f.r[N - 1]; });
     ORDER = F.map(function (_, i) { return i; }).sort(function (a, b) { return FINAL[a] - FINAL[b]; });
     pins = DEFAULT_PINS.map(function (n) { return F.findIndex(function (f) { return f.n === n; }); }).filter(function (i) { return i >= 0; });
-    svg.innerHTML = '<g class="gf-axis"></g><g class="gf-markg"></g><g class="gf-lines"><g class="gf-field"></g><g class="gf-pins"></g></g><g class="gf-hover"></g>';
+    svg.innerHTML = '<g class="gf-axis"></g><g class="gf-markg"></g><g class="gf-lines"><g class="gf-field"></g><g class="gf-pins"></g></g><g class="gf-hover"></g><defs><clipPath id="gf-clip"><rect/></clipPath></defs>';
     gAxis = svg.children[0]; gMark = svg.children[1]; gLines = svg.children[2]; gField = gLines.children[0]; gPins = gLines.children[1]; gHover = svg.children[3];
+    gField.setAttribute('clip-path', 'url(#gf-clip)'); gPins.setAttribute('clip-path', 'url(#gf-clip)');
     buildList();
     root.classList.add('is-live');
     measure(); paintCols(); layout();
@@ -116,6 +124,11 @@
   // the rest to #150–#2000, the artifact's floor; Views splits at 1B, with 80% above it
   function scaleFor(md, m, ph) {
     var lo, hi, B, Fr, cand, d, lab;
+    // the linear view: one even ruler, no break. It is here to show why the default is logarithmic.
+    if (lin) { var z = ZOOM[md][zoom], top = md === 'rank' ? 1 : z, bot = md === 'rank' ? z : 0, tk = [];
+      var yl = function (v) { return m.t + ph * (v - top) / (bot - top); };
+      if (md === 'rank') { tk = z <= 10 ? [1, 2, 4, 6, 8, 10] : [1, z / 5, z * 2 / 5, z * 3 / 5, z * 4 / 5, z]; } else for (var q = 0; q <= 4; q++) tk.push(z * q / 4);
+      return { y: yl, ticks: tk, brk: null, lab: md === 'rank' ? function (v) { return '#' + v.toLocaleString('en-US'); } : function (v) { return v ? fmtV(v) : '0'; } }; }
     if (md === 'rank') { lo = 0.85; hi = 2000; B = 150; Fr = 0.72; d = function (v) { return Math.log(v / lo); };
       cand = [1, 2, 3, 5, 10, 20, 30, 50, 100, 150, 300, 500, 1000, 2000]; lab = function (v) { return '#' + v.toLocaleString('en-US'); }; }
     else { hi = 5e12; lo = 1e5; B = 1e9; Fr = 0.8; d = function (v) { return Math.log(hi / v); };
@@ -129,6 +142,20 @@
   function points(g, md) { var sc = md === mode ? g.sc : scaleFor(md, g.m, g.ph);
     return F.map(function (f) { return f[md === 'rank' ? 'r' : 'v'].map(function (v) { return v == null ? null : sc.y(v); }); }); }
 
+  // one family's line cut in two at a date: [up to t, from t on]; the cut sits on the line itself
+  function splitAt(i, t) {
+    var row = P[i], pts = [], a = '', b = '', cut = false;
+    for (var k = 0; k < N; k++) if (row[k] != null) pts.push([T[k], G.x(k), row[k]]);
+    for (var j = 0; j < pts.length; j++) {
+      var q = pts[j], pt = q[1].toFixed(1) + ' ' + q[2].toFixed(1);
+      if (!cut && q[0] >= t) {
+        cut = true; var c = pt;
+        if (j && q[0] > t) { var o = pts[j - 1], f = (t - o[0]) / (q[0] - o[0]); c = (o[1] + (q[1] - o[1]) * f).toFixed(1) + ' ' + (o[2] + (q[2] - o[2]) * f).toFixed(1); }
+        a += (a ? 'L' : 'M') + c; b = 'M' + c; if (c !== pt) b += 'L' + pt;
+      } else if (cut) b += 'L' + pt; else a += (a ? 'L' : 'M') + pt;
+    }
+    return cut && a && b ? [a, b] : null;
+  }
   function pathOf(i) {
     var solid = '', gap = '', prev = -1, x = G.x, row = P[i];
     for (var k = 0; k < N; k++) {
@@ -151,10 +178,11 @@
   // ---- the static layers: axes, the marker, every line. Rebuilt on layout, measure, pins, theme;
   // never on a pointer move.
   function drawStatic() {
+    var cr = svg.querySelector('#gf-clip rect'); cr.setAttribute('x', G.m.l - 6); cr.setAttribute('y', G.m.t - 6); cr.setAttribute('width', G.pw + 12); cr.setAttribute('height', G.ph + 12);
     var g = G, m = g.m, right = g.right, base = g.base, sc = g.sc, o = [];
     sc.ticks.forEach(function (v) { var yy = Math.round(sc.y(v)) + 0.5;
       o.push('<line class="gf-grid" x1="' + m.l + '" x2="' + right + '" y1="' + yy + '" y2="' + yy + '"/><text x="' + (m.l - 8) + '" y="' + (yy + 4) + '" text-anchor="end">' + sc.lab(v) + '</text>'); });
-    o.push('<rect x="' + (m.l - 4) + '" y="' + (sc.brk - 3) + '" width="8" height="6" class="gf-knock"/><path class="gf-brk" d="M' + (m.l - 4) + ' ' + (sc.brk + 1) + 'L' + (m.l + 4) + ' ' + (sc.brk - 3) + 'M' + (m.l - 4) + ' ' + (sc.brk + 4) + 'L' + (m.l + 4) + ' ' + sc.brk + '"/>');
+    if (sc.brk != null) o.push('<rect x="' + (m.l - 4) + '" y="' + (sc.brk - 3) + '" width="8" height="6" class="gf-knock"/><path class="gf-brk" d="M' + (m.l - 4) + ' ' + (sc.brk + 1) + 'L' + (m.l + 4) + ' ' + (sc.brk - 3) + 'M' + (m.l - 4) + ' ' + (sc.brk + 4) + 'L' + (m.l + 4) + ' ' + sc.brk + '"/>');
     o.push('<line class="gf-grid" x1="' + m.l + '" x2="' + right + '" y1="' + (base + 0.5) + '" y2="' + (base + 0.5) + '"/>');
     for (var k = 0; k < N; k++) { var xx = Math.round(g.x(k)) + 0.5; o.push('<line class="gf-grid" x1="' + xx + '" x2="' + xx + '" y1="' + base + '" y2="' + (base + 3) + '"/>'); }
     var years = [], lastX = -1e9;
@@ -166,16 +194,21 @@
     yearEls = [].slice.call(gAxis.querySelectorAll('.gf-yr')).map(function (el, n) { return { el: el, x: years[n] }; });
     var mx = Math.round(g.xt(MARK.t)) + 0.5;
     gMark.innerHTML = '<line class="gf-mark" x1="' + mx + '" x2="' + mx + '" y1="' + (m.t - 2) + '" y2="' + base + '"/><text class="gf-markt" x="' + (mx - 5) + '" y="' + (m.t - 6) + '" text-anchor="end">' + MARK.label + '</text>';
-    // the field: every family not pinned, quiet; families with an optical-size axis dashed
+    // the field: every family not pinned, quiet; families with an optical-size axis glow (a checkbox)
     var fo = [], po = [];
     for (var i = 0; i < F.length; i++) {
       var d = pathOf(i), pc = COL[i];
-      if (pc) { po.push('<path class="gf-ln gf-pin" d="' + d.solid + '" style="stroke:' + pc + '"/>' + (d.gap ? '<path class="gf-ln gf-pin gf-gap" d="' + d.gap + '" style="stroke:' + pc + '"/>' : ''));
+      if (pc) { po.push('<g data-i="' + i + '">');
+        // a pinned optical-size family keeps its flag (glow, or dashes with the box off) in its own color
+        var pst = '" style="stroke:' + pc + ';color:' + pc + '"/>', psp = F[i].o && OPSZ_FROM[F[i].n] ? splitAt(i, OPSZ_FROM[F[i].n]) : null;
+        if (psp) po.push('<path class="gf-ln gf-pin" d="' + psp[0] + pst + '<path class="gf-ln gf-pin o" d="' + psp[1] + pst);
+        else po.push('<path class="gf-ln gf-pin' + (F[i].o ? ' o' : '') + '" d="' + d.solid + pst);
         // a dot at every capture, so the long straight runs across the two holes read as "nothing measured here"
         for (var k = 0; k < N; k++) if (P[i][k] != null) po.push('<circle class="gf-obs" cx="' + G.x(k).toFixed(1) + '" cy="' + P[i][k].toFixed(1) + '" r="2.5" style="fill:' + pc + '"/>');
-        continue; }
-      var oc = F[i].o ? ' o' : '';
-      fo.push('<path class="gf-ln' + oc + '" d="' + d.solid + '"/>' + (d.gap ? '<path class="gf-ln gf-gap gf-fgap" d="' + d.gap + '"/>' : ''));
+        po.push('</g>'); continue; }
+      var oc = F[i].o ? ' o' : '', since = F[i].o && OPSZ_FROM[F[i].n];
+      if (since) { var sp = splitAt(i, since); if (sp) { fo.push('<g data-i="' + i + '"><path class="gf-ln" d="' + sp[0] + '"/><path class="gf-ln o" d="' + sp[1] + '"/></g>'); continue; } }
+      fo.push('<path data-i="' + i + '" class="gf-ln' + oc + '" d="' + d.solid + '"/>');
     }
     gField.innerHTML = fo.join(''); gPins.innerHTML = po.join('');
   }
@@ -185,29 +218,39 @@
   function drawHover(snapLabels) {
     var g = G, m = g.m, base = g.base, o = [], rs = cur ? cur.s : -1, px = cur ? g.x(cur.k) : 0, path = null;
     gField.classList.toggle('dim', !!cur);
-    var pillW = 0, pillX = 0;
+    // the family's own line (and its capture dots) steps aside while the acid one stands in for it
+    var was = gLines.querySelector('[data-i].gf-under'); if (was) was.classList.remove('gf-under');
+    if (cur) { var und = gLines.querySelector('[data-i="' + rs + '"]'); if (und) und.classList.add('gf-under'); }
+    var pillW = 0, ends = [], pillX = 0;
     if (cur) {
       var xx = Math.round(px) + 0.5;
       o.push('<line class="gf-xhair" x1="' + xx + '" x2="' + xx + '" y1="' + m.t + '" y2="' + base + '"/>');
       path = pathOf(rs);
-      o.push('<path class="gf-ln gf-ro" d="' + path.solid + '"/>' + (path.gap ? '<path class="gf-ln gf-ro" d="' + path.gap + '"/>' : ''));
+      // an optical-size family rolls over as marching ants (from the day it got the axis, for the two late ones)
+      if (F[rs].o) { var rsp = OPSZ_FROM[F[rs].n] ? splitAt(rs, OPSZ_FROM[F[rs].n]) : null; path = rsp ? { solid: rsp[0], ants: rsp[1] } : { solid: '', ants: path.solid }; }
+      o.push('<g clip-path="url(#gf-clip)">' + (path.solid ? '<path class="gf-ln gf-ro" d="' + path.solid + '"/>' : '') + (path.ants ? '<path class="gf-ln gf-ro gf-ants" d="' + path.ants + '"/>' : ''));
       pins.forEach(function (i) { var yy = P[i][cur.k]; if (yy == null || i === rs) return; o.push('<circle cx="' + px + '" cy="' + yy + '" r="3.5" style="fill:' + COL[i] + '" class="gf-dot"/>'); });
       if (P[rs][cur.k] != null) o.push('<circle cx="' + px + '" cy="' + P[rs][cur.k] + '" r="5" class="gf-dot gf-rodot"/>');
+      // acid start and stop points
+      for (var a0 = 0; a0 < N && P[rs][a0] == null; a0++);
+      for (var a1 = N - 1; a1 >= 0 && P[rs][a1] == null; a1--);
+      if (a0 <= a1) [a0, a1].forEach(function (kk) { if (kk === cur.k) return; ends.push([g.x(kk), P[rs][kk]]); o.push('<circle cx="' + g.x(kk) + '" cy="' + P[rs][kk] + '" r="3.5" class="gf-roend"/>'); });
+      o.push('</g>');
       var label = fmtD(cur.k); pillW = label.length * 6 + 16; pillX = Math.max(m.l, Math.min(g.right - pillW, px - pillW / 2));
       o.push('<g class="gf-pill"><rect x="' + pillX + '" y="' + (base + 6) + '" width="' + pillW + '" height="20" rx="10"/><text x="' + (pillX + pillW / 2) + '" y="' + (base + 20) + '" text-anchor="middle">' + label + '</text></g>');
     }
     gHover.innerHTML = o.join('');
     yearEls.forEach(function (y) { y.el.style.opacity = cur && y.x + 15 > pillX - 4 && y.x - 15 < pillX + pillW + 4 ? 0 : 1; });
-    lift(path, cur && P[rs][cur.k] != null ? [px, P[rs][cur.k]] : null);
+    lift(path, cur && P[rs][cur.k] != null ? [px, P[rs][cur.k]] : null, ends);
     labTargets(snapLabels);
     readout();
   }
 
-  function lift(path, dot) {
+  function lift(path, dot, ends) {
     var on = !!path && theme() === 'dark';
     hdr.classList.toggle('on', on);
     if (!on) return;
-    var mk = '<svg xmlns="' + NS + '" viewBox="0 0 ' + G.W + ' ' + G.H + '" width="' + G.W + '" height="' + G.H + '"><g fill="none" stroke="#fff" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"><path d="' + path.solid + '"/>' + (path.gap ? '<path d="' + path.gap + '"/>' : '') + '</g>' + (dot ? '<circle cx="' + dot[0] + '" cy="' + dot[1] + '" r="5" fill="#fff"/>' : '') + '</svg>';
+    var mk = '<svg xmlns="' + NS + '" viewBox="0 0 ' + G.W + ' ' + G.H + '" width="' + G.W + '" height="' + G.H + '"><clipPath id="c"><rect x="' + (G.m.l - 6) + '" y="' + (G.m.t - 6) + '" width="' + (G.pw + 12) + '" height="' + (G.ph + 12) + '"/></clipPath><g clip-path="url(#c)"><g fill="none" stroke="#fff" stroke-linejoin="round" stroke-linecap="round" stroke-width="3">' + (path.solid ? '<path d="' + path.solid + '"/>' : '') + (path.ants ? '<path d="' + path.ants + '" stroke-linecap="butt" stroke-dasharray="5 3">' + (reduced.matches ? '' : '<animate attributeName="stroke-dashoffset" from="0" to="-8" dur="0.5s" repeatCount="indefinite"/>') + '</path>' : '') + '</g>' + (dot ? '<circle cx="' + dot[0] + '" cy="' + dot[1] + '" r="5" fill="#fff"/>' : '') + (ends || []).map(function (e) { return '<circle cx="' + e[0] + '" cy="' + e[1] + '" r="3.5" fill="#fff"/>'; }).join('') + '</g></svg>';
     if (mk === lastMask) return; lastMask = mk;
     var url = 'url("data:image/svg+xml,' + encodeURIComponent(mk) + '")';
     hdr.style.webkitMaskImage = url; hdr.style.maskImage = url;
@@ -227,10 +270,11 @@
   function labTargets(snap) {
     var g = G, top = g.m.t + 4, bot = g.base - 4, LTOP = 8, LBOT = g.H - 6, k = N - 1, rs = cur ? cur.s : -1;
     var ids = pins.slice(); if (rs >= 0 && ids.indexOf(rs) < 0) ids.push(rs);
-    var items = ids.map(function (i) { return { i: i, y0: P[i][k] }; }).filter(function (e) { return e.y0 != null; });
+    var clampY = function (v) { return Math.max(g.m.t, Math.min(g.base, v)); };   // a line that has run off a zoomed linear plot keeps its name at that edge
+    var items = ids.map(function (i) { return { i: i, y0: P[i][k] == null ? null : clampY(P[i][k]) }; }).filter(function (e) { return e.y0 != null; });
     var ends, fixY = null;
     if (rs >= 0 && P[rs][k] != null) {
-      fixY = P[rs][k];
+      fixY = clampY(P[rs][k]);
       var rest = items.filter(function (e) { return e.i !== rs; });
       var up = rest.filter(function (e) { return e.y0 < fixY || (e.y0 === fixY && e.i < rs); }), dn = rest.filter(function (e) { return up.indexOf(e) < 0; });
       var side = function (grp, room, place) {
@@ -367,9 +411,24 @@
     });
     [].forEach.call(root.querySelectorAll('.gf-seg button'), function (b) {
       b.addEventListener('click', function () {
-        var md = b.getAttribute('data-m'); if (md === mode) return;
-        [].forEach.call(root.querySelectorAll('.gf-seg button'), function (o) { o.setAttribute('aria-pressed', o === b); });
-        var from = P; mode = md; G = geometry(); var to = points(G, mode);
+        retune(b);
+      });
+    });
+    zoomEl.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) retune(b); });
+    function zoomFill() {
+      zoomEl.hidden = !lin;
+      zoomEl.innerHTML = ZOOM[mode].map(function (v, n) { return '<button type="button" data-z="' + n + '" aria-pressed="' + (n === zoom) + '">' + (mode === 'rank' ? '#' + v.toLocaleString('en-US') : fmtV(v)) + '</button>'; }).join('');
+      zoomEl.setAttribute('aria-label', mode === 'rank' ? 'Lowest rank shown' : 'Top of the chart');
+    }
+    zoomFill();
+    function retune(b) {
+      {
+        var md = b.getAttribute('data-m'), sl = b.getAttribute('data-s'), zz = b.getAttribute('data-z');
+        if (md ? md === mode : sl ? (sl === 'lin') === lin : +zz === zoom) return;
+        [].forEach.call(b.parentNode.querySelectorAll('button'), function (o) { o.setAttribute('aria-pressed', o === b); });
+        var from = P; if (md) { mode = md; zoom = 0; } else if (sl) { lin = sl === 'lin'; zoom = 0; } else zoom = +zz;
+        if (!zz) zoomFill();
+        G = geometry(); var to = points(G, mode);
         if (reduced.matches || !from) { P = to; drawStatic(); drawHover(true); return; }
         tween = { t0: performance.now() };
         (function frameStep() {
@@ -379,8 +438,9 @@
           drawStatic(); drawHover(true);
           if (tween) requestAnimationFrame(frameStep);
         })();
-      });
-    });
+      }
+    }
+    var ozb = $('.gf-ozbox'); if (ozb) ozb.addEventListener('change', function () { root.classList.toggle('gf-oz', ozb.checked); });
     resetB.addEventListener('click', function () {
       pins = DEFAULT_PINS.map(function (n) { return F.findIndex(function (f) { return f.n === n; }); }).filter(function (i) { return i >= 0; });
       paintCols(); drawStatic(); drawHover(false); renderList();
