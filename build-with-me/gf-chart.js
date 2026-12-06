@@ -27,7 +27,7 @@
     light: { v: ['#7D3AC1', '#DB4CB2', '#AF4BCE', '#EB548C', '#29066B', '#531FA0'], b: ['#176BA0', '#142459', '#1889BF', '#165090'] }
   };
   var CAP = 10;
-  var DEFAULT_PINS = ['Roboto', 'Open Sans', 'Google Sans', 'Inter', 'Geist', 'Cal Sans'];
+  var DEFAULT_PINS = ['Google Sans', 'Inter', 'Montserrat', 'Noto Sans JP', 'Poppins', 'Lato', 'Geist', 'Cal Sans'];
   var MARK = { t: Date.UTC(2025, 1, 24), label: 'Claude Code shipped, Feb 2025' };
   var GAP = 183 * 864e5, STEP = 15, MINSTEP = 13, STAGGER = 25;
 
@@ -135,8 +135,7 @@
       var yy = row[k]; if (yy == null) continue;
       var p = x(k).toFixed(1) + ' ' + yy.toFixed(1);
       if (prev < 0) solid += 'M' + p;
-      else if (T[k] - T[prev] > GAP) { gap += 'M' + x(prev).toFixed(1) + ' ' + row[prev].toFixed(1) + 'L' + p; solid += 'M' + p; }
-      else solid += 'L' + p;
+            else solid += 'L' + p;
       prev = k;
     }
     return { solid: solid, gap: gap };
@@ -173,7 +172,7 @@
       var d = pathOf(i), pc = COL[i];
       if (pc) { po.push('<path class="gf-ln gf-pin" d="' + d.solid + '" style="stroke:' + pc + '"/>' + (d.gap ? '<path class="gf-ln gf-pin gf-gap" d="' + d.gap + '" style="stroke:' + pc + '"/>' : ''));
         // a dot at every capture, so the long straight runs across the two holes read as "nothing measured here"
-        for (var k = 0; k < N; k++) if (P[i][k] != null) po.push('<circle class="gf-obs" cx="' + G.x(k).toFixed(1) + '" cy="' + P[i][k].toFixed(1) + '" r="2" style="fill:' + pc + '"/>');
+        for (var k = 0; k < N; k++) if (P[i][k] != null) po.push('<circle class="gf-obs" cx="' + G.x(k).toFixed(1) + '" cy="' + P[i][k].toFixed(1) + '" r="2.5" style="fill:' + pc + '"/>');
         continue; }
       var oc = F[i].o ? ' o' : '';
       fo.push('<path class="gf-ln' + oc + '" d="' + d.solid + '"/>' + (d.gap ? '<path class="gf-ln gf-gap gf-fgap" d="' + d.gap + '"/>' : ''));

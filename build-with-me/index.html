@@ -298,10 +298,9 @@ footer a:hover { color: var(--text); }
 .gf-knock { fill: var(--bg); } .gf-brk { fill: none; stroke: var(--text-dim); stroke-width: 1; }
 .gf-mark { stroke: var(--text-dim); stroke-width: 1; stroke-dasharray: 2 3; }
 .gf svg .gf-markt { font-size: 11px; }
-.gf-ln { fill: none; stroke: var(--text); stroke-opacity: .17; stroke-width: 1; stroke-linejoin: round; stroke-linecap: round; }
+.gf-ln { fill: none; stroke: var(--text); stroke-opacity: .09; stroke-width: 1; stroke-linejoin: round; stroke-linecap: round; }
 .gf-ln.o { stroke-dasharray: 4 3; stroke-linecap: butt; }
-.gf-ln.gf-fgap { stroke-dasharray: none; stroke-opacity: .12; }   /* the grey field runs straight across the two holes, a little lighter */
-.gf-ln.gf-pin { stroke-opacity: 1; }
+.gf-ln.gf-pin { stroke-opacity: 1; stroke-width: 1.5; }
 .gf-ln.gf-ro { stroke: var(--signal-text); stroke-opacity: 1; stroke-width: 3; }
 .gf-obs { stroke: none; }
 .gf-field { transition: opacity .24s cubic-bezier(.2,.7,.2,1); }
@@ -453,7 +452,7 @@ footer a:hover { color: var(--text); }
     <div class="gf-bar">
       <div class="gf-seg" role="group" aria-label="Measure"><button type="button" data-m="rank" aria-pressed="true">Rank</button><button type="button" data-m="views" aria-pressed="false">Views a year</button></div>
       <div class="gf-find"><input type="search" placeholder="Find a family to pin" aria-label="Find a family to pin" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="gf-list" autocomplete="off" spellcheck="false"><ul class="gf-list" id="gf-list" role="listbox" aria-label="Families, by rank today" aria-multiselectable="true" hidden></ul></div>
-      <p class="gf-count"><span class="gf-count-n">6</span> of 10 pinned · <button type="button" class="gf-reset">Reset</button></p>
+      <p class="gf-count"><span class="gf-count-n">8</span> of 10 pinned · <button type="button" class="gf-reset">Reset</button></p>
     </div>
     <div class="gf-slot" aria-live="polite"></div>
     <figcaption>
@@ -526,7 +525,7 @@ footer a:hover { color: var(--text); }
 })();
 </script>
 <script src="bricks.js?v=12"></script>
-<script src="gf-chart.js?v=3" defer></script>
+<script src="gf-chart.js?v=5" defer></script>
 <script src="../shared/src/scrollover.js" defer></script>
 <script>
 (function () {
