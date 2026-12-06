@@ -115,6 +115,17 @@ a.tile:hover .tile-media--prints .print img { transform: none; }
 .tile--placeholder .tile-title, .tile--placeholder .tile-dek { color: var(--text-dim); }
 
 /* ─── the 6: the stream ─────────────────────────────────── */
+/* Beside the articles the column is pinned under the nav and scrolls by itself, so it runs
+   alongside however many articles there are; at its end the page takes the scroll back. */
+@media (min-width: 1024px) {
+  .ar-stream {
+    position: sticky; top: calc(var(--nav-h) + var(--grid-gutter)); align-self: start;
+    max-height: calc(100vh - var(--nav-h) - 2 * var(--grid-gutter)); max-height: calc(100dvh - var(--nav-h) - 2 * var(--grid-gutter));
+    overflow-y: auto; scrollbar-width: none;
+  }
+  .ar-stream::-webkit-scrollbar { display: none; }
+}
+.stream-more { display: flex; margin: 24px auto 6px; cursor: pointer; }
 .stream { list-style: none; border-top: 1px solid var(--border); }
 .stream li { border-bottom: 1px solid var(--border); }
 .stream a { display: grid; gap: 12px; padding-block: 21px 24px; text-decoration: none; color: var(--text); }

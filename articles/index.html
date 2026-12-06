@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="/css/case.css?v=130">
 <link rel="stylesheet" href="/shared/src/scrollover.css">
 <link rel="stylesheet" href="/css/about-ring.css?v=16">
-<link rel="stylesheet" href="/articles/articles.css?v=4">
+<link rel="stylesheet" href="/articles/articles.css?v=5">
 <!-- two versions to compare: /articles/ has an empty column between parts and column-sized
      row gaps; /articles/?gaps=none has no empty columns -->
 <script>if(/[?&]gaps=none\b/.test(location.search))document.documentElement.classList.add('gaps-none')</script>
@@ -210,6 +210,18 @@
       else open = open ? null : t;
     });
     if (open) open.classList.add('tile--wide');
+  })();
+</script>
+<script>
+  // "More tweets": the held ones are already in the page; this shows the next lot and goes when none are left
+  (function () {
+    var b = document.querySelector('.stream-more');
+    if (!b) return;
+    b.addEventListener('click', function () {
+      var held = document.querySelectorAll('.stream li[hidden]'), n = +b.dataset.step || 6;
+      for (var i = 0; i < held.length && i < n; i++) held[i].hidden = false;
+      if (held.length <= n) b.remove();
+    });
   })();
 </script>
 <script src="/build-with-me/bricks.js?v=14" defer></script>

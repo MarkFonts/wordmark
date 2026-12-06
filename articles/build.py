@@ -8,6 +8,7 @@ better still than X's thumbnail (ffmpeg -ss 12 -i ID.mp4 -frames:v 1 ID-poster.j
 """
 import html
 import json
+import os
 import re
 from datetime import datetime
 from zoneinfo import ZoneInfo
@@ -62,18 +63,27 @@ def quote(q, links):
     return f'<div class="st-quote"><p>{who}</p><p>{text(q["text"], False)}</p></div>'
 
 
+# The column shows this many at first; "More tweets" brings the next lot. The rest are in the page
+# all the same (hidden, their pictures lazy), so every tweet's words and its link can be read without the button.
+FIRST = int(os.environ.get("STREAM_FIRST", 6))
+
+
 def column(items):
     out = ['<ol class="stream">']
-    for it in items:
+    for n, it in enumerate(items):
+        held = " hidden" if n >= FIRST else ""
         mm = first(it.get("media"))
         # a picture over twice as tall as wide (a phone screen) is cropped from its top
         tall = " st-media--tall" if mm and mm["height"] > 2 * mm["width"] else ""
         m = media(mm, "stream/", ("div", "st-media" + tall, "")) if mm else ""
         out.append(
-            f'  <li><a href="stream/{it["id"]}/">'
+            f'  <li{held}><a href="stream/{it["id"]}/">'
             f'<p class="st-meta"><span class="st-who">{who(it)}</span><time class="st-when" datetime="{it["date"]}">{when(it["date"])}</time></p>'
             f'<p class="st-text">{text(it["text"], False)}</p>{m}{quote(it.get("quote"), False)}</a></li>')
     out.append("</ol>")
+    if len(items) > FIRST:
+        out.append(f'<button type="button" class="stream-more pill pill--ghost" data-step="{FIRST}">More tweets</button>')
+        out.append('<noscript><style>.stream li[hidden] { display: list-item; } .stream-more { display: none; }</style></noscript>')
     return "\n".join(out)
 
 
