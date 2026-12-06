@@ -152,3 +152,14 @@ a.tile:hover .tile-media--prints .print img { transform: none; }
 
 .tile-media picture { display: contents; }
 .si-media video { display: block; width: auto; max-width: 100%; max-height: min(78vh, 900px); height: auto; background: #000; }
+
+/* ─── the foot: the homepage's (css/main.css), its links and credit, then the letterbox ─── */
+.ar-foot { padding-block: round(nearest, 10vh, var(--bl)) 36px; }
+.ar-foot .footer-brick { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 24px; }
+.footer-links { display: grid; grid-template-columns: max-content max-content; column-gap: clamp(40px, 11vw, 160px); row-gap: 3px; align-items: baseline; }
+.footer-links a { font-variation-settings: 'wght' 400; font-size: 14px; line-height: 21px; color: var(--text-muted); text-decoration: none; transition: color 0.12s; white-space: nowrap; justify-self: start; }
+.footer-links a:hover { color: var(--text); }
+.footer-credit { font-variation-settings: 'wght' 400; font-size: 14px; --lh: 21px; line-height: var(--lh); color: var(--text); opacity: 0.2; }
+.footer-credit a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+#footer-letterbox { width: 100%; overflow: hidden; }
+#lb-footer { display: block; margin: 0 auto; cursor: crosshair; }

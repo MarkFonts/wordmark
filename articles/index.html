@@ -17,10 +17,14 @@
 <link rel="stylesheet" href="/shared/src/grid.css">
 <link rel="stylesheet" href="/css/case.css?v=130">
 <link rel="stylesheet" href="/shared/src/scrollover.css">
-<link rel="stylesheet" href="/articles/articles.css?v=3">
+<link rel="stylesheet" href="/css/about-ring.css?v=16">
+<link rel="stylesheet" href="/articles/articles.css?v=4">
 <!-- two versions to compare: /articles/ has an empty column between parts and column-sized
      row gaps; /articles/?gaps=none has no empty columns -->
 <script>if(/[?&]gaps=none\b/.test(location.search))document.documentElement.classList.add('gaps-none')</script>
+<!-- three looks to compare (articles/looks.css): ?look=wall, ?look=blend, ?look=icons, ?look=bento (add &wide=none to see every lead as a half) -->
+<link rel="stylesheet" href="/articles/looks.css?v=17">
+<script>(function(){var m=/[?&]look=(wall|blend|icons|bento)\b/.exec(location.search),c=document.documentElement.classList;if(m)c.add('look','look-'+m[1]);if(/[?&]wide=none\b/.test(location.search))c.add('wide-none')})()</script>
 </head>
 <body>
 
@@ -40,6 +44,7 @@
 
 <header class="ar-head wm-grid">
   <h1>Articles</h1>
+  <p class="ar-head-stream" aria-hidden="true">Tweets</p>   <!-- ?look=bento -->
 </header>
 
 <div class="ar-page wm-grid">
@@ -47,7 +52,11 @@
   <!-- the 17: articles -->
   <div class="ar-tiles">
 
-    <a class="tile tile--wide" href="/cal-sans/">
+    <a data-ring="Read me" data-ring-reps="4" class="tile tile--wide" href="/cal-sans/">
+      <!-- ?look=bento: the eight masters on their cube, live, from /cal-sans -->
+      <div class="tile-live tile-live--cube" aria-hidden="true"><div class="cube"><i class="e ex" style="--y:-1;--z:-1"></i><i class="e ex" style="--y:-1;--z:1"></i><i class="e ex" style="--y:1;--z:-1"></i><i class="e ex" style="--y:1;--z:1"></i><i class="e ey" style="--x:-1;--z:-1"></i><i class="e ey" style="--x:-1;--z:1"></i><i class="e ey" style="--x:1;--z:-1"></i><i class="e ey" style="--x:1;--z:1"></i><i class="e ez" style="--x:-1;--y:-1"></i><i class="e ez" style="--x:-1;--y:1"></i><i class="e ez" style="--x:1;--y:-1"></i><i class="e ez" style="--x:1;--y:1"></i>
+            <div class="v" style="--x:-1;--y:1;--z:1;--d:200ms"><span><b style="font-variation-settings:'opsz' 10,'wght' 400,'ital' 0,'GEOM' 25">Cal v2</b><span class="vlab"><span><i>GEOM</i>25</span><span><i>ital</i>0</span><span><i>opsz</i>10</span><span><i>SHRP</i>0</span><span><i>wght</i>400</span><span><i>YTAS</i>720</span></span></span></div><div class="v" style="--x:-1;--y:1;--z:-1;--d:380ms"><span><b style="font-variation-settings:'opsz' 10,'wght' 400,'ital' 1,'GEOM' 25">Cal v2</b><span class="vlab"><span><i>GEOM</i>25</span><span><i>ital</i>1</span><span><i>opsz</i>10</span><span><i>SHRP</i>0</span><span><i>wght</i>400</span><span><i>YTAS</i>720</span></span></span></div><div class="v" style="--x:1;--y:1;--z:1;--d:560ms"><span><b style="font-variation-settings:'opsz' 10,'wght' 700,'ital' 0,'GEOM' 25">Cal v2</b><span class="vlab"><span><i>GEOM</i>25</span><span><i>ital</i>0</span><span><i>opsz</i>10</span><span><i>SHRP</i>0</span><span><i>wght</i>700</span><span><i>YTAS</i>720</span></span></span></div><div class="v" style="--x:1;--y:1;--z:-1;--d:740ms"><span><b style="font-variation-settings:'opsz' 10,'wght' 700,'ital' 1,'GEOM' 25">Cal v2</b><span class="vlab"><span><i>GEOM</i>25</span><span><i>ital</i>1</span><span><i>opsz</i>10</span><span><i>SHRP</i>0</span><span><i>wght</i>700</span><span><i>YTAS</i>720</span></span></span></div><div class="v" style="--x:-1;--y:-1;--z:1;--d:920ms"><span><b style="font-variation-settings:'opsz' 45,'wght' 400,'ital' 0,'GEOM' 25">Cal v2</b><span class="vlab"><span><i>GEOM</i>25</span><span><i>ital</i>0</span><span><i>opsz</i>45</span><span><i>SHRP</i>0</span><span><i>wght</i>400</span><span><i>YTAS</i>720</span></span></span></div><div class="v" style="--x:-1;--y:-1;--z:-1;--d:1100ms"><span><b style="font-variation-settings:'opsz' 45,'wght' 400,'ital' 1,'GEOM' 25">Cal v2</b><span class="vlab"><span><i>GEOM</i>25</span><span><i>ital</i>1</span><span><i>opsz</i>45</span><span><i>SHRP</i>0</span><span><i>wght</i>400</span><span><i>YTAS</i>720</span></span></span></div><div class="v" style="--x:1;--y:-1;--z:1;--d:1280ms"><span><b style="font-variation-settings:'opsz' 45,'wght' 700,'ital' 0,'GEOM' 25">Cal v2</b><span class="vlab"><span><i>GEOM</i>25</span><span><i>ital</i>0</span><span><i>opsz</i>45</span><span><i>SHRP</i>0</span><span><i>wght</i>700</span><span><i>YTAS</i>720</span></span></span></div><div class="v" style="--x:1;--y:-1;--z:-1;--d:1460ms"><span><b style="font-variation-settings:'opsz' 45,'wght' 700,'ital' 1,'GEOM' 25">Cal v2</b><span class="vlab"><span><i>GEOM</i>25</span><span><i>ital</i>1</span><span><i>opsz</i>45</span><span><i>SHRP</i>0</span><span><i>wght</i>700</span><span><i>YTAS</i>720</span></span></span></div></div></div>
+      <div class="tile-icon"><video data-src="/cal-sans/img/hero-dark.webm" muted loop playsinline preload="none" aria-hidden="true"></video></div>
       <div class="tile-media">
         <video src="/cal-sans/og.mp4" poster="/cal-sans/og.png" autoplay muted loop playsinline aria-hidden="true"></video>
       </div>
@@ -57,8 +66,8 @@
       </div>
     </a>
 
-    <a class="tile" href="/build-with-me/">
-      <div class="tile-media tile-media--prints">
+    <a data-ring="Read me" data-ring-reps="4" class="tile" href="/build-with-me/">
+      <div class="tile-media tile-media--prints tile-icon">
         <figure class="print"><img src="/build-with-me/photo-first-builds.jpg" alt="" loading="lazy"></figure>
         <canvas id="bricks" aria-hidden="true"></canvas>   <!-- the essay's hero loop, /build-with-me/bricks.js: shown in ?gaps=none -->
       </div>
@@ -68,7 +77,9 @@
       </div>
     </a>
 
-    <a class="tile tile--r" href="/recalsans/gta-art-deco/">
+    <a data-ring="Read me" data-ring-reps="4" class="tile tile--r" href="/recalsans/gta-art-deco/">
+      <div class="tile-live tile-live--type tile-live--recal" aria-hidden="true"><b>VI</b></div>
+      <div class="tile-icon"><video data-src="/recalsans/og/default.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></div>
       <div class="tile-media">
         <picture><source media="(prefers-color-scheme: light)" srcset="/recalsans/og/gta-art-deco-light.jpg"><img src="/recalsans/og/gta-art-deco.jpg" alt="" loading="lazy"></picture>
       </div>
@@ -78,19 +89,39 @@
       </div>
     </a>
 
-    <a class="tile" href="/geist-serif/">
+    <!-- leaves the site: the article is on vercel.com (the /geist-serif/ draft waits for its text) -->
+    <a data-ring="Read me" data-ring-reps="4" class="tile tile--wide" href="https://vercel.com/blog/introducing-geist-serif" target="_blank" rel="noopener">
+      <!-- ?look=bento: the Gg of Vercel's share image, its black screened away (inverted and multiplied on light) -->
+      <div class="tile-live tile-live--screen" aria-hidden="true"><img src="https://assets.vercel.com/image/upload/contentful/image/e5382hct74si/6bDBfXkLRo6M3mICMM4ATR/ee7c5e191b54862dbc8d351b782344c3/Geist_Serif_Blog_OG_15.png" alt="" loading="lazy"></div>
+      <div class="tile-icon"><video data-src="/articles/stream/2116190583027048813.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></div>
       <div class="tile-media">
         <img src="https://assets.vercel.com/image/upload/contentful/image/e5382hct74si/6bDBfXkLRo6M3mICMM4ATR/ee7c5e191b54862dbc8d351b782344c3/Geist_Serif_Blog_OG_15.png" alt="" loading="lazy">   <!-- Vercel's share image, from their CDN -->
       </div>
       <div class="tile-copy">
-        <h2 class="tile-title">Geist Serif</h2>
-        <p class="tile-dek">A high-contrast display serif for Vercel, with Evil Rabbit.</p>
+        <h2 class="tile-title">Geist Serif <span class="tile-out" aria-hidden="true">&#x2197;</span></h2>
+        <p class="tile-dek">WORDMARK&rsquo;s first open-source typeface with Vercel, the frontend cloud.</p>
+        <p class="tile-site">vercel.com</p>
       </div>
     </a>
 
-    <div class="tile tile--r tile--placeholder" aria-hidden="true"><div class="tile-media"></div><div class="tile-copy"><p class="tile-title">Placeholder</p></div></div>
-    <div class="tile tile--placeholder" aria-hidden="true"><div class="tile-media"></div><div class="tile-copy"><p class="tile-title">Placeholder</p></div></div>
-    <div class="tile tile--r tile--placeholder" aria-hidden="true"><div class="tile-media"></div><div class="tile-copy"><p class="tile-title">Placeholder</p></div></div>
+    <!-- tile--card (?look=bento): a feature somewhere else, shown as nothing but its share image, whole, with the
+         rule drawn over it, and over its foot the headline, an arrow and the site. Twice here to compare: half width, then all the way across -->
+    <a data-ring="Read me" data-ring-reps="4" class="tile tile--card" href="https://www.fastcompany.com/3064790/donald-trumps-crazy-handwriting-is-now-a-free-font-called-tiny-hand" target="_blank" rel="noopener">
+      <div class="tile-media" style="--ar: 1920 / 1080"><img src="https://images.fastcompany.com/image/upload/f_auto,q_auto,c_fit/wp-cms/uploads/2016/10/3064790-poster-p-1-buzzfeed-has-created-a-new-font-based-on-donald-trumps-crazy-handwriting.jpg" alt="" loading="lazy"></div>   <!-- Fast Company's share image, from their CDN -->
+      <div class="tile-copy">
+        <h2 class="tile-title">Tiny Hand <span class="tile-out" aria-hidden="true">&#x2197;</span></h2>
+        <p class="tile-site">fastcompany.com</p>
+      </div>
+    </a>
+    <div class="tile tile--r tile--placeholder" aria-hidden="true"><div class="tile-media tile-icon"></div><div class="tile-copy"><p class="tile-title">Placeholder</p></div></div>
+    <a data-ring="Read me" data-ring-reps="4" class="tile tile--card tile--wide" href="https://www.fastcompany.com/3064790/donald-trumps-crazy-handwriting-is-now-a-free-font-called-tiny-hand" target="_blank" rel="noopener">
+      <div class="tile-media" style="--ar: 1920 / 1080"><img src="https://images.fastcompany.com/image/upload/f_auto,q_auto,c_fit/wp-cms/uploads/2016/10/3064790-poster-p-1-buzzfeed-has-created-a-new-font-based-on-donald-trumps-crazy-handwriting.jpg" alt="" loading="lazy"></div>   <!-- Fast Company's share image, from their CDN -->
+      <div class="tile-copy">
+        <h2 class="tile-title">Tiny Hand <span class="tile-out" aria-hidden="true">&#x2197;</span></h2>
+        <p class="tile-site">fastcompany.com</p>
+      </div>
+    </a>
+    <div class="tile tile--placeholder" aria-hidden="true"><div class="tile-media tile-icon"></div><div class="tile-copy"><p class="tile-title">Placeholder</p></div></div>
 
   </div>
 
@@ -111,30 +142,68 @@
 
 </main>
 
-<footer class="cs-footer">
-  <nav aria-label="Contact links">
-    <a href="https://wordmark.nyc/">&larr; wordmark.nyc</a>
-    <a href="https://www.instagram.com/wordmark.nyc/" target="_blank" rel="noopener">ig</a>
-    <a href="https://twitter.com/MarkFonts" target="_blank" rel="noopener">tw</a>
-    <a href="https://www.linkedin.com/in/markfonts/" target="_blank" rel="noopener">in</a>
-    <a id="contact-link" rel="noopener">mark&#128386;wordmark.nyc</a>
-    <script>
-      var u="mark",d="wordmark.nyc",s="Let%E2%80%99s%20leave%20a%20mark",b="We%20should%20talk%21";
-      var link=document.getElementById("contact-link");
-      link.href="mailto:"+u+String.fromCodePoint(0x1F582)+d+"?subject="+s+"&body="+b;
-      function armMailto(){link.href="mailto:"+u+"@"+d+"?subject="+s+"&body="+b;}
-      link.addEventListener("mousedown",armMailto);
-      link.addEventListener("focus",armMailto);
-    </script>
-  </nav>
-  <p>&copy; 2026 Mark Davis and WORDMARK.</p>
+<!-- the homepage's footer: its links and credit, and under them the WORDMARK letterbox -->
+<footer class="ar-foot wm-grid">
+  <div class="footer-brick">
+    <nav class="footer-links" aria-label="Contact links">
+      <a href="https://www.instagram.com/wordmark.nyc/" target="_blank" rel="noopener">ig</a>
+      <a href="https://twitter.com/MarkFonts" target="_blank" rel="noopener">tw</a>
+      <a href="https://www.linkedin.com/in/markfonts/" target="_blank" rel="noopener">in</a>
+      <a id="contact-link" rel="noopener">mark&#128386;wordmark.nyc</a>
+      <script>
+        var u="mark",d="wordmark.nyc",s="Let%E2%80%99s%20leave%20a%20mark",b="We%20should%20talk%21";
+        var link=document.getElementById("contact-link");
+        link.href="mailto:"+u+String.fromCodePoint(0x1F582)+d+"?subject="+s+"&body="+b;
+        function armMailto(){link.href="mailto:"+u+"@"+d+"?subject="+s+"&body="+b;}
+        link.addEventListener("mousedown",armMailto);
+        link.addEventListener("focus",armMailto);
+      </script>
+      <a href="/about/">about</a>
+    </nav>
+    <p class="footer-credit">&copy; 2026 Mark Davis and WORDMARK.<br>Letterbox footer pretext effect was created by <a href="https://charlieclark.co/" target="_blank" rel="noopener">Charlie Clark</a>.</p>
+  </div>
 </footer>
+<div id="footer-letterbox"><canvas id="lb-footer" aria-label="WORDMARK"></canvas></div>
+<script type="module">
+  import { createLetterbox } from '/shared/src/letterbox.js';
+  var lb = createLetterbox(document.getElementById('lb-footer'), {
+    words: ['WORDMARK'],
+    largeFontFamily: '"CalSans", -apple-system, sans-serif',
+    fillFontFamily: '"CalSans", -apple-system, sans-serif',
+    fillSize: 10, widthFraction: 0.98, minFillSize: 6, ink: '--text',
+    speckle: { share: 1 / 6, groups: 5 },   // one canvas: nothing slides between two layers here
+    pointer: 'window',
+    hdr: { gain: 1, twinkle: { mode: 'stars', share: 1 / 6, peak: 2.5 } },
+  });
+  document.fonts.ready.then(function () { if (lb) lb.init(); });
+</script>
 
 <script type="module">
   import { mountThemeSwitch } from '/shared/src/theme.js';
   mountThemeSwitch(document.getElementById('theme-toggle'));
 </script>
 <script src="/shared/src/scrollover.js" defer></script>
+<script>
+  // ?look=bento: which boxes are wide is set in the markup (tile--wide); the page only tidies,
+  // growing a half box that has no partner. ?wide=none first asks for no wide box at all.
+  (function () {
+    var c = document.documentElement.classList;
+    if (!c.contains('look-bento')) return;
+    var tiles = [].slice.call(document.querySelectorAll('.ar-tiles > .tile')), open = null;
+    if (c.contains('wide-none')) tiles.forEach(function (t) { t.classList.remove('tile--wide'); });
+    tiles.forEach(function (t) {
+      if (t.classList.contains('tile--wide')) { if (open) open.classList.add('tile--wide'); open = null; }
+      else open = open ? null : t;
+    });
+    if (open) open.classList.add('tile--wide');
+  })();
+</script>
 <script src="/build-with-me/bricks.js?v=12" defer></script>
+<script src="/js/about-ring.js?v=21" defer></script>
+<script>
+  // ?look=icons: the icon loops load and play only there
+  if (document.documentElement.classList.contains('look-icons'))
+    document.querySelectorAll('.tile-icon video').forEach(function (v) { v.src = v.dataset.src; v.play().catch(function () {}); });
+</script>
 </body>
 </html>
