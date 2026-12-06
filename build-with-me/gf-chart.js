@@ -386,7 +386,10 @@
       paintCols(); drawStatic(); drawHover(false); renderList();
     });
     input.addEventListener('focus', function () { openList(true); });
-    input.addEventListener('input', function () { openList(true); filter(); });
+    input.addEventListener('input', function () { openList(true); filter();
+      // typing shows the best match on the chart at once, in the rollover's acid, without pinning it
+      if (input.value.trim() && shown.length) { listHover = true; rollTo(+shown[0].getAttribute('data-i')); }
+      else if (listHover) { listHover = false; rollTo(null); } });
     input.addEventListener('blur', function () { setTimeout(function () { if (document.activeElement !== input) { openList(false); if (listHover) { listHover = false; rollTo(null); } } }, 120); });
     input.addEventListener('keydown', function (e) {
       if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); openList(true); if (shown.length) { setAct(Math.max(0, Math.min(shown.length - 1, act + (e.key === 'ArrowDown' ? 1 : -1))), true); rollTo(+shown[act].getAttribute('data-i')); listHover = true; } }
