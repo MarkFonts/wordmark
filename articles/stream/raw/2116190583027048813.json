@@ -1,0 +1,197 @@
+{
+  "__typename": "Tweet",
+  "favorite_count": 489,
+  "lang": "en",
+  "place": {
+    "full_name": "Brooklyn, NY",
+    "id": "011add077f4d2da3"
+  },
+  "possibly_sensitive": false,
+  "created_at": "2026-10-30T15:28:46.000Z",
+  "display_text_range": [
+    0,
+    124
+  ],
+  "entities": {
+    "media": [
+      {
+        "display_url": "pic.x.com/2JTTmWRcW1",
+        "expanded_url": "https://x.com/MarkFonts/status/2116190583027048813/video/1",
+        "indices": [
+          125,
+          148
+        ],
+        "url": "https://t.co/2JTTmWRcW1"
+      }
+    ],
+    "user_mentions": [
+      {
+        "id_str": "4686835494",
+        "indices": [
+          93,
+          100
+        ],
+        "name": "Vercel",
+        "screen_name": "vercel"
+      },
+      {
+        "id_str": "3375985313",
+        "indices": [
+          112,
+          124
+        ],
+        "name": "Evil Rabbit",
+        "screen_name": "evilrabbit_"
+      }
+    ]
+  },
+  "id_str": "2116190583027048813",
+  "text": "geist serif drops today. as always, SIL OFL. today marks publicly my ongoing engagement with @vercel for the og @evilrabbit_ https://t.co/2JTTmWRcW1",
+  "user": {
+    "id_str": "11607102",
+    "name": "Mark Davis",
+    "screen_name": "MarkFonts",
+    "is_blue_verified": true,
+    "profile_image_shape": "Circle",
+    "verified": false,
+    "profile_image_url_https": "https://pbs.twimg.com/profile_images/1456084731242631173/wBpeywOg_normal.jpg"
+  },
+  "edit_control": {
+    "edit_tweet_ids": [
+      "2116190583027048813"
+    ],
+    "editable_until_msecs": "1793377726000",
+    "edits_remaining": "5",
+    "is_edit_eligible": false
+  },
+  "mediaDetails": [
+    {
+      "additional_media_info": {},
+      "display_url": "pic.x.com/2JTTmWRcW1",
+      "expanded_url": "https://x.com/MarkFonts/status/2116190583027048813/video/1",
+      "ext_media_availability": {
+        "status": "Available"
+      },
+      "indices": [
+        125,
+        148
+      ],
+      "media_url_https": "https://pbs.twimg.com/amplify_video_thumb/2116190083883642882/img/Apxh-s-AO0c7GA5p.jpg",
+      "original_info": {
+        "focus_rects": [],
+        "height": 2000,
+        "width": 2000
+      },
+      "sizes": {
+        "large": {
+          "h": 2000,
+          "resize": "fit",
+          "w": 2000
+        },
+        "medium": {
+          "h": 1200,
+          "resize": "fit",
+          "w": 1200
+        },
+        "small": {
+          "h": 680,
+          "resize": "fit",
+          "w": 680
+        },
+        "thumb": {
+          "h": 150,
+          "resize": "crop",
+          "w": 150
+        }
+      },
+      "type": "video",
+      "url": "https://t.co/2JTTmWRcW1",
+      "video_info": {
+        "aspect_ratio": [
+          1,
+          1
+        ],
+        "duration_millis": 16900,
+        "variants": [
+          {
+            "content_type": "application/x-mpegURL",
+            "url": "https://video.twimg.com/amplify_video/2116190083883642882/pl/7VfwlfU5nq3YcG4P.m3u8"
+          },
+          {
+            "bitrate": 432000,
+            "content_type": "video/mp4",
+            "url": "https://video.twimg.com/amplify_video/2116190083883642882/vid/avc1/320x320/D-a-kewMTe2bhZ3m.mp4"
+          },
+          {
+            "bitrate": 832000,
+            "content_type": "video/mp4",
+            "url": "https://video.twimg.com/amplify_video/2116190083883642882/vid/avc1/540x540/kBvU6eDZsL1TXOtW.mp4"
+          },
+          {
+            "bitrate": 1280000,
+            "content_type": "video/mp4",
+            "url": "https://video.twimg.com/amplify_video/2116190083883642882/vid/avc1/720x720/AKqWYzT9n-m00f7z.mp4"
+          },
+          {
+            "bitrate": 8768000,
+            "content_type": "video/mp4",
+            "url": "https://video.twimg.com/amplify_video/2116190083883642882/vid/avc1/1080x1080/kmRlLqoa_1w9-Dnu.mp4"
+          },
+          {
+            "bitrate": 25128000,
+            "content_type": "video/mp4",
+            "url": "https://video.twimg.com/amplify_video/2116190083883642882/vid/avc1/2000x2000/6vJTmz276hh_n4rm.mp4"
+          }
+        ]
+      }
+    }
+  ],
+  "photos": [],
+  "video": {
+    "aspectRatio": [
+      1,
+      1
+    ],
+    "contentType": "media_entity",
+    "durationMs": 16900,
+    "mediaAvailability": {
+      "status": "available"
+    },
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2116190083883642882/img/Apxh-s-AO0c7GA5p.jpg",
+    "variants": [
+      {
+        "type": "application/x-mpegURL",
+        "src": "https://video.twimg.com/amplify_video/2116190083883642882/pl/7VfwlfU5nq3YcG4P.m3u8"
+      },
+      {
+        "type": "video/mp4",
+        "src": "https://video.twimg.com/amplify_video/2116190083883642882/vid/avc1/320x320/D-a-kewMTe2bhZ3m.mp4"
+      },
+      {
+        "type": "video/mp4",
+        "src": "https://video.twimg.com/amplify_video/2116190083883642882/vid/avc1/540x540/kBvU6eDZsL1TXOtW.mp4"
+      },
+      {
+        "type": "video/mp4",
+        "src": "https://video.twimg.com/amplify_video/2116190083883642882/vid/avc1/720x720/AKqWYzT9n-m00f7z.mp4"
+      },
+      {
+        "type": "video/mp4",
+        "src": "https://video.twimg.com/amplify_video/2116190083883642882/vid/avc1/1080x1080/kmRlLqoa_1w9-Dnu.mp4"
+      },
+      {
+        "type": "video/mp4",
+        "src": "https://video.twimg.com/amplify_video/2116190083883642882/vid/avc1/2000x2000/6vJTmz276hh_n4rm.mp4"
+      }
+    ],
+    "videoId": {
+      "type": "tweet",
+      "id": "2116190583027048813"
+    },
+    "viewCount": 0
+  },
+  "conversation_count": 7,
+  "news_action_type": "conversation",
+  "isEdited": false,
+  "isStaleEdit": false
+}

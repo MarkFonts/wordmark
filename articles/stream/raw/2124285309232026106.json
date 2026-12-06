@@ -1,0 +1,203 @@
+{
+  "__typename": "Tweet",
+  "favorite_count": 16,
+  "lang": "en",
+  "place": {
+    "full_name": "Brooklyn, NY",
+    "id": "011add077f4d2da3"
+  },
+  "possibly_sensitive": false,
+  "created_at": "2026-11-21T23:34:19.000Z",
+  "display_text_range": [
+    0,
+    273
+  ],
+  "entities": {
+    "media": [
+      {
+        "display_url": "pic.x.com/DzhZ79dKbG",
+        "expanded_url": "https://x.com/MarkFonts/status/2124285309232026106/photo/1",
+        "indices": [
+          274,
+          297
+        ],
+        "url": "https://t.co/DzhZ79dKbG"
+      }
+    ]
+  },
+  "id_str": "2124285309232026106",
+  "text": "we’ve always had fake pencil sketches that are just tracings. look at this 26-year-old officina display “sketch.”\nmany adopt the style because clients can’t tell the difference between intentional and simple design choices, but AI sketches or traced drawings are still bad. https://t.co/DzhZ79dKbG",
+  "user": {
+    "id_str": "11607102",
+    "name": "Mark Davis",
+    "screen_name": "MarkFonts",
+    "is_blue_verified": true,
+    "profile_image_shape": "Circle",
+    "verified": false,
+    "profile_image_url_https": "https://pbs.twimg.com/profile_images/1456084731242631173/wBpeywOg_normal.jpg"
+  },
+  "edit_control": {
+    "edit_tweet_ids": [
+      "2124285309232026106"
+    ],
+    "editable_until_msecs": "1795307659000",
+    "edits_remaining": "5",
+    "is_edit_eligible": true
+  },
+  "mediaDetails": [
+    {
+      "display_url": "pic.x.com/DzhZ79dKbG",
+      "expanded_url": "https://x.com/MarkFonts/status/2124285309232026106/photo/1",
+      "ext_media_availability": {
+        "status": "Available"
+      },
+      "indices": [
+        274,
+        297
+      ],
+      "media_url_https": "https://pbs.twimg.com/media/HXra2ERWwAAPpaq.jpg",
+      "original_info": {
+        "focus_rects": [
+          {
+            "h": 688,
+            "w": 1228,
+            "x": 0,
+            "y": 54
+          },
+          {
+            "h": 817,
+            "w": 817,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "h": 817,
+            "w": 717,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "h": 817,
+            "w": 409,
+            "x": 10,
+            "y": 0
+          },
+          {
+            "h": 817,
+            "w": 1228,
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "height": 817,
+        "width": 1228
+      },
+      "sizes": {
+        "large": {
+          "h": 817,
+          "resize": "fit",
+          "w": 1228
+        },
+        "medium": {
+          "h": 798,
+          "resize": "fit",
+          "w": 1200
+        },
+        "small": {
+          "h": 452,
+          "resize": "fit",
+          "w": 680
+        },
+        "thumb": {
+          "h": 150,
+          "resize": "crop",
+          "w": 150
+        }
+      },
+      "type": "photo",
+      "url": "https://t.co/DzhZ79dKbG"
+    }
+  ],
+  "photos": [
+    {
+      "backgroundColor": {
+        "red": 204,
+        "green": 214,
+        "blue": 221
+      },
+      "cropCandidates": [
+        {
+          "h": 688,
+          "w": 1228,
+          "x": 0,
+          "y": 54
+        },
+        {
+          "h": 817,
+          "w": 817,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "h": 817,
+          "w": 717,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "h": 817,
+          "w": 409,
+          "x": 10,
+          "y": 0
+        },
+        {
+          "h": 817,
+          "w": 1228,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "expandedUrl": "https://x.com/MarkFonts/status/2124285309232026106/photo/1",
+      "url": "https://pbs.twimg.com/media/HXra2ERWwAAPpaq.jpg",
+      "width": 1228,
+      "height": 817
+    }
+  ],
+  "conversation_count": 1,
+  "news_action_type": "conversation",
+  "quoted_tweet": {
+    "favorite_count": 2253,
+    "lang": "en",
+    "reply_count": 61,
+    "retweet_count": 42,
+    "created_at": "2026-11-21T16:48:29.000Z",
+    "display_text_range": [
+      0,
+      127
+    ],
+    "entities": {},
+    "id_str": "2124183177300414544",
+    "text": "Using AI to create logos is fine.\n\nUsing AI to fake the sketches so people think you're some kind of design genius is not fine.",
+    "user": {
+      "id_str": "1222553096196222976",
+      "name": "Brett",
+      "screen_name": "BrettFromDJ",
+      "is_blue_verified": true,
+      "profile_image_shape": "Circle",
+      "verified": false,
+      "profile_image_url_https": "https://pbs.twimg.com/profile_images/1912314745866035200/CtGKNv6o_normal.jpg"
+    },
+    "edit_control": {
+      "edit_tweet_ids": [
+        "2124183177300414544"
+      ],
+      "editable_until_msecs": "1795283309000",
+      "edits_remaining": "5",
+      "is_edit_eligible": true
+    },
+    "isEdited": false,
+    "isStaleEdit": false
+  },
+  "isEdited": false,
+  "isStaleEdit": false
+}

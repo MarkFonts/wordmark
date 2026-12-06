@@ -1,0 +1,94 @@
+[
+  {
+    "id": "2129282663756566865",
+    "date": "2026-12-05T18:32:01+00:00",
+    "text": "cant believe @marcelkargul hit me with the @calcom uno reverse",
+    "media": {
+      "kind": "image",
+      "src": "2129282663756566865.jpg",
+      "width": 1290,
+      "height": 3276,
+      "alt": "A DM thread on X: Mark sends Marcel his Cal.com Design Briefing link, and Marcel replies with a Cal.com link of his own for kargul.studio."
+    },
+    "name": "Mark Davis",
+    "handle": "MarkFonts",
+    "likes": 35,
+    "replies": 8
+  },
+  {
+    "id": "2128695833189126491",
+    "date": "2026-12-04T03:40:10+00:00",
+    "text": "Everyone says Claude always picks Newsreader. It was my pick of 2022. Made this video for @theChrisDo.",
+    "media": {
+      "kind": "video",
+      "src": "2128695833189126491.jpg",
+      "width": 1080,
+      "height": 1920,
+      "alt": "A still from the video: seven lines of Newsreader italic in pale green on slate, from light to heavy.",
+      "duration": "0:58",
+      "video": "2128695833189126491.mp4",
+      "poster": "2128695833189126491-poster.jpg"
+    },
+    "name": "Mark Davis",
+    "handle": "MarkFonts",
+    "likes": 5,
+    "replies": 0
+  },
+  {
+    "id": "2127871812105126018",
+    "date": "2026-12-01T21:05:48+00:00",
+    "text": "there is only one way to screenshare type design and it’s zoom. i don’t make the rules.",
+    "media": {
+      "kind": "image",
+      "src": "2127871812105126018.jpg",
+      "width": 1502,
+      "height": 1501,
+      "alt": "A Zoom screenshare of a type design session: Nolan Paparelli on camera above a serif italic in progress, HOCGHO and OSMK, with an O's outline marked up in red."
+    },
+    "name": "Mark Davis",
+    "handle": "MarkFonts",
+    "likes": 23,
+    "replies": 3
+  },
+  {
+    "id": "2124285309232026106",
+    "date": "2026-11-21T23:34:19+00:00",
+    "text": "we’ve always had fake pencil sketches that are just tracings. look at this 26-year-old officina display “sketch.”\nmany adopt the style because clients can’t tell the difference between intentional and simple design choices, but AI sketches or traced drawings are still bad.",
+    "media": {
+      "kind": "image",
+      "src": "2124285309232026106.jpg",
+      "width": 1228,
+      "height": 817,
+      "alt": "A traced outline drawing for Officina Display, 2000: atlvl, wnffid and t latif, with handwritten German notes in the margins."
+    },
+    "quote": {
+      "id": "2124183177300414544",
+      "name": "Brett",
+      "handle": "BrettFromDJ",
+      "date": "2026-11-21",
+      "text": "Using AI to create logos is fine.\n\nUsing AI to fake the sketches so people think you're some kind of design genius is not fine."
+    },
+    "name": "Mark Davis",
+    "handle": "MarkFonts",
+    "likes": 16,
+    "replies": 1
+  },
+  {
+    "id": "2116190583027048813",
+    "date": "2026-10-30T15:28:46+00:00",
+    "text": "geist serif drops today. as always, SIL OFL. today marks publicly my ongoing engagement with @vercel for the og @evilrabbit_",
+    "media": {
+      "kind": "video",
+      "src": "2116190583027048813.jpg",
+      "width": 2000,
+      "height": 2000,
+      "alt": "A still from the video: a hatched Geist Serif lowercase a in white on blue, captioned Geist Serif.",
+      "duration": "0:16",
+      "video": "2116190583027048813.mp4"
+    },
+    "name": "Mark Davis",
+    "handle": "MarkFonts",
+    "likes": 489,
+    "replies": 7
+  }
+]

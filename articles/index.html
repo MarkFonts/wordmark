@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Articles — WORDMARK</title>
+<meta name="description" content="Articles from WORDMARK.">
+<link rel="canonical" href="https://wordmark.nyc/articles/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2">
+<script>try{var t=localStorage.getItem('wm-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preload" href="/shared/fonts/CalSansVF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/shared/src/color.css">
+<link rel="stylesheet" href="/shared/src/corners.css">
+<link rel="stylesheet" href="/shared/src/motion.css">
+<link rel="stylesheet" href="/shared/src/icon.css">
+<link rel="stylesheet" href="/shared/src/themeSwitch.css">
+<link rel="stylesheet" href="/shared/src/grid.css">
+<link rel="stylesheet" href="/css/case.css?v=130">
+<link rel="stylesheet" href="/shared/src/scrollover.css">
+<link rel="stylesheet" href="/articles/articles.css?v=3">
+<!-- two versions to compare: /articles/ has an empty column between parts and column-sized
+     row gaps; /articles/?gaps=none has no empty columns -->
+<script>if(/[?&]gaps=none\b/.test(location.search))document.documentElement.classList.add('gaps-none')</script>
+</head>
+<body>
+
+<nav class="cs-nav" aria-label="Articles">
+  <a class="cs-home" href="/" aria-label="WORDMARK home">WORDMARK</a>
+  <div class="cs-nav-end">
+    <div id="theme-toggle" class="wm-theme" role="group" aria-label="Colour scheme">
+      <button type="button" class="wm-icon-btn" data-mode="auto" aria-label="Auto colour scheme" title="Follow the system setting"><span class="wm-icon material-symbols-outlined wm-icon--rest" style="font-size:20px;--icon-opsz:20;--icon-fill:0" aria-hidden="true" translate="no">brightness_auto</span></button>
+      <button type="button" class="wm-icon-btn" data-mode="light" aria-label="Light colour scheme" title="Force the light palette"><span class="wm-icon material-symbols-outlined wm-icon--rest" style="font-size:20px;--icon-opsz:20;--icon-fill:0" aria-hidden="true" translate="no">light_mode</span></button>
+      <button type="button" class="wm-icon-btn" data-mode="dark" aria-label="Dark colour scheme" title="Force the dark palette"><span class="wm-icon material-symbols-outlined wm-icon--rest" style="font-size:20px;--icon-opsz:20;--icon-fill:0" aria-hidden="true" translate="no">dark_mode</span></button>
+    </div>
+    <a class="pill" data-scrollover="ital" href="https://cal.com/davis" target="_blank" rel="noopener">Let&rsquo;s talk type <span class="arrow">&#x2197;</span></a>
+  </div>
+</nav>
+
+<main>
+
+<header class="ar-head wm-grid">
+  <h1>Articles</h1>
+</header>
+
+<div class="ar-page wm-grid">
+
+  <!-- the 17: articles -->
+  <div class="ar-tiles">
+
+    <a class="tile tile--wide" href="/cal-sans/">
+      <div class="tile-media">
+        <video src="/cal-sans/og.mp4" poster="/cal-sans/og.png" autoplay muted loop playsinline aria-hidden="true"></video>
+      </div>
+      <div class="tile-copy">
+        <h2 class="tile-title">Cal Sans <span>The family Cal.com keeps</span></h2>
+        <p class="tile-dek">Across five years and three fundamental shifts, WORDMARK made Cal.com&rsquo;s logo and united its brand.</p>
+      </div>
+    </a>
+
+    <a class="tile" href="/build-with-me/">
+      <div class="tile-media tile-media--prints">
+        <figure class="print"><img src="/build-with-me/photo-first-builds.jpg" alt="" loading="lazy"></figure>
+        <canvas id="bricks" aria-hidden="true"></canvas>   <!-- the essay's hero loop, /build-with-me/bricks.js: shown in ?gaps=none -->
+      </div>
+      <div class="tile-copy">
+        <h2 class="tile-title">Build with me</h2>
+        <p class="tile-dek">Why WORDMARK specializes in, and loves, open-source fonts.</p>
+      </div>
+    </a>
+
+    <a class="tile tile--r" href="/recalsans/gta-art-deco/">
+      <div class="tile-media">
+        <picture><source media="(prefers-color-scheme: light)" srcset="/recalsans/og/gta-art-deco-light.jpg"><img src="/recalsans/og/gta-art-deco.jpg" alt="" loading="lazy"></picture>
+      </div>
+      <div class="tile-copy">
+        <h2 class="tile-title">ReCal Sans</h2>
+        <p class="tile-dek">A free variable alternative to GTA Art Deco, the GTA VI typeface.</p>
+      </div>
+    </a>
+
+    <a class="tile" href="/geist-serif/">
+      <div class="tile-media">
+        <img src="https://assets.vercel.com/image/upload/contentful/image/e5382hct74si/6bDBfXkLRo6M3mICMM4ATR/ee7c5e191b54862dbc8d351b782344c3/Geist_Serif_Blog_OG_15.png" alt="" loading="lazy">   <!-- Vercel's share image, from their CDN -->
+      </div>
+      <div class="tile-copy">
+        <h2 class="tile-title">Geist Serif</h2>
+        <p class="tile-dek">A high-contrast display serif for Vercel, with Evil Rabbit.</p>
+      </div>
+    </a>
+
+    <div class="tile tile--r tile--placeholder" aria-hidden="true"><div class="tile-media"></div><div class="tile-copy"><p class="tile-title">Placeholder</p></div></div>
+    <div class="tile tile--placeholder" aria-hidden="true"><div class="tile-media"></div><div class="tile-copy"><p class="tile-title">Placeholder</p></div></div>
+    <div class="tile tile--r tile--placeholder" aria-hidden="true"><div class="tile-media"></div><div class="tile-copy"><p class="tile-title">Placeholder</p></div></div>
+
+  </div>
+
+  <!-- the 6: the stream. Written by build.py from stream.json: edit those, not this block -->
+  <aside class="ar-stream" aria-label="Stream">
+<!-- stream:start -->
+<ol class="stream">
+  <li><a href="stream/2129282663756566865/"><p class="st-meta"><span class="st-who">Mark Davis</span><time class="st-when" datetime="2026-12-05T18:32:01+00:00">Dec 5, 2026</time></p><p class="st-text">cant believe <span class="st-at">@marcelkargul</span> hit me with the <span class="st-at">@calcom</span> uno reverse</p><div class="st-media st-media--tall"><img src="stream/2129282663756566865.jpg" width="1290" height="3276" alt="A DM thread on X: Mark sends Marcel his Cal.com Design Briefing link, and Marcel replies with a Cal.com link of his own for kargul.studio." loading="lazy"></div></a></li>
+  <li><a href="stream/2128695833189126491/"><p class="st-meta"><span class="st-who">Mark Davis</span><time class="st-when" datetime="2026-12-04T03:40:10+00:00">Dec 3, 2026</time></p><p class="st-text">Everyone says Claude always picks Newsreader. It was my pick of 2022. Made this video for <span class="st-at">@theChrisDo</span>.</p><div class="st-media"><img src="stream/2128695833189126491-poster.jpg" width="1080" height="1920" alt="A still from the video: seven lines of Newsreader italic in pale green on slate, from light to heavy." loading="lazy"><span class="st-dur">&#9654; 0:58</span></div></a></li>
+  <li><a href="stream/2127871812105126018/"><p class="st-meta"><span class="st-who">Mark Davis</span><time class="st-when" datetime="2026-12-01T21:05:48+00:00">Dec 1, 2026</time></p><p class="st-text">there is only one way to screenshare type design and it’s zoom. i don’t make the rules.</p><div class="st-media"><img src="stream/2127871812105126018.jpg" width="1502" height="1501" alt="A Zoom screenshare of a type design session: Nolan Paparelli on camera above a serif italic in progress, HOCGHO and OSMK, with an O&#x27;s outline marked up in red." loading="lazy"></div></a></li>
+  <li><a href="stream/2124285309232026106/"><p class="st-meta"><span class="st-who">Mark Davis</span><time class="st-when" datetime="2026-11-21T23:34:19+00:00">Nov 21, 2026</time></p><p class="st-text">we’ve always had fake pencil sketches that are just tracings. look at this 26-year-old officina display “sketch.”<br>many adopt the style because clients can’t tell the difference between intentional and simple design choices, but AI sketches or traced drawings are still bad.</p><div class="st-media"><img src="stream/2124285309232026106.jpg" width="1228" height="817" alt="A traced outline drawing for Officina Display, 2000: atlvl, wnffid and t latif, with handwritten German notes in the margins." loading="lazy"></div><div class="st-quote"><p><span class="st-q-who">Brett</span> <span class="st-q-handle">@BrettFromDJ</span></p><p>Using AI to create logos is fine.<br><br>Using AI to fake the sketches so people think you&#x27;re some kind of design genius is not fine.</p></div></a></li>
+  <li><a href="stream/2116190583027048813/"><p class="st-meta"><span class="st-who">Mark Davis</span><time class="st-when" datetime="2026-10-30T15:28:46+00:00">Oct 30, 2026</time></p><p class="st-text">geist serif drops today. as always, SIL OFL. today marks publicly my ongoing engagement with <span class="st-at">@vercel</span> for the og <span class="st-at">@evilrabbit_</span></p><div class="st-media"><img src="stream/2116190583027048813.jpg" width="2000" height="2000" alt="A still from the video: a hatched Geist Serif lowercase a in white on blue, captioned Geist Serif." loading="lazy"><span class="st-dur">&#9654; 0:16</span></div></a></li>
+</ol>
+<!-- stream:end -->
+  </aside>
+
+</div>
+
+</main>
+
+<footer class="cs-footer">
+  <nav aria-label="Contact links">
+    <a href="https://wordmark.nyc/">&larr; wordmark.nyc</a>
+    <a href="https://www.instagram.com/wordmark.nyc/" target="_blank" rel="noopener">ig</a>
+    <a href="https://twitter.com/MarkFonts" target="_blank" rel="noopener">tw</a>
+    <a href="https://www.linkedin.com/in/markfonts/" target="_blank" rel="noopener">in</a>
+    <a id="contact-link" rel="noopener">mark&#128386;wordmark.nyc</a>
+    <script>
+      var u="mark",d="wordmark.nyc",s="Let%E2%80%99s%20leave%20a%20mark",b="We%20should%20talk%21";
+      var link=document.getElementById("contact-link");
+      link.href="mailto:"+u+String.fromCodePoint(0x1F582)+d+"?subject="+s+"&body="+b;
+      function armMailto(){link.href="mailto:"+u+"@"+d+"?subject="+s+"&body="+b;}
+      link.addEventListener("mousedown",armMailto);
+      link.addEventListener("focus",armMailto);
+    </script>
+  </nav>
+  <p>&copy; 2026 Mark Davis and WORDMARK.</p>
+</footer>
+
+<script type="module">
+  import { mountThemeSwitch } from '/shared/src/theme.js';
+  mountThemeSwitch(document.getElementById('theme-toggle'));
+</script>
+<script src="/shared/src/scrollover.js" defer></script>
+<script src="/build-with-me/bricks.js?v=12" defer></script>
+</body>
+</html>
