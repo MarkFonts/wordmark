@@ -6,9 +6,6 @@
    one empty column between two of them (8 + 1 + 8 = 17). Below 1024 the grid is 12, and
    every part spans all 12 and stacks, the primitive's default. */
 
-@font-face { font-family: 'Geist Serif'; src: url('/fonts/GeistSerifVF.woff2') format('woff2'); font-display: swap; }
-
-:root { --serif: 'Geist Serif', Georgia, serif; }
 /* case.css's reset is unlayered and zeroes padding, so the grid's margin (layered) is restated */
 .wm-grid { padding-inline: var(--grid-margin); }
 
@@ -132,7 +129,7 @@ a.tile:hover .tile-media--prints .print img { transform: none; }
 .st-meta { display: flex; gap: 12px; align-items: baseline; }
 .st-who { --geom: 100; --wght: 600; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--signal-ink); }
 .st-when { --geom: 100; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--text-dim); }
-.st-text { font-family: var(--serif); font-size: 18px; --lh: 27px; line-height: var(--lh); font-variation-settings: normal; }
+.st-text { font-size: 18px; --lh: 27px; line-height: var(--lh); }
 .st-at { color: var(--signal-ink); }
 .st-media { position: relative; border-radius: var(--r); overflow: hidden; }
 .st-media img { display: block; width: 100%; height: auto; max-height: 360px; object-fit: cover; object-position: center; }
@@ -151,7 +148,7 @@ a.tile:hover .tile-media--prints .print img { transform: none; }
 .si-media { position: relative; display: block; border-radius: var(--r-card); overflow: hidden; justify-self: start; max-width: 100%; }
 .si-media img { display: block; width: auto; max-width: 100%; max-height: min(78vh, 900px); height: auto; }
 .si-media .st-dur { font-size: 14px; line-height: 27px; padding: 0 9px; left: 15px; bottom: 15px; }
-.si-text { font-family: var(--serif); font-size: clamp(24px, 2.6vw, 33px); --lh: round(nearest, 1.3em, var(--bl)); line-height: var(--lh); font-variation-settings: normal; margin-block: 15px 30px; }
+.si-text { font-size: clamp(24px, 2.6vw, 33px); --lh: round(nearest, 1.3em, var(--bl)); line-height: var(--lh); margin-block: 15px 30px; }
 .si-text a { color: var(--signal-ink); text-decoration: none; }
 .si-text a:hover { text-decoration: underline; }
 
