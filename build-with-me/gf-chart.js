@@ -20,12 +20,13 @@
   var theme = function () { return lightMq.matches ? 'light' : 'dark'; };
 
   // ---- pins: Mark's violet and blue ramps, alternating down the final ranking. Only steps at
-  // 3:1 or better against this page's grounds (#0f0f0f, #f5faff); the light ground keeps seven.
+  // 3:1 or better against this page's grounds (#0f0f0f, #f5faff); ten a ground. The light ground
+  // has too few ramp steps that pass, so it adds three midpoints between passing neighbors.
   var RAMP = {
-    dark:  { v: ['#EB548C', '#AF4BCE', '#F0A58F', '#DB4CB2'], b: ['#1DE4BD', '#19AADE', '#6DF0D2'] },
-    light: { v: ['#7D3AC1', '#DB4CB2', '#AF4BCE', '#EB548C', '#29066B'], b: ['#176BA0', '#142459'] }
+    dark:  { v: ['#EB548C', '#AF4BCE', '#F0A58F', '#DB4CB2', '#EA7369'], b: ['#1DE4BD', '#19AADE', '#6DF0D2', '#1AC9E6', '#C7F9EE'] },
+    light: { v: ['#7D3AC1', '#DB4CB2', '#AF4BCE', '#EB548C', '#29066B', '#531FA0'], b: ['#176BA0', '#142459', '#1889BF', '#165090'] }
   };
-  var CAP = 7;
+  var CAP = 10;
   var DEFAULT_PINS = ['Roboto', 'Open Sans', 'Google Sans', 'Inter', 'Geist', 'Cal Sans'];
   var MARK = { t: Date.UTC(2025, 1, 24), label: 'Claude Code shipped, Feb 2025' };
   var GAP = 183 * 864e5, STEP = 15, MINSTEP = 13, STAGGER = 25;
@@ -170,7 +171,10 @@
     var fo = [], po = [];
     for (var i = 0; i < F.length; i++) {
       var d = pathOf(i), pc = COL[i];
-      if (pc) { po.push('<path class="gf-ln gf-pin" d="' + d.solid + '" style="stroke:' + pc + '"/>' + (d.gap ? '<path class="gf-ln gf-pin gf-gap" d="' + d.gap + '" style="stroke:' + pc + '"/>' : '')); continue; }
+      if (pc) { po.push('<path class="gf-ln gf-pin" d="' + d.solid + '" style="stroke:' + pc + '"/>' + (d.gap ? '<path class="gf-ln gf-pin gf-gap" d="' + d.gap + '" style="stroke:' + pc + '"/>' : ''));
+        // a dot at every capture, so the long straight runs across the two holes read as "nothing measured here"
+        for (var k = 0; k < N; k++) if (P[i][k] != null) po.push('<circle class="gf-obs" cx="' + G.x(k).toFixed(1) + '" cy="' + P[i][k].toFixed(1) + '" r="2" style="fill:' + pc + '"/>');
+        continue; }
       var oc = F[i].o ? ' o' : '';
       fo.push('<path class="gf-ln' + oc + '" d="' + d.solid + '"/>' + (d.gap ? '<path class="gf-ln gf-gap gf-fgap" d="' + d.gap + '"/>' : ''));
     }
@@ -187,7 +191,7 @@
       var xx = Math.round(px) + 0.5;
       o.push('<line class="gf-xhair" x1="' + xx + '" x2="' + xx + '" y1="' + m.t + '" y2="' + base + '"/>');
       path = pathOf(rs);
-      o.push('<path class="gf-ln gf-ro" d="' + path.solid + '"/>' + (path.gap ? '<path class="gf-ln gf-ro gf-gap3" d="' + path.gap + '"/>' : ''));
+      o.push('<path class="gf-ln gf-ro" d="' + path.solid + '"/>' + (path.gap ? '<path class="gf-ln gf-ro" d="' + path.gap + '"/>' : ''));
       pins.forEach(function (i) { var yy = P[i][cur.k]; if (yy == null || i === rs) return; o.push('<circle cx="' + px + '" cy="' + yy + '" r="3.5" style="fill:' + COL[i] + '" class="gf-dot"/>'); });
       if (P[rs][cur.k] != null) o.push('<circle cx="' + px + '" cy="' + P[rs][cur.k] + '" r="5" class="gf-dot gf-rodot"/>');
       var label = fmtD(cur.k); pillW = label.length * 6 + 16; pillX = Math.max(m.l, Math.min(g.right - pillW, px - pillW / 2));
@@ -204,7 +208,7 @@
     var on = !!path && theme() === 'dark';
     hdr.classList.toggle('on', on);
     if (!on) return;
-    var mk = '<svg xmlns="' + NS + '" viewBox="0 0 ' + G.W + ' ' + G.H + '" width="' + G.W + '" height="' + G.H + '"><g fill="none" stroke="#fff" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"><path d="' + path.solid + '"/>' + (path.gap ? '<path d="' + path.gap + '" stroke-dasharray="0 9"/>' : '') + '</g>' + (dot ? '<circle cx="' + dot[0] + '" cy="' + dot[1] + '" r="5" fill="#fff"/>' : '') + '</svg>';
+    var mk = '<svg xmlns="' + NS + '" viewBox="0 0 ' + G.W + ' ' + G.H + '" width="' + G.W + '" height="' + G.H + '"><g fill="none" stroke="#fff" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"><path d="' + path.solid + '"/>' + (path.gap ? '<path d="' + path.gap + '"/>' : '') + '</g>' + (dot ? '<circle cx="' + dot[0] + '" cy="' + dot[1] + '" r="5" fill="#fff"/>' : '') + '</svg>';
     if (mk === lastMask) return; lastMask = mk;
     var url = 'url("data:image/svg+xml,' + encodeURIComponent(mk) + '")';
     hdr.style.webkitMaskImage = url; hdr.style.maskImage = url;
@@ -286,7 +290,7 @@
   function toggle(i) {
     var j = pins.indexOf(i);
     if (j >= 0) pins.splice(j, 1);
-    else if (pins.length >= CAP) { slot._msg = 'Seven pins at most: unpin one first.'; if (!cur) readout(); return; }
+    else if (pins.length >= CAP) { slot._msg = 'Ten pins at most: unpin one first.'; if (!cur) readout(); return; }
     else pins.push(i);
     paintCols(); drawStatic(); drawHover(false); renderList();
   }

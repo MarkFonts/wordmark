@@ -257,7 +257,8 @@ footer a:hover { color: var(--text); }
    The box is reserved here so nothing shifts when the data lands; without JS a sentence stands in. */
 .reason--chart:has(.gf:hover) .pop-print, .reason--chart:has(.gf:focus-within) .pop-print { opacity: 0; pointer-events: none; transform: translateY(18px) rotate(-8deg) scale(.9); }
 .gf { grid-column: 1 / -1; margin: 60px 0 0; position: relative; }
-.gf-bar { display: none; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-bottom: 18px; }
+.gf-lede { margin-bottom: 30px; }
+.gf-bar { display: none; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 24px; }
 .js .gf-bar { display: flex; }
 .gf-seg { display: inline-flex; padding: 3px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--line-hi); }
 .gf-seg button { font: inherit; font-size: 14px; line-height: 21px; height: 30px; padding: 0 12px; border: 0; border-radius: 999px; background: none; color: var(--text-muted); cursor: pointer; }
@@ -278,7 +279,7 @@ footer a:hover { color: var(--text); }
 .gf-count { font-size: 14px; line-height: 21px; color: var(--text-dim); }
 .gf-reset { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-decoration-color: var(--line-hi); text-underline-offset: 3px; }
 .gf-reset:hover { color: var(--text); text-decoration-color: currentColor; }
-.gf-slot { display: none; height: 27px; overflow: hidden; margin-bottom: 9px; column-gap: 15px; flex-wrap: wrap; font-feature-settings: 'tnum' 1; }
+.gf-slot { display: none; height: 27px; overflow: hidden; margin-top: 15px; column-gap: 15px; flex-wrap: wrap; font-feature-settings: 'tnum' 1; }
 .js .gf-slot { display: flex; }
 .gf-who { display: inline-flex; align-items: center; gap: 9px; }
 .gf-q { color: var(--text-muted); } .gf-rest { color: var(--text-dim); }
@@ -299,11 +300,10 @@ footer a:hover { color: var(--text); }
 .gf svg .gf-markt { font-size: 11px; }
 .gf-ln { fill: none; stroke: var(--text); stroke-opacity: .17; stroke-width: 1; stroke-linejoin: round; stroke-linecap: round; }
 .gf-ln.o { stroke-dasharray: 4 3; stroke-linecap: butt; }
-.gf-ln.gf-gap { stroke-dasharray: 1 2; stroke-linecap: butt; }   /* not 0-length round dots: WebKit drops those at 1px */
-.gf-ln.gf-fgap { stroke-dasharray: none; stroke-opacity: .12; }   /* the grey field runs straight across the two holes, a little lighter; only pinned and rolled-over lines dot them */
+.gf-ln.gf-fgap { stroke-dasharray: none; stroke-opacity: .12; }   /* the grey field runs straight across the two holes, a little lighter */
 .gf-ln.gf-pin { stroke-opacity: 1; }
 .gf-ln.gf-ro { stroke: var(--signal-text); stroke-opacity: 1; stroke-width: 3; }
-.gf-ln.gf-gap3 { stroke-dasharray: 0 9; }
+.gf-obs { stroke: none; }
 .gf-field { transition: opacity .24s cubic-bezier(.2,.7,.2,1); }
 .gf-field.dim { opacity: .45; }
 .gf-xhair { stroke: var(--text-dim); stroke-width: 1; }
@@ -325,6 +325,16 @@ footer a:hover { color: var(--text); }
 @media (dynamic-range: high) and (prefers-color-scheme: dark) { .gf-hdr.on { visibility: visible; } }
 .reason .gf-cap { margin-top: 18px; font-size: 14px; line-height: 21px; color: var(--text-dim); max-width: 62em; }
 .reason .gf-cap + .gf-cap { margin-top: 9px; }
+/* the caption and source note sit under a closed disclosure: a triangle that turns when it opens */
+.gf-about { margin-top: 6px; }
+.gf-about summary { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; font-size: 14px; line-height: 21px; color: var(--text-dim); cursor: pointer; list-style: none; -webkit-tap-highlight-color: transparent; }
+.gf-about summary::-webkit-details-marker { display: none; }
+.gf-about summary::before { content: ""; flex: none; width: 0; height: 0; border-style: solid; border-width: 3px 0 3px 6px; border-color: transparent transparent transparent currentColor; transition: transform .14s cubic-bezier(.2,.7,.2,1); }
+.gf-about[open] summary::before { transform: rotate(90deg); }
+.gf-about summary:hover, .gf-about[open] summary { color: var(--text-muted); }
+.gf-about summary:focus-visible { outline: 2px solid var(--signal-text); outline-offset: 3px; border-radius: 4px; }
+.reason .gf-about .gf-cap:first-of-type { margin-top: 3px; }
+@media (prefers-reduced-motion: reduce) { .gf-about summary::before { transition: none; } }
 .reason .gf-cap b { color: var(--text-muted); font-weight: 400; }
 .reason .gf-count { max-width: none; color: var(--text-dim); }
 @media (prefers-color-scheme: light) { .gf svg .gf-pill text { fill: var(--text); } }
@@ -432,22 +442,26 @@ footer a:hover { color: var(--text); }
     <p>Open does not mean unpaid. A company commissions a typeface because it needs one; that commission pays for the drawing. The license then hands the result to everybody else.</p>
     <p><b>The client gets a typeface the whole world helps carry.</b> It turns up in other people’s products, tutorials, and templates, with the client’s name on it. No ad buy does that.</p>
   </div>
-  <figure class="gf" id="gf" data-src="gf-popularity.json?v=1" aria-labelledby="gf-cap">
-    <div class="gf-bar">
-      <div class="gf-seg" role="group" aria-label="Measure"><button type="button" data-m="rank" aria-pressed="true">Rank</button><button type="button" data-m="views" aria-pressed="false">Views a year</button></div>
-      <div class="gf-find"><input type="search" placeholder="Find a family to pin" aria-label="Find a family to pin" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="gf-list" autocomplete="off" spellcheck="false"><ul class="gf-list" id="gf-list" role="listbox" aria-label="Families, by rank today" aria-multiselectable="true" hidden></ul></div>
-      <p class="gf-count"><span class="gf-count-n">6</span> of 7 pinned · <button type="button" class="gf-reset">Reset</button></p>
-    </div>
-    <div class="gf-slot" aria-live="polite"></div>
+  <figure class="gf" id="gf" data-src="gf-popularity.json?v=1" aria-label="Google Fonts popularity, 2020 to 2026">
+    <p class="gf-lede">Google Fonts’ 150 most-used families, plus Cal Sans and every lower-ranked family with an optical-size axis (dashed).</p>
     <div class="gf-frame" tabindex="0" role="group" aria-roledescription="chart" aria-label="Google Fonts families by rank, 2020 to 2026. Arrow keys move between snapshots and families; Enter pins.">
       <svg class="gf-svg" aria-hidden="true"></svg>
       <svg class="gf-labs" aria-hidden="true"></svg>
       <div class="gf-hdr" aria-hidden="true"></div>
       <p class="gf-fallback">The chart draws with JavaScript; every figure in it is in the data file linked below.</p>
     </div>
+    <div class="gf-bar">
+      <div class="gf-seg" role="group" aria-label="Measure"><button type="button" data-m="rank" aria-pressed="true">Rank</button><button type="button" data-m="views" aria-pressed="false">Views a year</button></div>
+      <div class="gf-find"><input type="search" placeholder="Find a family to pin" aria-label="Find a family to pin" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="gf-list" autocomplete="off" spellcheck="false"><ul class="gf-list" id="gf-list" role="listbox" aria-label="Families, by rank today" aria-multiselectable="true" hidden></ul></div>
+      <p class="gf-count"><span class="gf-count-n">6</span> of 10 pinned · <button type="button" class="gf-reset">Reset</button></p>
+    </div>
+    <div class="gf-slot" aria-live="polite"></div>
     <figcaption>
-      <p class="gf-cap" id="gf-cap"><b>Google Fonts’ 150 most-used families, plus Cal Sans and every lower-ranked family with an optical-size axis (dashed).</b> Roboto has been #1 in every snapshot, at 3.3 trillion views a year. Cal Sans entered at #1,453 in July 2025; in December 2026 it is #724.</p>
-      <p class="gf-cap">Source: Wayback Machine captures of fonts.google.com/metadata/stats, February 2020 to August 2026, and the live figures on December 6, 2026. Each point is a family’s font views over the trailing 12 months; rank is among all families in that snapshot. There are no usable captures between March 2020 and July 2022, or between April 2023 and July 2025; across those spans a pinned line is dotted and the rest run straight. <a href="gf-popularity.json">The data as JSON</a>.</p>
+      <details class="gf-about">
+        <summary>About this chart</summary>
+      <p class="gf-cap">Roboto has been #1 in every snapshot, at 3.3 trillion views a year. Cal Sans entered at #1,453 in July 2025; in December 2026 it is #724.</p>
+      <p class="gf-cap">Source: Wayback Machine captures of fonts.google.com/metadata/stats, February 2020 to August 2026, and the live figures on December 6, 2026. Each point is a family’s font views over the trailing 12 months; rank is among all families in that snapshot. There are no usable captures between March 2020 and July 2022, or between April 2023 and July 2025; across those spans every line runs straight between the captures on either side. The dots on a pinned line are the captures. <a href="gf-popularity.json">The data as JSON</a>.</p>
+      </details>
     </figcaption>
   </figure>
 </section>
@@ -512,7 +526,7 @@ footer a:hover { color: var(--text); }
 })();
 </script>
 <script src="bricks.js?v=12"></script>
-<script src="gf-chart.js?v=1" defer></script>
+<script src="gf-chart.js?v=3" defer></script>
 <script src="../shared/src/scrollover.js" defer></script>
 <script>
 (function () {
