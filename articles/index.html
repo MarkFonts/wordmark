@@ -23,7 +23,7 @@
      row gaps; /articles/?gaps=none has no empty columns -->
 <script>if(/[?&]gaps=none\b/.test(location.search))document.documentElement.classList.add('gaps-none')</script>
 <!-- three looks to compare (articles/looks.css): ?look=wall, ?look=blend, ?look=icons, ?look=bento (add &wide=none to see every lead as a half) -->
-<link rel="stylesheet" href="/articles/looks.css?v=20">
+<link rel="stylesheet" href="/articles/looks.css?v=21">
 <script>(function(){var m=/[?&]look=(wall|blend|icons|bento)\b/.exec(location.search),c=document.documentElement.classList;if(m)c.add('look','look-'+m[1]);if(/[?&]wide=none\b/.test(location.search))c.add('wide-none')})()</script>
 </head>
 <body>
@@ -105,22 +105,36 @@
     </a>
 
     <!-- tile--card (?look=bento): a feature somewhere else, shown as nothing but its share image, whole, with the
-         rule drawn over it, and over its foot the page's own share title (og:title, word for word), an arrow and the site. Twice here to compare: half width, then all the way across -->
+         rule drawn over it, and over its foot the page's own share title (og:title, word for word), an arrow and the site. -->
+    <a data-ring="Read me" data-ring-reps="4" class="tile tile--card" href="https://github.com/calcom/sans" target="_blank" rel="noopener">
+      <div class="tile-media"><img src="https://repository-images.githubusercontent.com/423600152/4ad6e36b-22e3-4de2-a1c6-fdac6775eb45" alt="" loading="lazy"></div>   <!-- the repo's share image, from GitHub -->
+      <div class="tile-copy">
+        <h2 class="tile-title">GitHub - calcom/sans: The home for our Cal Sans font.<span class="tile-out" aria-hidden="true">&#x2197;</span></h2>   <!-- the page's own og:title, as it is -->
+        <p class="tile-site">github.com</p>
+      </div>
+    </a>
+    <a data-ring="Read me" data-ring-reps="4" class="tile tile--card" href="https://www.creativeboom.com/news/best-new-typefaces-november-2026/" target="_blank" rel="noopener">
+      <div class="tile-media"><img src="https://media.creativeboom.com/1496feeb-8c26-4f75-b95a-5c422a86d6ee/conversions/6d915878e205046d4809fb7edbcb2a76b761139f-medium.webp" alt="" loading="lazy"></div>   <!-- Creative Boom's share image, from their CDN -->
+      <div class="tile-copy">
+        <h2 class="tile-title">Best new typefaces for November 2026, from LED boards to Rio<span class="tile-out" aria-hidden="true">&#x2197;</span></h2>   <!-- the page's own og:title, as it is -->
+        <p class="tile-site">creativeboom.com</p>
+      </div>
+    </a>
+    <a data-ring="Read me" data-ring-reps="4" class="tile tile--card" href="https://www.creativeboom.com/news/the-best-new-typefaces-for-april-2026/" target="_blank" rel="noopener">
+      <div class="tile-media"><img src="https://media.creativeboom.com/ac82da1e-6673-438f-b9f0-8b091bfdfe12/conversions/ec8858a1a48e4e6e10084d2bf53bfe6a5890a1de-medium.webp" alt="" loading="lazy"></div>   <!-- Creative Boom's share image, from their CDN -->
+      <div class="tile-copy">
+        <h2 class="tile-title">The best new typefaces for April 2026<span class="tile-out" aria-hidden="true">&#x2197;</span></h2>   <!-- the page's own og:title, as it is -->
+        <p class="tile-site">creativeboom.com</p>
+      </div>
+    </a>
     <a data-ring="Read me" data-ring-reps="4" class="tile tile--card" href="https://www.fastcompany.com/3064790/donald-trumps-crazy-handwriting-is-now-a-free-font-called-tiny-hand" target="_blank" rel="noopener">
-      <div class="tile-media" style="--ar: 1920 / 1080"><img src="https://images.fastcompany.com/image/upload/f_auto,q_auto,c_fit/wp-cms/uploads/2016/10/3064790-poster-p-1-buzzfeed-has-created-a-new-font-based-on-donald-trumps-crazy-handwriting.jpg" alt="" loading="lazy"></div>   <!-- Fast Company's share image, from their CDN -->
+      <div class="tile-media"><img src="https://images.fastcompany.com/image/upload/f_auto,q_auto,c_fit/wp-cms/uploads/2016/10/3064790-poster-p-1-buzzfeed-has-created-a-new-font-based-on-donald-trumps-crazy-handwriting.jpg" alt="" loading="lazy"></div>   <!-- Fast Company's share image, from their CDN -->
       <div class="tile-copy">
         <h2 class="tile-title">Donald Trump&rsquo;s Crazy Handwriting Is Now A Free Font Called Tiny Hand<span class="tile-out" aria-hidden="true">&#x2197;</span></h2>   <!-- the page's own og:title, as it is -->
         <p class="tile-site">fastcompany.com</p>
       </div>
     </a>
     <div class="tile tile--r tile--placeholder" aria-hidden="true"><div class="tile-media tile-icon"></div><div class="tile-copy"><p class="tile-title">Placeholder</p></div></div>
-    <a data-ring="Read me" data-ring-reps="4" class="tile tile--card tile--wide" href="https://www.fastcompany.com/3064790/donald-trumps-crazy-handwriting-is-now-a-free-font-called-tiny-hand" target="_blank" rel="noopener">
-      <div class="tile-media" style="--ar: 1920 / 1080"><img src="https://images.fastcompany.com/image/upload/f_auto,q_auto,c_fit/wp-cms/uploads/2016/10/3064790-poster-p-1-buzzfeed-has-created-a-new-font-based-on-donald-trumps-crazy-handwriting.jpg" alt="" loading="lazy"></div>   <!-- Fast Company's share image, from their CDN -->
-      <div class="tile-copy">
-        <h2 class="tile-title">Donald Trump&rsquo;s Crazy Handwriting Is Now A Free Font Called Tiny Hand<span class="tile-out" aria-hidden="true">&#x2197;</span></h2>   <!-- the page's own og:title, as it is -->
-        <p class="tile-site">fastcompany.com</p>
-      </div>
-    </a>
     <div class="tile tile--placeholder" aria-hidden="true"><div class="tile-media tile-icon"></div><div class="tile-copy"><p class="tile-title">Placeholder</p></div></div>
 
   </div>
