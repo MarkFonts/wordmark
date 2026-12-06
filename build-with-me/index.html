@@ -2,6 +2,7 @@
 <html lang="en" data-theme="auto">
 <head>
 <meta charset="UTF-8">
+<script>document.documentElement.classList.add('js')</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Build with me — why WORDMARK draws open-source fonts</title>
 <meta name="description" content="WORDMARK specializes in typefaces released under the SIL Open Font License. Here is why: fonts you can take apart, rebuild, and ship anywhere are the ones that get finished.">
@@ -251,6 +252,98 @@ footer a:hover { color: var(--text); }
   footer .r { text-align: left; margin-top: 9px; }
 }
 @media (max-width: 560px) { .bricks4 { grid-template-columns: 1fr; } }
+
+/* reason 5's chart: Google Fonts popularity across the full width (gf-chart.js, gf-popularity.json).
+   The box is reserved here so nothing shifts when the data lands; without JS a sentence stands in. */
+.reason--chart:has(.gf:hover) .pop-print, .reason--chart:has(.gf:focus-within) .pop-print { opacity: 0; pointer-events: none; transform: translateY(18px) rotate(-8deg) scale(.9); }
+.gf { grid-column: 1 / -1; margin: 60px 0 0; position: relative; }
+.gf-lede { margin-bottom: 30px; }
+.gf-bar { display: none; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 24px; }
+.js .gf-bar { display: flex; }
+.gf-seg { display: inline-flex; padding: 3px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--line-hi); }
+.gf-seg button { font: inherit; font-size: 14px; line-height: 21px; height: 30px; padding: 0 12px; border: 0; border-radius: 999px; background: none; color: var(--text-muted); cursor: pointer; }
+.gf-seg button:hover { color: var(--text); }
+.gf-seg button[aria-pressed="true"] { background: var(--text); color: var(--bg); }
+.gf-find { position: relative; flex: 0 1 300px; min-width: 200px; }
+.gf-find input { font: inherit; font-size: 14px; width: 100%; height: 36px; padding: 0 15px; border: 0; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--line-hi); background: transparent; color: var(--text); -webkit-appearance: none; appearance: none; }
+.gf-find input::placeholder { color: var(--text-dim); }
+.gf-list { position: absolute; z-index: 30; left: 0; right: 0; top: calc(100% + 6px); max-height: 330px; overflow: auto; overscroll-behavior: contain; list-style: none; padding: 6px 0; background: var(--surface); border: 1px solid var(--line-hi); border-radius: 12px; box-shadow: 0 14px 36px rgba(0,0,0,.3); }
+.gf-list[hidden] { display: none; }
+.gf-list li { display: flex; align-items: center; gap: 9px; min-height: 36px; padding: 6px 15px; font-size: 14px; line-height: 21px; color: var(--text-muted); cursor: pointer; }
+.gf-list li.act { background: var(--surface-hi); color: var(--text); }
+.gf-list li[aria-selected="true"] { color: var(--text); }
+.gf-rk { margin-left: auto; color: var(--text-dim); font-feature-settings: 'tnum' 1; }
+.gf-tag { display: inline-block; font-size: 11px; line-height: 15px; padding: 0 5px; border-radius: 4px; box-shadow: inset 0 0 0 1px var(--line-hi); color: var(--text-dim); vertical-align: 2px; }
+.gf-sw { display: inline-block; flex: none; width: 10px; height: 10px; border-radius: 2px; box-shadow: inset 0 0 0 1px var(--line-hi); }
+.gf-sw-ro { background: var(--signal); box-shadow: none; }
+.gf-count { font-size: 14px; line-height: 21px; color: var(--text-dim); }
+.gf-reset { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-decoration-color: var(--line-hi); text-underline-offset: 3px; }
+.gf-reset:hover { color: var(--text); text-decoration-color: currentColor; }
+.gf-slot { display: none; height: 27px; overflow: hidden; margin-top: 15px; column-gap: 15px; flex-wrap: wrap; font-feature-settings: 'tnum' 1; }
+.js .gf-slot { display: flex; }
+.gf-who { display: inline-flex; align-items: center; gap: 9px; }
+.gf-q { color: var(--text-muted); } .gf-rest { color: var(--text-dim); }
+.gf-frame { position: relative; border-radius: 6px; }
+.js .gf-frame { height: clamp(468px, 40vw, 642px); touch-action: pan-y; cursor: crosshair; -webkit-tap-highlight-color: transparent; }
+.gf-frame:focus-visible { outline: 2px solid var(--signal-text); outline-offset: 6px; }
+.gf-frame svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; overflow: visible; }
+.gf-labs { pointer-events: none; }
+.gf-fallback { color: var(--text-muted); max-width: 34em; }
+.js .gf-fallback { display: none; }
+.gf-failed .gf-fallback { display: block; }
+.gf-failed .gf-bar, .gf-failed .gf-slot { display: none; }
+.gf svg text { font-family: inherit; font-size: 12px; fill: var(--text-dim); font-feature-settings: 'tnum' 1; }
+.gf svg .gf-lab { font-size: 13px; }
+.gf-grid { stroke: var(--line); stroke-width: 1; shape-rendering: crispEdges; }
+.gf-knock { fill: var(--bg); } .gf-brk { fill: none; stroke: var(--text-dim); stroke-width: 1; }
+.gf-mark { stroke: var(--text-dim); stroke-width: 1; stroke-dasharray: 2 3; }
+.gf svg .gf-markt { font-size: 11px; }
+.gf-ln { fill: none; stroke: var(--text); stroke-opacity: .09; stroke-width: 1; stroke-linejoin: round; stroke-linecap: round; }
+.gf-ln.o { stroke-dasharray: 4 3; stroke-linecap: butt; }
+.gf-ln.gf-pin { stroke-opacity: 1; stroke-width: 1.5; }
+.gf-ln.gf-ro { stroke: var(--signal-text); stroke-opacity: 1; stroke-width: 3; }
+.gf-obs { stroke: none; }
+.gf-field { transition: opacity .24s cubic-bezier(.2,.7,.2,1); }
+.gf-field.dim { opacity: .45; }
+.gf-xhair { stroke: var(--text-dim); stroke-width: 1; }
+.gf-dot { stroke: var(--bg); stroke-width: 2; } .gf-rodot { fill: var(--signal); }
+.gf-pill rect { fill: var(--signal); } .gf svg .gf-pill text { fill: var(--bg); }
+.gf-lead { fill: none; stroke: var(--text-dim); stroke-width: 1; }
+.gf-yr { transition: opacity .14s; }
+.gf-lines.reveal { animation: gf-reveal 1100ms cubic-bezier(.85,0,.15,1) both; }
+.gf-labs.reveal { animation: gf-fade 400ms 900ms ease both; }
+@keyframes gf-reveal { from { clip-path: inset(-20px 100% -20px -20px); } to { clip-path: inset(-20px -20px -20px -20px); } }
+@keyframes gf-fade { from { opacity: 0; } to { opacity: 1; } }
+/* The HDR lift for the rolled-over line: an opaque PQ AVIF (the About ring's acid, 500 nits) as a
+   background with dynamic-range-limit: no-limit, shaped by a mask of that one line. No opacity,
+   transform, or filter on it or any ancestor (each drops it to SDR); shown with visibility only.
+   Dark and HDR screens only; elsewhere the SVG line underneath, in --signal-text, is what shows. */
+.gf-hdr { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; visibility: hidden;
+  background: url("../assets/about-ring/hdr-acid-dark-500.avif") 0 0 / 100% 100%; dynamic-range-limit: no-limit;
+  -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
+@media (dynamic-range: high) and (prefers-color-scheme: dark) { .gf-hdr.on { visibility: visible; } }
+.reason .gf-cap { margin-top: 18px; font-size: 14px; line-height: 21px; color: var(--text-dim); max-width: 62em; }
+.reason .gf-cap + .gf-cap { margin-top: 9px; }
+/* the caption and source note sit under a closed disclosure: a triangle that turns when it opens */
+.gf-about { margin-top: 6px; }
+.gf-about summary { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; font-size: 14px; line-height: 21px; color: var(--text-dim); cursor: pointer; list-style: none; -webkit-tap-highlight-color: transparent; }
+.gf-about summary::-webkit-details-marker { display: none; }
+.gf-about summary::before { content: ""; flex: none; width: 0; height: 0; border-style: solid; border-width: 3px 0 3px 6px; border-color: transparent transparent transparent currentColor; transition: transform .14s cubic-bezier(.2,.7,.2,1); }
+.gf-about[open] summary::before { transform: rotate(90deg); }
+.gf-about summary:hover, .gf-about[open] summary { color: var(--text-muted); }
+.gf-about summary:focus-visible { outline: 2px solid var(--signal-text); outline-offset: 3px; border-radius: 4px; }
+.reason .gf-about .gf-cap:first-of-type { margin-top: 3px; }
+@media (prefers-reduced-motion: reduce) { .gf-about summary::before { transition: none; } }
+.reason .gf-cap b { color: var(--text-muted); font-weight: 400; }
+.reason .gf-count { max-width: none; color: var(--text-dim); }
+@media (prefers-color-scheme: light) { .gf svg .gf-pill text { fill: var(--text); } }
+@media (max-width: 680px) {
+  .gf { margin-top: 42px; }
+  .gf-slot { height: 54px; }
+  .js .gf-frame { height: 450px; }
+  .gf-find { flex: 1 1 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .gf-field, .gf-yr { transition: none; } }
 </style>
 <link rel="stylesheet" href="../shared/src/scrollover.css">
 </head>
@@ -340,7 +433,7 @@ footer a:hover { color: var(--text); }
   </div>
 </section>
 
-<section class="reason reason--pop grid">
+<section class="reason reason--pop reason--chart grid">
   <div class="numeral" aria-hidden="true">5</div>
   <figure class="pop-print"><a href="https://github.com/calcom/sans" target="_blank" rel="noopener"><img src="proof-repo.jpg" width="841" height="1000" loading="lazy" alt="The Cal Sans repository on GitHub: OFL-1.1 license, 1.8k stars, 56 forks."></a><figcaption>OFL-1.1</figcaption></figure>
   <div class="body">
@@ -348,6 +441,29 @@ footer a:hover { color: var(--text); }
     <p>Open does not mean unpaid. A company commissions a typeface because it needs one; that commission pays for the drawing. The license then hands the result to everybody else.</p>
     <p><b>The client gets a typeface the whole world helps carry.</b> It turns up in other people’s products, tutorials, and templates, with the client’s name on it. No ad buy does that.</p>
   </div>
+  <figure class="gf" id="gf" data-src="gf-popularity.json?v=1" aria-label="Google Fonts popularity, 2020 to 2026">
+    <p class="gf-lede">Google Fonts’ 150 most-used families, plus Cal Sans and every lower-ranked family with an optical-size axis (dashed).</p>
+    <div class="gf-frame" tabindex="0" role="group" aria-roledescription="chart" aria-label="Google Fonts families by rank, 2020 to 2026. Arrow keys move between snapshots and families; Enter pins.">
+      <svg class="gf-svg" aria-hidden="true"></svg>
+      <svg class="gf-labs" aria-hidden="true"></svg>
+      <div class="gf-hdr" aria-hidden="true"></div>
+      <p class="gf-fallback">The chart draws with JavaScript; every figure in it is in the data file linked below.</p>
+    </div>
+    <div class="gf-bar">
+      <div class="gf-seg" role="group" aria-label="Measure"><button type="button" data-m="rank" aria-pressed="true">Rank</button><button type="button" data-m="views" aria-pressed="false">Views a year</button></div>
+      <div class="gf-find"><input type="search" placeholder="Find a family to pin" aria-label="Find a family to pin" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="gf-list" autocomplete="off" spellcheck="false"><ul class="gf-list" id="gf-list" role="listbox" aria-label="Families, by rank today" aria-multiselectable="true" hidden></ul></div>
+      <p class="gf-count"><span class="gf-count-n">8</span> of 10 pinned · <button type="button" class="gf-reset">Reset</button></p>
+    </div>
+    <div class="gf-slot" aria-live="polite"></div>
+    <figcaption>
+      <details class="gf-about">
+        <summary>About this chart</summary>
+      <p class="gf-cap">Roboto has been #1 in every snapshot, at 3.3 trillion views a year. Cal Sans entered at #1,453 in July 2025; in December 2026 it is #724.</p>
+      <p class="gf-cap">Source: Wayback Machine captures of fonts.google.com/metadata/stats, February 2020 to August 2026, and the live figures on December 6, 2026. Each point is a family’s font views over the trailing 12 months; rank is among all families in that snapshot. There are no usable captures between March 2020 and July 2022, or between April 2023 and July 2025; across those spans every line runs straight between the captures on either side. The dots on a pinned line are the captures. <a href="gf-popularity.json">The data as JSON</a>.</p>
+      <p class="gf-cap">The chart is drawn for dark mode. In light mode it uses darker steps of the same two color ramps, and the rollover’s HDR highlight is off; that highlight needs dark mode and an HDR display.</p>
+      </details>
+    </figcaption>
+  </figure>
 </section>
 
 <section class="license grid" id="license">
@@ -410,6 +526,7 @@ footer a:hover { color: var(--text); }
 })();
 </script>
 <script src="bricks.js?v=12"></script>
+<script src="gf-chart.js?v=5" defer></script>
 <script src="../shared/src/scrollover.js" defer></script>
 <script>
 (function () {
@@ -438,7 +555,7 @@ footer a:hover { color: var(--text); }
   var popSecs = document.querySelectorAll('.reason--pop');
   popSecs.forEach(function (sec) {
     sec.addEventListener('click', function (e) {
-      if (!matchMedia('(hover: none)').matches || e.target.closest('a')) return;
+      if (!matchMedia('(hover: none)').matches || e.target.closest('a') || e.composedPath().some(function (n) { return n.classList && n.classList.contains('gf'); })) return;   // the chart redraws under a tap, so its target may be gone: ask the path
       var was = sec.classList.contains('on');
       popSecs.forEach(function (o) { o.classList.remove('on'); });
       if (!was) sec.classList.add('on');
