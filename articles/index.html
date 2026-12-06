@@ -23,7 +23,7 @@
      row gaps; /articles/?gaps=none has no empty columns -->
 <script>if(/[?&]gaps=none\b/.test(location.search))document.documentElement.classList.add('gaps-none')</script>
 <!-- three looks to compare (articles/looks.css): ?look=wall, ?look=blend, ?look=icons, ?look=bento (add &wide=none to see every lead as a half) -->
-<link rel="stylesheet" href="/articles/looks.css?v=17">
+<link rel="stylesheet" href="/articles/looks.css?v=20">
 <script>(function(){var m=/[?&]look=(wall|blend|icons|bento)\b/.exec(location.search),c=document.documentElement.classList;if(m)c.add('look','look-'+m[1]);if(/[?&]wide=none\b/.test(location.search))c.add('wide-none')})()</script>
 </head>
 <body>
@@ -69,7 +69,7 @@
     <a data-ring="Read me" data-ring-reps="4" class="tile" href="/build-with-me/">
       <div class="tile-media tile-media--prints tile-icon">
         <figure class="print"><img src="/build-with-me/photo-first-builds.jpg" alt="" loading="lazy"></figure>
-        <canvas id="bricks" aria-hidden="true"></canvas>   <!-- the essay's hero loop, /build-with-me/bricks.js: shown in ?gaps=none -->
+        <canvas id="bricks" data-frame="30,36" data-cam-y="5.5" data-edge-fade=".35" aria-hidden="true"></canvas>   <!-- the essay's hero loop, /build-with-me/bricks.js: shown in ?gaps=none -->
       </div>
       <div class="tile-copy">
         <h2 class="tile-title">Build with me</h2>
@@ -98,18 +98,18 @@
         <img src="https://assets.vercel.com/image/upload/contentful/image/e5382hct74si/6bDBfXkLRo6M3mICMM4ATR/ee7c5e191b54862dbc8d351b782344c3/Geist_Serif_Blog_OG_15.png" alt="" loading="lazy">   <!-- Vercel's share image, from their CDN -->
       </div>
       <div class="tile-copy">
-        <h2 class="tile-title">Geist Serif <span class="tile-out" aria-hidden="true">&#x2197;</span></h2>
+        <h2 class="tile-title">Geist Serif<span class="tile-out" aria-hidden="true">&#x2197;</span></h2>
         <p class="tile-dek">WORDMARK&rsquo;s first open-source typeface with Vercel, the frontend cloud.</p>
         <p class="tile-site">vercel.com</p>
       </div>
     </a>
 
     <!-- tile--card (?look=bento): a feature somewhere else, shown as nothing but its share image, whole, with the
-         rule drawn over it, and over its foot the headline, an arrow and the site. Twice here to compare: half width, then all the way across -->
+         rule drawn over it, and over its foot the page's own share title (og:title, word for word), an arrow and the site. Twice here to compare: half width, then all the way across -->
     <a data-ring="Read me" data-ring-reps="4" class="tile tile--card" href="https://www.fastcompany.com/3064790/donald-trumps-crazy-handwriting-is-now-a-free-font-called-tiny-hand" target="_blank" rel="noopener">
       <div class="tile-media" style="--ar: 1920 / 1080"><img src="https://images.fastcompany.com/image/upload/f_auto,q_auto,c_fit/wp-cms/uploads/2016/10/3064790-poster-p-1-buzzfeed-has-created-a-new-font-based-on-donald-trumps-crazy-handwriting.jpg" alt="" loading="lazy"></div>   <!-- Fast Company's share image, from their CDN -->
       <div class="tile-copy">
-        <h2 class="tile-title">Tiny Hand <span class="tile-out" aria-hidden="true">&#x2197;</span></h2>
+        <h2 class="tile-title">Donald Trump&rsquo;s Crazy Handwriting Is Now A Free Font Called Tiny Hand<span class="tile-out" aria-hidden="true">&#x2197;</span></h2>   <!-- the page's own og:title, as it is -->
         <p class="tile-site">fastcompany.com</p>
       </div>
     </a>
@@ -117,7 +117,7 @@
     <a data-ring="Read me" data-ring-reps="4" class="tile tile--card tile--wide" href="https://www.fastcompany.com/3064790/donald-trumps-crazy-handwriting-is-now-a-free-font-called-tiny-hand" target="_blank" rel="noopener">
       <div class="tile-media" style="--ar: 1920 / 1080"><img src="https://images.fastcompany.com/image/upload/f_auto,q_auto,c_fit/wp-cms/uploads/2016/10/3064790-poster-p-1-buzzfeed-has-created-a-new-font-based-on-donald-trumps-crazy-handwriting.jpg" alt="" loading="lazy"></div>   <!-- Fast Company's share image, from their CDN -->
       <div class="tile-copy">
-        <h2 class="tile-title">Tiny Hand <span class="tile-out" aria-hidden="true">&#x2197;</span></h2>
+        <h2 class="tile-title">Donald Trump&rsquo;s Crazy Handwriting Is Now A Free Font Called Tiny Hand<span class="tile-out" aria-hidden="true">&#x2197;</span></h2>   <!-- the page's own og:title, as it is -->
         <p class="tile-site">fastcompany.com</p>
       </div>
     </a>
@@ -198,7 +198,7 @@
     if (open) open.classList.add('tile--wide');
   })();
 </script>
-<script src="/build-with-me/bricks.js?v=12" defer></script>
+<script src="/build-with-me/bricks.js?v=14" defer></script>
 <script src="/js/about-ring.js?v=21" defer></script>
 <script>
   // ?look=icons: the icon loops load and play only there

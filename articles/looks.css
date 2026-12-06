@@ -110,7 +110,7 @@
                    picture at any width.
    tile--card      a feature somewhere else: nothing but its share image, whole, in its own
                    shape (--ar), the rule drawn over it since its colours are its own, and
-                   over its foot the headline, an arrow and the site's name.
+                   over its foot the page's own share title, an arrow and the site's name.
 
    Which boxes are wide is the editor's call (tile--wide). The page only tidies: a half box
    left without a partner grows to full width (the script at the foot of index.html).
@@ -151,7 +151,7 @@
 .look-bento .ar-tiles .tile-title { --wght: 400; font-size: clamp(30px, calc(13.5 * var(--u)), 60px); --lh: 1.05em; line-height: var(--lh); letter-spacing: -0.02em; }
 .look-bento .ar-tiles .tile-title span { color: inherit; }
 .look-bento .ar-tiles .tile-dek { font-size: clamp(16px, calc(5.4 * var(--u)), 24px); --lh: 1.375em; line-height: var(--lh); margin-top: .5em; color: var(--text); max-width: 24em; }
-.look-bento .ar-tiles .tile-title .tile-out { display: inline; font-size: .62em; margin-left: .08em; vertical-align: .32em; }
+.look-bento .ar-tiles .tile-title .tile-out { display: inline; }   /* the font's own arrow, as drawn: not scaled, not raised, its own sidebearings */
 .look-bento .ar-tiles .tile-site { display: block; margin-top: 1em; font-size: 12px; line-height: 18px; letter-spacing: .1em; text-transform: uppercase; color: var(--text-muted); }
 
 /* side: loop left, words right */
@@ -227,11 +227,11 @@
   box-shadow: inset 0 0 0 1.5px var(--border); transition: box-shadow .3s;
 }
 .look-bento .ar-tiles a.tile.tile--card:hover::after { box-shadow: inset 0 0 0 1.5px var(--text-dim); }
-/* headline, arrow and site over the picture's foot, white on a shade whatever the theme */
+/* the page's own share title, an arrow and the site over the picture's foot, white on a shade whatever the theme */
 .look-bento .ar-tiles .tile.tile--card .tile-copy {
   position: absolute; inset: auto 0 0 0; padding: 25% 24px 21px;
   background: linear-gradient(to top, rgb(0 0 0 / .82), rgb(0 0 0 / .5) 45%, transparent);
 }
-.look-bento .ar-tiles .tile.tile--card .tile-title { font-size: clamp(24px, 4.2cqi, 39px); }
+.look-bento .ar-tiles .tile.tile--card .tile-title { font-size: clamp(20px, 4.2cqi, 39px); text-wrap: balance; }
 .look-bento .ar-tiles .tile.tile--card .tile-site { margin-top: 3px; color: rgb(255 255 255 / .72); }
 .look-bento .ar-tiles .tile.tile--card .tile-dek { display: none; }

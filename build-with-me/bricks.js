@@ -306,7 +306,7 @@
   /* ── GL ─────────────────────────────────────────────── */
   var VS = '#version 300 es\n' +
     'in vec3 aP; in vec3 aN; in vec3 iO; in float iYaw; in float iT; in vec3 iC; in float iX;\n' +
-    'uniform vec3 uCtr; uniform vec3 uCam; uniform vec2 uS; uniform float uTop; out vec3 vC;\n' +
+    'uniform vec3 uCtr; uniform vec3 uCam; uniform vec2 uS; uniform float uTop; uniform float uFade; out vec3 vC; out float vF;\n' +
     'vec3 rot(vec3 p, float a){ float c=cos(a*.6), s=sin(a*.6); p=vec3(p.x, p.y*c-p.z*s, p.y*s+p.z*c);\n' +
     '  c=cos(a); s=sin(a); return vec3(p.x*c+p.z*s, p.y, -p.x*s+p.z*c); }\n' +
     'vec3 turn(vec3 p, float a){ float c=cos(a), s=sin(a); return vec3(p.x*c+p.z*s, p.y, -p.x*s+p.z*c); }\n' +
@@ -315,15 +315,17 @@
     '  float x1=.70711*(q.x-q.z), z1=.70711*(q.x+q.z);\n' +
     '  float y2=q.y*.81650-z1*.57735, z2=q.y*.57735+z1*.81650;\n' +
     '  vC=iC*(.69+.31*n.y+.09*n.z-.09*n.x)*(uTop > .5 ? .45+.085*(q.y+9.5) : 1.);\n' +
-    '  gl_Position = uTop > .5 ? vec4(q.x*uS.x, -q.z*uS.y, -q.y*.01, 1.) : vec4(x1*uS.x, y2*uS.y, -z2*.01, 1.); }';
-  var FS = '#version 300 es\nprecision mediump float; in vec3 vC; uniform float uA; out vec4 o; void main(){ o=vec4(vC*uA,uA); }';
+    '  gl_Position = uTop > .5 ? vec4(q.x*uS.x, -q.z*uS.y, -q.y*.01, 1.) : vec4(x1*uS.x, y2*uS.y, -z2*.01, 1.);\n' +
+    // uFade: a piece thins out over this share of the half-width as it nears the left or right edge of the frame
+    '  vF = uFade > 0. ? 1. - smoothstep(1. - uFade, 1., abs(gl_Position.x)) : 1.; }';
+  var FS = '#version 300 es\nprecision mediump float; in vec3 vC; in float vF; uniform float uA; out vec4 o; void main(){ o=vec4(vC*uA*vF,uA*vF); }';
   function sh(type, src) { var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
     if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; }
   var prog = gl.createProgram();
   gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS));
   ['aP', 'aN', 'iO', 'iYaw', 'iT', 'iC', 'iX'].forEach(function (a, i) { gl.bindAttribLocation(prog, i, a); });
   gl.linkProgram(prog); gl.useProgram(prog);
-  var uCtr = gl.getUniformLocation(prog, 'uCtr'), uCam = gl.getUniformLocation(prog, 'uCam'), uS = gl.getUniformLocation(prog, 'uS'), uA = gl.getUniformLocation(prog, 'uA'), uTop = gl.getUniformLocation(prog, 'uTop');
+  var uCtr = gl.getUniformLocation(prog, 'uCtr'), uCam = gl.getUniformLocation(prog, 'uCam'), uS = gl.getUniformLocation(prog, 'uS'), uA = gl.getUniformLocation(prog, 'uA'), uTop = gl.getUniformLocation(prog, 'uTop'), uFade = gl.getUniformLocation(prog, 'uFade');
   // for looking things over: ?view=top looks straight down, ?hide=L,T,U,P leaves those kinds of piece out
   var TOP = /[?&]view=top/.test(location.search), HIDE = ((/[?&]hide=([\w,]+)/.exec(location.search) || [0, ''])[1]).split(',');
 
@@ -407,6 +409,13 @@
     });
   }
 
+  /* the frame, in studs: 26 across and 31 up, looking at a point 9.5 above the plate (the essay's
+     hero). Another page can ask for its own on the canvas: data-frame="w,h" and data-cam-y. */
+  var fr = (canvas.dataset.frame || '').split(',');
+  var FRAME_W = +fr[0] || 26, FRAME_H = +fr[1] || 31, CAM_Y = canvas.dataset.camY ? +canvas.dataset.camY : 9.5;
+  /* data-edge-fade=".3": pieces fade over that share of the half-width at the frame's sides rather than being
+     cut by them (a wheel rolling off goes front first, so the front wheel fades before the back one). Off in the essay. */
+  var FADE = +canvas.dataset.edgeFade || 0;
   var W = 0, Hpx = 0;
   function resize() {
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -417,11 +426,12 @@
     resize(); if (!W || !Hpx) return;
     fill(t);
     gl.viewport(0, 0, W, Hpx); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-    var px = Math.min(W / 26, Hpx / 31);        // pixels per stud
-    gl.uniform3f(uCam, PLATE_X / 2, 9.5, PLATE_Z / 2);
+    var px = Math.min(W / FRAME_W, Hpx / FRAME_H);        // pixels per stud
+    gl.uniform3f(uCam, PLATE_X / 2, CAM_Y, PLATE_Z / 2);
     gl.uniform2f(uS, 2 * px / W, 2 * px / Hpx);
     var pd = plate.data; pd[0] = pd[1] = pd[2] = pd[3] = 0; pd[4] = 0; pd[8] = 0; pd[5] = COL.plate[0]; pd[6] = COL.plate[1]; pd[7] = COL.plate[2];
-    gl.uniform3f(uCtr, 0, 0, 0); gl.uniform1f(uA, 1); gl.uniform1f(uTop, TOP ? 1 : 0);
+    gl.uniform3f(uCtr, 0, 0, 0); gl.uniform1f(uA, 1); gl.uniform1f(uTop, TOP ? 1 : 0); gl.uniform1f(uFade, FADE);
+    if (FADE) { gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); }
     gl.bindVertexArray(plate.vao); gl.bindBuffer(gl.ARRAY_BUFFER, plate.ib); gl.bufferSubData(gl.ARRAY_BUFFER, 0, pd);
     gl.drawArraysInstanced(gl.TRIANGLES, 0, plate.verts, 1);
     KINDS.forEach(function (kind) {
@@ -432,7 +442,7 @@
       var clear = kind === 'T' || kind === 'O';
       if (clear) { gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); gl.uniform1f(uA, kind === 'O' ? .72 : .4); }
       gl.drawArraysInstanced(gl.TRIANGLES, 0, m.verts, m.instances);
-      if (clear) { gl.disable(gl.BLEND); gl.depthMask(true); gl.uniform1f(uA, 1); }
+      if (clear) { if (!FADE) gl.disable(gl.BLEND); gl.depthMask(true); gl.uniform1f(uA, 1); }
     });
   }
 
