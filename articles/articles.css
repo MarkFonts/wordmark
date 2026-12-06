@@ -172,5 +172,8 @@ a.tile:hover .tile-media--prints .print img { transform: none; }
 .footer-links a:hover { color: var(--text); }
 .footer-credit { font-variation-settings: 'wght' 400; font-size: 14px; --lh: 21px; line-height: var(--lh); color: var(--text); opacity: 0.2; }
 .footer-credit a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
-#footer-letterbox { width: 100%; overflow: hidden; }
+/* As on the homepage: the canvas has 20vh of blank headroom above the letters (topPadVh) for the
+   glyphs the cursor throws upward, pulled up under the links so the letters sit 15px below the footer. */
+.ar-foot { position: relative; z-index: 2; }
+#footer-letterbox { width: 100%; position: relative; z-index: 1; margin-top: calc(15px - 20vh); }
 #lb-footer { display: block; margin: 0 auto; cursor: crosshair; }

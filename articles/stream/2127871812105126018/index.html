@@ -18,13 +18,13 @@
 <link rel="stylesheet" href="/css/case.css?v=130">
 <link rel="stylesheet" href="/shared/src/scrollover.css">
 <link rel="stylesheet" href="/css/about-ring.css?v=16">
-<link rel="stylesheet" href="/articles/articles.css?v=5">
+<link rel="stylesheet" href="/articles/articles.css?v=6">
 <!-- two versions to compare: /articles/ has an empty column between parts and column-sized
      row gaps; /articles/?gaps=none has no empty columns -->
 <script>if(/[?&]gaps=none\b/.test(location.search))document.documentElement.classList.add('gaps-none')</script>
 <!-- three looks to compare (articles/looks.css): ?look=wall, ?look=blend, ?look=icons, ?look=bento (add &wide=none to see every lead as a half) -->
 <link rel="stylesheet" href="/articles/looks.css?v=21">
-<script>(function(){var m=/[?&]look=(wall|blend|icons|bento)\b/.exec(location.search),c=document.documentElement.classList;if(m)c.add('look','look-'+m[1]);if(/[?&]wide=none\b/.test(location.search))c.add('wide-none')})()</script>
+<script>(function(){var m=/[?&]look=(wall|blend|icons|bento)\b/.exec(location.search),c=document.documentElement.classList;if(!/[?&]look=none\b/.test(location.search))c.add('look','look-'+(m?m[1]:'bento'));if(/[?&]wide=none\b/.test(location.search))c.add('wide-none')})()</script>
 </head>
 <body>
 
@@ -55,8 +55,10 @@
 <footer class="ar-foot wm-grid">
   <div class="footer-brick">
     <nav class="footer-links" aria-label="Contact links">
-      <a href="https://www.instagram.com/wordmark.nyc/" target="_blank" rel="noopener">ig</a>
       <a href="https://twitter.com/MarkFonts" target="_blank" rel="noopener">tw</a>
+      <a href="/articles/">articles</a>
+      <a href="https://www.instagram.com/wordmark.nyc/" target="_blank" rel="noopener">ig</a>
+      <a href="/about/">about</a>
       <a href="https://www.linkedin.com/in/markfonts/" target="_blank" rel="noopener">in</a>
       <a id="contact-link" rel="noopener">mark&#128386;wordmark.nyc</a>
       <script>
@@ -67,7 +69,6 @@
         link.addEventListener("mousedown",armMailto);
         link.addEventListener("focus",armMailto);
       </script>
-      <a href="/about/">about</a>
     </nav>
     <p class="footer-credit">&copy; 2026 Mark Davis and WORDMARK.<br>Letterbox footer pretext effect was created by <a href="https://charlieclark.co/" target="_blank" rel="noopener">Charlie Clark</a>.</p>
   </div>
@@ -79,7 +80,7 @@
     words: ['WORDMARK'],
     largeFontFamily: '"CalSans", -apple-system, sans-serif',
     fillFontFamily: '"CalSans", -apple-system, sans-serif',
-    fillSize: 10, widthFraction: 0.98, minFillSize: 6, ink: '--text',
+    fillSize: 10, widthFraction: 0.98, topPadVh: 0.2, maxWidth: Infinity, minFillSize: 6, ink: '--text',
     speckle: { share: 1 / 6, groups: 5 },   // one canvas: nothing slides between two layers here
     pointer: 'window',
     hdr: { gain: 1, twinkle: { mode: 'stars', share: 1 / 6, peak: 2.5 } },
