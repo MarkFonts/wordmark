@@ -1,0 +1,580 @@
+{
+  "__typename": "Tweet",
+  "favorite_count": 1494,
+  "lang": "en",
+  "possibly_sensitive": false,
+  "created_at": "2026-11-22T00:51:47.000Z",
+  "display_text_range": [
+    0,
+    272
+  ],
+  "entities": {
+    "media": [
+      {
+        "display_url": "pic.x.com/fZTFDu40iN",
+        "expanded_url": "https://x.com/MarkFonts/status/2124304805006897439/photo/1",
+        "indices": [
+          273,
+          296
+        ],
+        "url": "https://t.co/fZTFDu40iN"
+      }
+    ]
+  },
+  "id_str": "2124304805006897439",
+  "text": "G¹ curves vs G² curves\nApple exclusively uses curves with uninterrupted geometric continuity. You cannot see an “edge” in their reflections because they are gradual.\n\nGood type design relies on the same Bézier math. Abrupt shifts feel like “bumps” that type designers fix. https://t.co/fZTFDu40iN",
+  "user": {
+    "id_str": "11607102",
+    "name": "Mark Davis",
+    "screen_name": "MarkFonts",
+    "is_blue_verified": true,
+    "profile_image_shape": "Circle",
+    "verified": false,
+    "profile_image_url_https": "https://pbs.twimg.com/profile_images/1456084731242631173/wBpeywOg_normal.jpg"
+  },
+  "edit_control": {
+    "edit_tweet_ids": [
+      "2124304805006897439"
+    ],
+    "editable_until_msecs": "1795312307000",
+    "edits_remaining": "5",
+    "is_edit_eligible": false
+  },
+  "mediaDetails": [
+    {
+      "display_url": "pic.x.com/fZTFDu40iN",
+      "expanded_url": "https://x.com/MarkFonts/status/2124304805006897439/photo/1",
+      "ext_media_availability": {
+        "status": "Available"
+      },
+      "indices": [
+        273,
+        296
+      ],
+      "media_url_https": "https://pbs.twimg.com/media/HXsJNTaXsAA-7Xd.jpg",
+      "original_info": {
+        "focus_rects": [
+          {
+            "h": 672,
+            "w": 1200,
+            "x": 0,
+            "y": 528
+          },
+          {
+            "h": 1200,
+            "w": 1200,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "h": 1200,
+            "w": 1053,
+            "x": 74,
+            "y": 0
+          },
+          {
+            "h": 1200,
+            "w": 600,
+            "x": 300,
+            "y": 0
+          },
+          {
+            "h": 1200,
+            "w": 1200,
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "height": 1200,
+        "width": 1200
+      },
+      "sizes": {
+        "large": {
+          "h": 1200,
+          "resize": "fit",
+          "w": 1200
+        },
+        "medium": {
+          "h": 1200,
+          "resize": "fit",
+          "w": 1200
+        },
+        "small": {
+          "h": 680,
+          "resize": "fit",
+          "w": 680
+        },
+        "thumb": {
+          "h": 150,
+          "resize": "crop",
+          "w": 150
+        }
+      },
+      "type": "photo",
+      "url": "https://t.co/fZTFDu40iN"
+    },
+    {
+      "display_url": "pic.x.com/fZTFDu40iN",
+      "expanded_url": "https://x.com/MarkFonts/status/2124304805006897439/photo/2",
+      "ext_media_availability": {
+        "status": "Available"
+      },
+      "indices": [
+        273,
+        296
+      ],
+      "media_url_https": "https://pbs.twimg.com/media/HXsJNTaXMAAIbq-.jpg",
+      "original_info": {
+        "focus_rects": [
+          {
+            "h": 543,
+            "w": 970,
+            "x": 0,
+            "y": 335
+          },
+          {
+            "h": 970,
+            "w": 970,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "h": 970,
+            "w": 851,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "h": 970,
+            "w": 485,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "h": 970,
+            "w": 970,
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "height": 970,
+        "width": 970
+      },
+      "sizes": {
+        "large": {
+          "h": 970,
+          "resize": "fit",
+          "w": 970
+        },
+        "medium": {
+          "h": 970,
+          "resize": "fit",
+          "w": 970
+        },
+        "small": {
+          "h": 680,
+          "resize": "fit",
+          "w": 680
+        },
+        "thumb": {
+          "h": 150,
+          "resize": "crop",
+          "w": 150
+        }
+      },
+      "type": "photo",
+      "url": "https://t.co/fZTFDu40iN"
+    },
+    {
+      "display_url": "pic.x.com/fZTFDu40iN",
+      "expanded_url": "https://x.com/MarkFonts/status/2124304805006897439/photo/3",
+      "ext_media_availability": {
+        "status": "Available"
+      },
+      "indices": [
+        273,
+        296
+      ],
+      "media_url_https": "https://pbs.twimg.com/media/HXsJNTfWcAEWWH0.jpg",
+      "original_info": {
+        "focus_rects": [
+          {
+            "h": 672,
+            "w": 1200,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "h": 1200,
+            "w": 1200,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "h": 1200,
+            "w": 1053,
+            "x": 74,
+            "y": 0
+          },
+          {
+            "h": 1200,
+            "w": 600,
+            "x": 300,
+            "y": 0
+          },
+          {
+            "h": 1200,
+            "w": 1200,
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "height": 1200,
+        "width": 1200
+      },
+      "sizes": {
+        "large": {
+          "h": 1200,
+          "resize": "fit",
+          "w": 1200
+        },
+        "medium": {
+          "h": 1200,
+          "resize": "fit",
+          "w": 1200
+        },
+        "small": {
+          "h": 680,
+          "resize": "fit",
+          "w": 680
+        },
+        "thumb": {
+          "h": 150,
+          "resize": "crop",
+          "w": 150
+        }
+      },
+      "type": "photo",
+      "url": "https://t.co/fZTFDu40iN"
+    },
+    {
+      "display_url": "pic.x.com/fZTFDu40iN",
+      "expanded_url": "https://x.com/MarkFonts/status/2124304805006897439/photo/4",
+      "ext_media_availability": {
+        "status": "Available"
+      },
+      "indices": [
+        273,
+        296
+      ],
+      "media_url_https": "https://pbs.twimg.com/media/HXsJNTZXUAAtoAr.jpg",
+      "original_info": {
+        "focus_rects": [
+          {
+            "h": 672,
+            "w": 1200,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "h": 1200,
+            "w": 1200,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "h": 1200,
+            "w": 1053,
+            "x": 74,
+            "y": 0
+          },
+          {
+            "h": 1200,
+            "w": 600,
+            "x": 300,
+            "y": 0
+          },
+          {
+            "h": 1200,
+            "w": 1200,
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "height": 1200,
+        "width": 1200
+      },
+      "sizes": {
+        "large": {
+          "h": 1200,
+          "resize": "fit",
+          "w": 1200
+        },
+        "medium": {
+          "h": 1200,
+          "resize": "fit",
+          "w": 1200
+        },
+        "small": {
+          "h": 680,
+          "resize": "fit",
+          "w": 680
+        },
+        "thumb": {
+          "h": 150,
+          "resize": "crop",
+          "w": 150
+        }
+      },
+      "type": "photo",
+      "url": "https://t.co/fZTFDu40iN"
+    }
+  ],
+  "photos": [
+    {
+      "backgroundColor": {
+        "red": 204,
+        "green": 214,
+        "blue": 221
+      },
+      "cropCandidates": [
+        {
+          "h": 672,
+          "w": 1200,
+          "x": 0,
+          "y": 528
+        },
+        {
+          "h": 1200,
+          "w": 1200,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "h": 1200,
+          "w": 1053,
+          "x": 74,
+          "y": 0
+        },
+        {
+          "h": 1200,
+          "w": 600,
+          "x": 300,
+          "y": 0
+        },
+        {
+          "h": 1200,
+          "w": 1200,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "expandedUrl": "https://x.com/MarkFonts/status/2124304805006897439/photo/1",
+      "url": "https://pbs.twimg.com/media/HXsJNTaXsAA-7Xd.jpg",
+      "width": 1200,
+      "height": 1200
+    },
+    {
+      "backgroundColor": {
+        "red": 204,
+        "green": 214,
+        "blue": 221
+      },
+      "cropCandidates": [
+        {
+          "h": 543,
+          "w": 970,
+          "x": 0,
+          "y": 335
+        },
+        {
+          "h": 970,
+          "w": 970,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "h": 970,
+          "w": 851,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "h": 970,
+          "w": 485,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "h": 970,
+          "w": 970,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "expandedUrl": "https://x.com/MarkFonts/status/2124304805006897439/photo/2",
+      "url": "https://pbs.twimg.com/media/HXsJNTaXMAAIbq-.jpg",
+      "width": 970,
+      "height": 970
+    },
+    {
+      "backgroundColor": {
+        "red": 204,
+        "green": 214,
+        "blue": 221
+      },
+      "cropCandidates": [
+        {
+          "h": 672,
+          "w": 1200,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "h": 1200,
+          "w": 1200,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "h": 1200,
+          "w": 1053,
+          "x": 74,
+          "y": 0
+        },
+        {
+          "h": 1200,
+          "w": 600,
+          "x": 300,
+          "y": 0
+        },
+        {
+          "h": 1200,
+          "w": 1200,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "expandedUrl": "https://x.com/MarkFonts/status/2124304805006897439/photo/3",
+      "url": "https://pbs.twimg.com/media/HXsJNTfWcAEWWH0.jpg",
+      "width": 1200,
+      "height": 1200
+    },
+    {
+      "backgroundColor": {
+        "red": 204,
+        "green": 214,
+        "blue": 221
+      },
+      "cropCandidates": [
+        {
+          "h": 672,
+          "w": 1200,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "h": 1200,
+          "w": 1200,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "h": 1200,
+          "w": 1053,
+          "x": 74,
+          "y": 0
+        },
+        {
+          "h": 1200,
+          "w": 600,
+          "x": 300,
+          "y": 0
+        },
+        {
+          "h": 1200,
+          "w": 1200,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "expandedUrl": "https://x.com/MarkFonts/status/2124304805006897439/photo/4",
+      "url": "https://pbs.twimg.com/media/HXsJNTZXUAAtoAr.jpg",
+      "width": 1200,
+      "height": 1200
+    }
+  ],
+  "conversation_count": 23,
+  "news_action_type": "conversation",
+  "quoted_tweet": {
+    "favorite_count": 21,
+    "in_reply_to_screen_name": "joshpuckett",
+    "in_reply_to_status_id_str": "2123869214733922382",
+    "in_reply_to_user_id_str": "11777842",
+    "lang": "en",
+    "reply_count": 5,
+    "retweet_count": 0,
+    "created_at": "2026-11-21T15:58:53.000Z",
+    "display_text_range": [
+      35,
+      128
+    ],
+    "entities": {
+      "user_mentions": [
+        {
+          "id_str": "11777842",
+          "indices": [
+            0,
+            12
+          ],
+          "name": "joshpuckett",
+          "screen_name": "joshpuckett"
+        },
+        {
+          "id_str": "14801455",
+          "indices": [
+            13,
+            23
+          ],
+          "name": "Thierry Blancpain",
+          "screen_name": "blancpain"
+        },
+        {
+          "id_str": "11607102",
+          "indices": [
+            24,
+            34
+          ],
+          "name": "Mark Davis",
+          "screen_name": "MarkFonts"
+        }
+      ]
+    },
+    "id_str": "2124170695110541484",
+    "text": "@joshpuckett @blancpain @MarkFonts now I need to know what a g2 curve haha what is this math?? So cool. Do all shapes have them?",
+    "user": {
+      "id_str": "3456407360",
+      "name": "Jacob Medure",
+      "screen_name": "jacobs__blue",
+      "is_blue_verified": true,
+      "profile_image_shape": "Circle",
+      "verified": false,
+      "profile_image_url_https": "https://pbs.twimg.com/profile_images/2062575531636432897/tx765fL5_normal.jpg"
+    },
+    "edit_control": {
+      "edit_tweet_ids": [
+        "2124170695110541484"
+      ],
+      "editable_until_msecs": "1795280333000",
+      "edits_remaining": "5",
+      "is_edit_eligible": false
+    },
+    "isEdited": false,
+    "isStaleEdit": false
+  },
+  "isEdited": false,
+  "isStaleEdit": false,
+  "note_tweet": {
+    "id": "Tm90ZVR3ZWV0UmVzdWx0czoyMTI0MzA0ODA0OTM1NjA2Mjcy"
+  }
+}

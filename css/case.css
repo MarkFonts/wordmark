@@ -175,6 +175,9 @@ section[id] { scroll-margin-top: var(--nav-h); }
 .pill:hover { opacity: 0.78; }
 /* the scrollover is the hover (shared/src/scrollover.css): no dim */
 .pill[data-scrollover]:hover { opacity: 1; }
+/* this file's reset (padding: 0 on everything) is unlayered and beats the scrollover's layered rule: without this the
+   last repeat of each run touches the first of the next */
+[data-scrollover] .so-run { padding-inline-end: var(--so-gap); }
 .pill--lg { font-size: clamp(20px, 2.4vw, 30px); height: round(nearest, 1.9em, var(--bl)); padding: 0 0.7em; }
 .pill--ghost { color: var(--text); background: transparent; box-shadow: inset 0 0 0 1.5px var(--text); }
 .pill .arrow { position: relative; top: 0.06em; }

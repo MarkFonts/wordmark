@@ -51,9 +51,30 @@ def player(m, src_prefix):
 
 
 def media(m, src_prefix, cls):
-    dur = f'<span class="st-dur">&#9654; {m["duration"]}</span>' if m["kind"] == "video" else ""
+    # a GIF comes from X as a video with no length: it gets the mark and the word
+    dur = f'<span class="st-dur">&#9654; {m.get("duration", "GIF")}</span>' if m["kind"] == "video" else ""
     return (f'<{cls[0]} class="{cls[1]}"{cls[2]}><img src="{src_prefix}{m.get("poster", m["src"])}" width="{m["width"]}" height="{m["height"]}"'
             f' alt="{html.escape(m["alt"])}" loading="lazy">{dur}</{cls[0]}>')
+
+
+def every(m):
+    return m if isinstance(m, list) else ([m] if m else [])
+
+
+def swipe(ms, src_prefix, own_page):
+    """A tweet with several pictures: all of them in one row to swipe through sideways, one at a time.
+    The row takes the first picture's shape (not taller than 5:4, so a phone screenshot does not own the page)."""
+    cls = "si-media" if own_page else "st-media"
+    slides = "".join(player(m, src_prefix) if own_page and m.get("video") else media(m, src_prefix, ("div", cls, "")) for m in ms)
+    w, h = ms[0]["width"], min(ms[0]["height"], round(ms[0]["width"] * 1.25))
+    icon = lambda name: f'<span class="wm-icon material-symbols-outlined" style="font-size:22px;--icon-opsz:24" aria-hidden="true" translate="no">{name}</span>'
+    dots = "".join(f'<button type="button" class="sw-dot{" on" if n == 0 else ""}" aria-label="Picture {n + 1} of {len(ms)}"></button>' for n in range(len(ms)))
+    # the bar under the row: back, a dot for each picture (the one in view long), next
+    bar = (f'<div class="sw-bar"><button type="button" class="sw-arrow sw-prev" aria-label="Previous picture">{icon("chevron_left")}</button>'
+           f'<div class="sw-dots">{dots}</div>'
+           f'<button type="button" class="sw-arrow sw-next" aria-label="Next picture">{icon("chevron_right")}</button></div>')
+    return (f'<div class="st-swipe-wrap"><div class="st-swipe{" si-swipe" if own_page else ""}" style="--ar: {w} / {h}; --ar-n: {w / h:.4f}" tabindex="0"'
+            f' aria-label="{len(ms)} pictures: swipe sideways">{slides}</div><span class="st-dur st-n" aria-hidden="true">1/{len(ms)}</span>{bar}</div>')
 
 
 def quote(q, links):
@@ -76,10 +97,15 @@ def column(items):
         # a picture over twice as tall as wide (a phone screen) is cropped from its top
         tall = " st-media--tall" if mm and mm["height"] > 2 * mm["width"] else ""
         m = media(mm, "stream/", ("div", "st-media" + tall, "")) if mm else ""
-        out.append(
-            f'  <li{held}><a href="stream/{it["id"]}/">'
-            f'<p class="st-meta"><span class="st-who">{who(it)}</span><time class="st-when" datetime="{it["date"]}">{when(it["date"])}</time></p>'
-            f'<p class="st-text">{text(it["text"], False)}</p>{m}{quote(it.get("quote"), False)}</a></li>')
+        head = (f'<p class="st-meta"><span class="st-who">{who(it)}</span><time class="st-when" datetime="{it["date"]}">{when(it["date"])}</time></p>'
+                f'<p class="st-text">{text(it["text"], False)}</p>')
+        if len(every(it.get("media"))) > 1:
+            # the row has buttons, and a button cannot sit inside a link: the link stops above the row and starts again below it
+            q = quote(it.get("quote"), False)
+            q = f'<a href="stream/{it["id"]}/" tabindex="-1">{q}</a>' if q else ""
+            out.append(f'  <li class="st-multi"{held}><a href="stream/{it["id"]}/">{head}</a>{swipe(every(it.get("media")), "stream/", False)}{q}</li>')
+            continue
+        out.append(f'  <li{held}><a href="stream/{it["id"]}/">{head}{m}{quote(it.get("quote"), False)}</a></li>')
     out.append("</ol>")
     if len(items) > FIRST:
         out.append(f'<button type="button" class="stream-more pill pill--ghost" data-step="{FIRST}">More tweets</button>')
@@ -96,6 +122,8 @@ def page(it, shell):
         pic = media(m, "../", ("a", "si-media", f' href="{link}" target="_blank" rel="noopener"'))
     else:
         pic = ""
+    if len(every(it.get("media"))) > 1:
+        pic = swipe(every(it.get("media")), "../", True)
     words = it["text"]
     body = f"""<div class="wm-grid"><a class="si-back" href="/articles/">&larr; Articles</a></div>
 <article class="si wm-grid">

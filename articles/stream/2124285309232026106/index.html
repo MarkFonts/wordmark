@@ -16,10 +16,10 @@ many adopt the style because clients can’t tell the difference between intenti
 <link rel="stylesheet" href="/shared/src/icon.css">
 <link rel="stylesheet" href="/shared/src/themeSwitch.css">
 <link rel="stylesheet" href="/shared/src/grid.css">
-<link rel="stylesheet" href="/css/case.css?v=130">
+<link rel="stylesheet" href="/css/case.css?v=135">
 <link rel="stylesheet" href="/shared/src/scrollover.css">
 <link rel="stylesheet" href="/css/about-ring.css?v=16">
-<link rel="stylesheet" href="/articles/articles.css?v=7">
+<link rel="stylesheet" href="/articles/articles.css?v=15">
 <!-- two versions to compare: /articles/ has an empty column between parts and column-sized
      row gaps; /articles/?gaps=none has no empty columns -->
 <script>if(/[?&]gaps=none\b/.test(location.search))document.documentElement.classList.add('gaps-none')</script>
@@ -110,6 +110,29 @@ many adopt the style because clients can’t tell the difference between intenti
   })();
 </script>
 <script>
+  // the tweets column says where there is more: a fade at the bottom until its end, one at the top once it has moved
+  (function () {
+    var col = document.querySelector('.ar-stream'); if (!col) return;
+    function mark() {
+      var room = col.scrollHeight - col.clientHeight;
+      col.classList.toggle('more-above', col.scrollTop > 4);
+      col.classList.toggle('more-below', room > 4 && col.scrollTop < room - 4);
+    }
+    // pinned beside the articles, the column ends a gutter above the bottom of the window, wherever its top is:
+    // under the heading at first, under the bar once the page has moved. So its fade is on screen from the start
+    function fit() {
+      if (getComputedStyle(col).position !== 'sticky') { col.style.maxHeight = ''; return mark(); }
+      var gut = parseFloat(getComputedStyle(col).top) - document.querySelector('.cs-nav').offsetHeight || 0;
+      col.style.maxHeight = Math.max(240, innerHeight - col.getBoundingClientRect().top - gut) + 'px';
+      mark();
+    }
+    col.addEventListener('scroll', mark, { passive: true });
+    addEventListener('scroll', fit, { passive: true });
+    addEventListener('resize', fit);
+    fit();
+    if (window.ResizeObserver) new ResizeObserver(mark).observe(col.querySelector('.stream') || col);
+    mark();
+  })();
   // "More tweets": the held ones are already in the page; this shows the next lot and goes when none are left
   (function () {
     var b = document.querySelector('.stream-more');
@@ -120,6 +143,37 @@ many adopt the style because clients can’t tell the difference between intenti
       if (held.length <= n) b.remove();
     });
   })();
+</script>
+<script>
+  // a row of pictures: the count and the bar's dots follow the one in view; the arrows and dots move it
+  document.querySelectorAll('.st-swipe').forEach(function (row) {
+    var n = row.children.length, wrap = row.parentNode, tag = wrap.querySelector('.st-n');
+    var dots = [].slice.call(wrap.querySelectorAll('.sw-dot')), prev = wrap.querySelector('.sw-prev'), next = wrap.querySelector('.sw-next');
+    function at() { return Math.max(0, Math.min(n - 1, Math.round(row.scrollLeft / row.clientWidth))); }
+    function go(i) { row.scrollTo({ left: Math.max(0, Math.min(n - 1, i)) * row.clientWidth, behavior: 'smooth' }); }
+    function mark() {
+      var i = at();
+      if (tag) tag.textContent = (i + 1) + '/' + n;
+      dots.forEach(function (d, j) { d.classList.toggle('on', j === i); });
+      if (prev) prev.disabled = i === 0;
+      if (next) next.disabled = i === n - 1;
+    }
+    row.addEventListener('scroll', mark, { passive: true });
+    dots.forEach(function (d, j) { d.addEventListener('click', function () { go(j); }); });
+    if (prev) prev.addEventListener('click', function () { go(at() - 1); });
+    if (next) next.addEventListener('click', function () { go(at() + 1); });
+    mark();
+    // the chevrons are the icon face's; where it cannot spell them, the system face's arrows stand in
+    function glyphs() {
+      [prev, next].forEach(function (b) {
+        var ic = b && b.querySelector('.wm-icon'); if (!ic) return;
+        var probe = ic.cloneNode(true); probe.style.cssText += ';position:absolute;visibility:hidden;width:auto;overflow:visible;white-space:nowrap';
+        document.body.appendChild(probe); var ok = probe.getBoundingClientRect().width < 2 * parseFloat(getComputedStyle(probe).fontSize); probe.remove();
+        if (!ok) { ic.textContent = b === prev ? '\u2190' : '\u2192'; ic.classList.remove('material-symbols-outlined'); ic.classList.add('sw-arrow-sys'); }
+      });
+    }
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(glyphs); else glyphs();
+  });
 </script>
 <script src="/build-with-me/bricks.js?v=14" defer></script>
 <script src="/js/about-ring.js?v=21" defer></script>
