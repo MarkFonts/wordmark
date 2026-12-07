@@ -146,6 +146,14 @@ a.tile:hover .tile-media--prints .print img { transform: none; }
 .st-when { --geom: 100; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--text-dim); }
 .st-text { font-size: 18px; --lh: 27px; line-height: var(--lh); }
 .st-at { color: var(--signal-ink); }
+/* phone: the tweets are an aside under the articles, so the column is squeezed in a grid column
+   on each side (10 of the 12) and its words are a size down */
+@media (max-width: 680px) {
+  .ar-stream { padding-inline: calc(var(--grid-col) + var(--grid-gutter)); }
+  .ar-stream .st-text { font-size: 16px; --lh: 24px; }
+  /* the column's name, which on wide screens sits up in the page's head beside "Articles" */
+  .ar-stream::before { content: 'Tweets'; display: block; font-family: 'CalSans', sans-serif; font-variation-settings: 'GEOM' 25, 'SHRP' 0, 'ital' 0, 'wght' 700; font-size: 36px; --lh: 39px; line-height: var(--lh); letter-spacing: -0.02em; margin-block: 24px 18px; }
+}
 .st-media { position: relative; border-radius: var(--r); overflow: hidden; }
 .st-media img { display: block; width: 100%; height: auto; max-height: 360px; object-fit: cover; object-position: center; }
 .st-media--tall img { object-position: top; }
