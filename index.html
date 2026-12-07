@@ -67,7 +67,7 @@
 <link rel="stylesheet" href="shared/src/icon.css">
 <link rel="stylesheet" href="shared/src/themeSwitch.css">
 <link rel="stylesheet" href="shared/src/grid.css">
-<link rel="stylesheet" href="css/main.css?v=61">
+<link rel="stylesheet" href="css/main.css?v=70">
 <link rel="stylesheet" href="css/cta-b.css?v=4">
 <link rel="stylesheet" href="css/cta-modal.css?v=6">
 <link rel="stylesheet" href="css/about-ring.css?v=16">
@@ -286,6 +286,12 @@
     <!-- portrait rides its OWN sticky track (top-anchored) so its pin duration is
          decoupled from the footer: track height = how long it stays stuck -->
     <div class="portrait-track">
+      <!-- the way to /articles: the share loop (1080 square, see-through) with the word beside it.
+           The loop plays where motion is welcome; otherwise its still (the poster) stands in. -->
+      <div class="articles-track"><div class="footer-articles"><a class="fa" href="/articles/">
+        <span class="fa-loop"><video poster="articles/loop.png" width="1080" height="1080" autoplay muted loop playsinline preload="metadata" aria-hidden="true"><source src="articles/loop.mov" type='video/quicktime; codecs="hvc1"'><source src="articles/loop.webm" type="video/webm"></video></span>
+        <span class="fa-copy"><span class="work-headline fa-word">articles</span><span class="para fa-dek">Mark&rsquo;s remarks.</span></span>
+      </a></div></div>
       <div class="footer-portrait"><a class="about-me" href="/about/" data-ring="About Wordmark" data-ring-src="portrait" data-ring-corner aria-label="About WORDMARK"><img src="links/pngs/DSC07752.jpeg" alt="Mark Davis" width="440" height="293" loading="lazy"></a></div>
     </div>
     <!-- footer nested in the stage: not sticky, sits at the bottom-left and rises
@@ -335,7 +341,7 @@
 <script src="js/headline.js?v=22"></script>
 <script src="js/flapjack.js"></script>
 <script src="js/dek.js"></script>
-<script src="js/site.js?v=15"></script>
+<script src="js/site.js?v=16"></script>
 <script src="js/cta-ab.js?v=8"></script>
 <script src="js/cta-modal.js?v=8"></script>
 <script type="module">
