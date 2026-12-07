@@ -1163,5 +1163,14 @@ footer {
   .footer-articles { position: sticky; top: 15vh; }
 }
 @media (max-width: 680px) {
-  .footer-articles { margin-top: 48px; --fa-h: 176px; }
+  /* phone: the picture runs edge to edge, like the portrait under it. The square is drawn wider
+     than the screen (116vw) and centred, so what hangs off each side is only its empty margin:
+     across the whole loop the sheet, pen and arm stay inside the middle 84% of the square. The
+     block is full bleed and clips that margin so the page cannot scroll sideways. */
+  .footer-articles { margin-top: 24px; margin-inline: calc(-1 * var(--grid-margin)); overflow: clip; --fa-h: 116vw; }
+  .fa { display: block; width: 100%; max-width: none; }
+  .fa-loop { display: block; margin-left: calc((100vw - var(--fa-h)) / 2); }
+  .fa-copy { left: calc(var(--fa-h) * .52 + (100vw - var(--fa-h)) / 2); }
+  /* the line under the word sits close to it (the work copy's 27px gap is for a paragraph under a headline) */
+  .fa .fa-dek { margin-top: 6px; }
 }
