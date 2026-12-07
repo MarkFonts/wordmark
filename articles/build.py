@@ -113,6 +113,31 @@ def column(items):
     return "\n".join(out)
 
 
+SITE = "https://wordmark.nyc/articles/"
+
+
+def share(it, title):
+    """An item's own share tags: its words, and its own picture when it has one (a video's still),
+    else the picture /articles shares. The loop (og:video) belongs to /articles alone."""
+    m = first(it.get("media"))
+    if m:
+        pic, w, h, alt = f'{SITE}stream/{m.get("poster", m["src"])}', m["width"], m["height"], m["alt"]
+    else:
+        pic, w, h, alt = f"{SITE}og.jpg", 1200, 630, "Articles: Mark’s remarks. A hand drawing the letter a, over the WORDMARK letterbox."
+    tags = [f'<meta property="og:title" content="{title} — WORDMARK">',
+            f'<meta property="og:description" content="{html.escape(it["text"])}">',
+            f'<meta property="og:url" content="{SITE}stream/{it["id"]}/">',
+            '<meta property="og:type" content="article">',
+            f'<meta property="og:image" content="{pic}">',
+            f'<meta property="og:image:width" content="{w}">',
+            f'<meta property="og:image:height" content="{h}">']
+    if alt:
+        tags.append(f'<meta property="og:image:alt" content="{html.escape(alt)}">')
+    tags += ['<meta name="twitter:card" content="summary_large_image">',
+             f'<meta name="twitter:image" content="{pic}">']
+    return "\n".join(tags)
+
+
 def page(it, shell):
     link = url(it)
     m = first(it.get("media"))
@@ -136,6 +161,7 @@ def page(it, shell):
   </div>
 </article>"""
     title = html.escape(words if len(words) <= 60 else words[:57].rstrip() + "…")
+    shell = re.sub(r"<!-- share:start -->.*?<!-- share:end -->", lambda _: share(it, title), shell, flags=re.S)
     return (shell.replace("<title>Articles — WORDMARK</title>", f"<title>{title} — WORDMARK</title>")
                  .replace('content="Articles from WORDMARK."', f'content="{html.escape(it["text"])}"')
                  .replace('href="https://wordmark.nyc/articles/"', f'href="https://wordmark.nyc/articles/stream/{it["id"]}/"')

@@ -255,7 +255,7 @@
   function update() {
     var s = scrollNow(), vh = window.innerHeight;
     var rampStart   = A.b1 - vh;          // block 1's top enters the viewport
-    var revealStart = A.max - vh;         // full reveal happens over the final viewport
+    var revealStart = A.max - 1.5 * vh;   // full reveal happens over the final viewport and a half (was one: slower, so the articles loop and the portrait are both on screen as it comes)
     // phase 1 — progressive: hidden → peek, growing across blocks 2–3 into the stage,
     // reaching the ~3-row peek as the closing stage tops out
     var p1 = clamp((s - rampStart) / Math.max(1, A.stageTop - rampStart), 0, 1);

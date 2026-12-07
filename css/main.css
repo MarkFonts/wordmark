@@ -851,7 +851,7 @@ footer {
      rises from the bottom into the left column beside it. */
   .closing {
     position: relative;
-    min-height: round(up, 150vh, var(--bl));   /* runway (TUNING KNOB) — now safe to tweak; portrait stays put */
+    min-height: round(up, 210vh, var(--bl));   /* runway (TUNING KNOB) — now safe to tweak; portrait stays put */
     /* copy row, then a filler row (the portrait's runway) that drops the footer to the bottom,
        then the footer. The runway used to share the footer's row and cell, so the pinned
        portrait could be drawn over the footer on a short screen; it now ends a gap above it. */
@@ -1133,4 +1133,29 @@ footer {
   box-shadow: 0 6px 24px rgba(0,0,0,0.28);
   transform: scale(0.95) !important;
   animation: none !important;
+}
+
+
+/* ═══ FOOTER: THE WAY TO ARTICLES ═══════════════════════ */
+/* the share loop with "articles" beside it, pinned above the portrait in the closing stage */
+.footer-articles { --fa-h: min(420px, 38vw); }
+.fa { position: relative; display: flex; align-items: center; gap: 18px; color: var(--text); text-decoration: none; width: max-content; max-width: 100%; }
+/* the holder: the loop's whole 1080 square, never cut */
+.fa-loop { flex: none; height: var(--fa-h); aspect-ratio: 1; }
+.fa-loop :is(video, img) { display: block; width: 100%; height: 100%; object-fit: contain; }   /* img: the HDR loop, where the display has the range */
+/* the word and the line under it take the work copy's own classes (.work-headline, .para), so
+   they are the size of "Consistency holds..." and its paragraph at every width. They sit on the
+   picture's empty lower right, under the arm, so the elbow never reaches them. */
+.fa-copy { position: absolute; left: calc(var(--fa-h) * .52); top: calc(var(--fa-h) * .74); display: grid; white-space: nowrap; }
+.fa .fa-word, .fa .fa-dek { display: block; }
+.fa .fa-word { margin: 0; }   /* the line under it keeps .para's own gap from its headline */
+.fa:hover .fa-word { text-decoration: underline; text-underline-offset: 0.12em; text-decoration-thickness: 2px; }
+@media (min-width: 681px) {
+  /* its own short track above the portrait: it pins where the portrait will, holds for the
+     track's length, then leaves with it, so the page's last position is the portrait alone */
+  .articles-track { height: 85vh; margin-bottom: 30vh; }
+  .footer-articles { position: sticky; top: 15vh; }
+}
+@media (max-width: 680px) {
+  .footer-articles { margin-top: 48px; --fa-h: 176px; }
 }
