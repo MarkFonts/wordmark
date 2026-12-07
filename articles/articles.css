@@ -1,0 +1,234 @@
+/* /articles and its stream pages. The bar, pills, footer, type and colour come from
+   css/case.css and shared/ (the /cal-sans page's own); this file is the page's layout.
+
+   The page is the house 24 columns (shared/src/grid.css), split 17 | 1 | 6:
+   articles in 17, one empty column, the stream in 6. An article tile is all 17, or 8 with
+   one empty column between two of them (8 + 1 + 8 = 17). Below 1024 the grid is 12, and
+   every part spans all 12 and stacks, the primitive's default. */
+
+/* case.css's reset is unlayered and zeroes padding, so the grid's margin (layered) is restated */
+.wm-grid { padding-inline: var(--grid-margin); }
+
+.ar-head { padding-block: round(nearest, clamp(48px, 7vw, 96px), var(--bl)) round(nearest, clamp(24px, 3vw, 39px), var(--bl)); }
+.ar-head h1 {
+  --wght: 700; --geom: 25;
+  font-size: clamp(36px, 5vw, 45px);
+  --lh: round(nearest, 1.12em, var(--bl)); line-height: var(--lh);
+}
+
+.ar-page { row-gap: var(--grid-gutter); padding-bottom: var(--sec); align-items: start; }
+
+/* ─── the 17: article tiles ─────────────────────────────── */
+/* Two versions (?gaps=none switches):
+   default    17 | 1 | 6, tiles 8 | 1 | 8, and a row gap as big as the empty column with its
+              two gutters, so the space between tiles is the same down as across
+   gaps-none  18 | 6, tiles 9 | 9: no empty columns, every gap is the gutter */
+.ar-tiles { --start: 1; --span: 17; --n: 17; }
+.ar-stream { --start: 19; --span: 6; }
+.gaps-none .ar-tiles { --span: 18; --n: 18; }
+.ar-tiles {
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  column-gap: var(--grid-gutter);
+  row-gap: calc(var(--grid-col) + 2 * var(--grid-gutter));
+}
+.gaps-none .ar-tiles { row-gap: var(--grid-gutter); }
+.tile { grid-column: span 8; }
+.tile--r { grid-column: 10 / span 8; }
+.gaps-none .tile { grid-column: span 9; }
+.gaps-none .tile--r { grid-column: 10 / span 9; }
+.gaps-none .tile--wide { grid-column: 1 / -1; }
+.tile--wide { grid-column: 1 / -1; }
+@media (max-width: 1023px) {
+  .ar-tiles { grid-template-columns: minmax(0, 1fr); }
+  .tile, .tile--r, .tile--wide, .gaps-none :is(.tile, .tile--r) { grid-column: 1 / -1; }
+}
+
+.tile {
+  display: flex; flex-direction: column;
+  border-radius: var(--r-card);
+  background: var(--surface);
+  overflow: hidden;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+.tile-media { position: relative; aspect-ratio: 1.618 / 1; overflow: hidden; background: var(--surface-hi, var(--surface)); }
+.tile-media img, .tile-media video { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.3, 0, .2, 1); }
+a.tile:hover .tile-media img, a.tile:hover .tile-media video { transform: scale(1.025); }
+.tile-copy { aspect-ratio: 2.618 / 1; padding: var(--grid-gutter); display: grid; gap: 6px; align-content: start; }
+.tile-title {
+  --wght: 700;
+  font-size: 26px;
+  --lh: round(nearest, 1.15em, var(--bl)); line-height: var(--lh);
+}
+.tile-dek { color: var(--text-muted); }
+
+/* ─── the rule of bento ──────────────────────────────────
+   A half tile (8, or 9 in ?gaps=none) is a square: the picture is a golden rectangle
+   (width / phi) and the caption the rest (width / phi^2), so the caption is the picture
+   over phi. The wide tile is as tall as a half tile is wide; its picture runs to 4 columns
+   from the end and the caption takes those 4. On the columns that crop is 13 / 8 = 1.66
+   (17 across) or 14 / 9 = 1.59 (18 across), against phi = 1.618. Below 1024 every tile is
+   a half tile, full width. A caption longer than its share grows the tile. */
+.ar-tiles { --half: 8; --w-half: calc(var(--half) * var(--grid-col) + (var(--half) - 1) * var(--grid-gutter)); }
+.gaps-none .ar-tiles { --half: 9; }
+
+@media (min-width: 1024px) {
+  .tile--wide {
+    display: grid;
+    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+    column-gap: var(--grid-gutter);
+    min-height: var(--w-half);
+  }
+  .tile--wide .tile-media { grid-column: 1 / span calc(var(--n) - 4); aspect-ratio: auto; height: 100%; }
+  .tile--wide .tile-copy { grid-column: span 4; aspect-ratio: auto; align-content: end; padding-left: 0; }
+  .tile--wide .tile-title span { display: block; color: var(--text-muted); --wght: 400; }
+}
+
+/* Build with me: one of the essay's photo prints, as it is on the page */
+.tile-media--prints { display: grid; place-items: center; }
+.tile-media--prints .print {
+  height: 84%; aspect-ratio: 230 / 290;
+  background: #f4f1ea; border-radius: 3px; padding: 7px 7px 26px;
+  box-shadow: 0 1px 0 rgba(0,0,0,.25), 0 18px 48px rgba(0,0,0,.4);
+  transform: rotate(-2.5deg);
+  transition: transform .6s cubic-bezier(.3, 0, .2, 1);
+}
+.tile-media--prints .print img { height: 100%; width: 100%; object-fit: cover; transition: none; }
+a.tile:hover .tile-media--prints .print { transform: rotate(-1deg) scale(1.03); }
+a.tile:hover .tile-media--prints .print img { transform: none; }
+
+/* ?gaps=none: the essay's brick loop (a, car, heart) in place of the print */
+#bricks { display: none; position: absolute; inset: 0; width: 100%; height: 100%; }
+.gaps-none #bricks { display: block; }
+.gaps-none .tile-media--prints .print { display: none; }
+.no-webgl #bricks { display: none; }
+.no-webgl .tile-media--prints .print { display: block; }
+
+/* placeholders: a box the size of a tile, and nothing to click */
+.tile--placeholder { background: transparent; box-shadow: inset 0 0 0 1.5px var(--border); border: 0; }
+.tile--placeholder .tile-media { background: repeating-linear-gradient(135deg, transparent 0 11px, var(--border) 11px 12px); }
+.tile--placeholder .tile-title, .tile--placeholder .tile-dek { color: var(--text-dim); }
+
+/* ─── the 6: the stream ─────────────────────────────────── */
+/* Beside the articles the column is pinned under the nav and scrolls by itself, so it runs
+   alongside however many articles there are; at its end the page takes the scroll back. */
+@media (min-width: 1024px) {
+  .ar-stream {
+    position: sticky; top: calc(var(--nav-h) + var(--grid-gutter)); align-self: start;
+    max-height: calc(100vh - var(--nav-h) - 2 * var(--grid-gutter)); max-height: calc(100dvh - var(--nav-h) - 2 * var(--grid-gutter));
+    overflow-y: auto;
+    /* the column fades out where there is more to scroll to: at the bottom until the end, at the top once moved */
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 var(--fade-top), #000 calc(100% - var(--fade-end)), transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 var(--fade-top), #000 calc(100% - var(--fade-end)), transparent 100%);
+    transition: --fade-top 300ms ease, --fade-end 300ms ease;
+  }
+  /* a handle that is always there: a thin rounded one in the gutter, brighter under the pointer.
+     Drawn with the -webkit- parts where they exist (they keep it on screen on a Mac); the standard pair elsewhere */
+  .ar-stream::-webkit-scrollbar { width: 6px; }
+  .ar-stream::-webkit-scrollbar-track { background: transparent; }
+  .ar-stream::-webkit-scrollbar-thumb { background: var(--border); border-radius: 999px; }
+  .ar-stream:hover::-webkit-scrollbar-thumb { background: var(--text-dim); }
+  @supports not selector(::-webkit-scrollbar) {
+    .ar-stream { scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
+    .ar-stream:hover { scrollbar-color: var(--text-dim) transparent; }
+  }
+  .ar-stream.more-above { --fade-top: 48px; }
+  .ar-stream.more-below { --fade-end: 96px; }
+}
+.stream-more { display: flex; margin: 24px auto 6px; cursor: pointer; }
+.stream { list-style: none; border-top: 1px solid var(--border); }
+.stream li { border-bottom: 1px solid var(--border); }
+.stream a { display: grid; gap: 12px; padding-block: 21px 24px; text-decoration: none; color: var(--text); }
+.st-meta { display: flex; gap: 12px; align-items: baseline; }
+.st-who { --geom: 100; --wght: 600; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--signal-ink); }
+.st-when { --geom: 100; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--text-dim); }
+.st-text { font-size: 18px; --lh: 27px; line-height: var(--lh); }
+.st-at { color: var(--signal-ink); }
+.st-media { position: relative; border-radius: var(--r); overflow: hidden; }
+.st-media img { display: block; width: 100%; height: auto; max-height: 360px; object-fit: cover; object-position: center; }
+.st-media--tall img { object-position: top; }
+/* several pictures: one row, one picture wide, swiped sideways (touch, trackpad, or the arrow keys); the count sits top right */
+.st-swipe-wrap { position: relative; }
+.st-swipe { display: flex; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; aspect-ratio: var(--ar); max-height: 360px; border-radius: var(--r); }
+.st-swipe::-webkit-scrollbar { display: none; }
+.st-swipe > * { flex: 0 0 100%; scroll-snap-align: start; height: 100%; border-radius: 0; }
+.st-swipe :is(img, video) { width: 100%; height: 100%; max-width: none; max-height: none; object-fit: cover; object-position: top; }
+/* on a tweet's own page every picture in the row is shown whole, in the middle of the row's box, with its own
+   rounded corners and nothing behind it: a tall screenshot after a wide video stands free rather than in a black frame */
+.si-swipe { max-height: min(78vh, 900px); border-radius: 0; }
+.si .st-n { display: none; }   /* the bar's dots count here; a number in the box's corner would float beside a narrow picture */
+.si-swipe > .si-media { display: flex; align-items: center; justify-content: center; max-width: none; overflow: visible; border-radius: 0; }
+.si-swipe > .si-media :is(img, video) { width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; border-radius: var(--r-card); }
+.st-dur.st-n { left: auto; bottom: auto; right: 9px; top: 9px; }
+/* the bar under a row of pictures: back, a dot for each (the one in view long), next; the /cal-sans slideshow's bar */
+.sw-bar { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 12px; }
+.sw-bar .sw-arrow { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 999px; background: var(--surface); color: var(--text); cursor: pointer; }
+.sw-bar .sw-arrow:hover { background: var(--surface-hi); }
+.sw-bar .sw-arrow:disabled { color: var(--text-dim); cursor: default; background: var(--surface); }
+.sw-arrow-sys { font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size: 18px; --lh: 18px; line-height: var(--lh); }
+.sw-dots { display: flex; align-items: center; height: 36px; padding: 0 9px; border-radius: 999px; background: var(--surface); }
+.sw-bar .sw-dot { position: relative; display: inline-block; width: 18px; height: 24px; padding: 0; border: 0; border-radius: 999px; background: none; cursor: pointer; transition: width 300ms ease; }
+.sw-bar .sw-dot::after { content: ''; position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; transform: translate(-50%, -50%); border-radius: 999px; background: var(--text-dim); transition: width 300ms ease, background 300ms ease; }
+.sw-bar .sw-dot:hover::after { background: var(--text-muted); }
+.sw-bar .sw-dot.on { width: 36px; }
+.sw-bar .sw-dot.on::after { width: 30px; background: var(--text); }
+:is(.sw-arrow, .sw-dot):focus-visible { outline: 1.5px solid var(--signal-ink); outline-offset: 3px; }
+/* in the column the link stops above the row and starts again below it */
+.st-multi > a:first-child { padding-bottom: 12px; }
+.st-multi > .st-swipe-wrap { margin-bottom: 24px; }
+.st-multi > .st-swipe-wrap:not(:last-child) { margin-bottom: 12px; }
+.st-multi > a:last-child:not(:first-child) { padding-top: 0; }
+.stream a:hover .st-text { text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 3px; }
+.st-dur {
+  position: absolute; left: 9px; bottom: 9px;
+  font-size: 12px; line-height: 21px; padding: 0 7px; border-radius: 5px;
+  background: rgba(0,0,0,.72); color: #fff;
+}
+
+/* ─── one stream item, on its own page ─────────────────── */
+.si-back { display: inline-block; margin-block: 30px 18px; color: var(--text-muted); text-decoration: none; font-size: 14px; }
+.si-back:hover { color: var(--text); }
+.si { row-gap: 30px; padding-bottom: var(--sec); align-items: start; }
+/* side by side, the picture's column is only as wide as the picture, so the words sit one gap from it */
+@media (min-width: 1024px) {
+  .si.wm-grid { grid-template-columns: fit-content(52%) minmax(0, 600px); justify-content: center; column-gap: calc(2 * var(--grid-gutter)); }   /* the pair sits in the middle of the page */
+  .si.wm-grid > * { grid-column: auto; }
+  .si .st-swipe-wrap { width: min(calc((100vw - 2 * var(--grid-margin)) * .5), calc(min(78vh, 900px) * var(--ar-n, 1))); }   /* never wider than its column */
+  .si.wm-grid > div:empty { display: none; }   /* a tweet of words alone: one column, in the middle */
+  .si.wm-grid:has(> div:empty) { grid-template-columns: minmax(0, 600px); }
+}
+.si-media { position: relative; display: block; border-radius: var(--r-card); overflow: hidden; justify-self: start; max-width: 100%; }
+.si-media img { display: block; width: auto; max-width: 100%; max-height: min(78vh, 900px); height: auto; }
+.si-media .st-dur { font-size: 14px; line-height: 27px; padding: 0 9px; left: 15px; bottom: 15px; }
+.si-text { font-size: clamp(24px, 2.6vw, 33px); --lh: round(nearest, 1.3em, var(--bl)); line-height: var(--lh); margin-block: 15px 30px; }
+.si-text a { color: var(--signal-ink); text-decoration: none; }
+.si-text a:hover { text-decoration: underline; }
+
+/* a quoted tweet, under the picture */
+.st-quote { border: 1px solid var(--border); border-radius: var(--r); padding: 12px 15px; display: grid; gap: 6px; font-size: 14px; --lh: 21px; line-height: var(--lh); }
+.st-q-who { --wght: 600; }
+.st-q-handle { color: var(--text-dim); }
+.si .st-quote { margin-bottom: 30px; font-size: 16px; --lh: 24px; }
+
+.tile-media picture { display: contents; }
+.si-media video { display: block; width: auto; max-width: 100%; max-height: min(78vh, 900px); height: auto; background: #000; }
+
+/* ─── the foot: the homepage's (css/main.css), its links and credit, then the letterbox ─── */
+.ar-foot { padding-block: round(nearest, 10vh, var(--bl)) 36px; }
+.ar-foot .footer-brick { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 24px; }
+.footer-links { display: grid; grid-template-columns: max-content max-content; column-gap: clamp(40px, 11vw, 160px); row-gap: 3px; align-items: baseline; }
+.footer-links a { font-variation-settings: 'wght' 400; font-size: 14px; line-height: 21px; color: var(--text-muted); text-decoration: none; transition: color 0.12s; white-space: nowrap; justify-self: start; }
+.footer-links a:hover { color: var(--text); }
+.footer-credit { font-variation-settings: 'wght' 400; font-size: 14px; --lh: 21px; line-height: var(--lh); color: var(--text); opacity: 0.2; }
+.footer-credit a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+/* As on the homepage: the canvas has 20vh of blank headroom above the letters (topPadVh) for the
+   glyphs the cursor throws upward, pulled up under the links so the letters sit 15px below the footer. */
+.ar-foot { position: relative; z-index: 2; }
+#footer-letterbox { width: 100%; position: relative; z-index: 1; margin-top: calc(15px - 20vh); }
+#lb-footer { display: block; margin: 0 auto; cursor: crosshair; }
+
+/* lengths the tweets column's fade moves between (registered, so they can ease) */
+@property --fade-top { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@property --fade-end { syntax: '<length>'; inherits: false; initial-value: 0px; }

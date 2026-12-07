@@ -1,0 +1,181 @@
+{
+  "__typename": "Tweet",
+  "favorite_count": 59,
+  "lang": "en",
+  "place": {
+    "full_name": "Brooklyn, NY",
+    "id": "011add077f4d2da3"
+  },
+  "possibly_sensitive": false,
+  "created_at": "2026-10-30T21:48:43.000Z",
+  "display_text_range": [
+    0,
+    136
+  ],
+  "entities": {
+    "media": [
+      {
+        "display_url": "pic.x.com/hHFWcB6PQ2",
+        "expanded_url": "https://x.com/MarkFonts/status/2116286199602221241/photo/1",
+        "indices": [
+          137,
+          160
+        ],
+        "url": "https://t.co/hHFWcB6PQ2"
+      }
+    ],
+    "urls": [
+      {
+        "display_url": "wordmark.nyc/font-proofer/v…",
+        "expanded_url": "https://wordmark.nyc/font-proofer/vercel/geistserif/#paragraph",
+        "indices": [
+          113,
+          136
+        ],
+        "url": "https://t.co/Ajrh3dFsNc"
+      }
+    ]
+  },
+  "id_str": "2116286199602221241",
+  "text": "pretext × my shipped geist serif × probably the world’s best “web justification engine” almost 1:1 with InDesign https://t.co/Ajrh3dFsNc https://t.co/hHFWcB6PQ2",
+  "user": {
+    "id_str": "11607102",
+    "name": "Mark Davis",
+    "screen_name": "MarkFonts",
+    "is_blue_verified": true,
+    "profile_image_shape": "Circle",
+    "verified": false,
+    "profile_image_url_https": "https://pbs.twimg.com/profile_images/1456084731242631173/wBpeywOg_normal.jpg"
+  },
+  "edit_control": {
+    "edit_tweet_ids": [
+      "2116286199602221241"
+    ],
+    "editable_until_msecs": "1793400523000",
+    "edits_remaining": "5",
+    "is_edit_eligible": true
+  },
+  "mediaDetails": [
+    {
+      "display_url": "pic.x.com/hHFWcB6PQ2",
+      "expanded_url": "https://x.com/MarkFonts/status/2116286199602221241/photo/1",
+      "ext_media_availability": {
+        "status": "Available"
+      },
+      "indices": [
+        137,
+        160
+      ],
+      "media_url_https": "https://pbs.twimg.com/media/HV6O6RNWIAAVGJq.jpg",
+      "original_info": {
+        "focus_rects": [
+          {
+            "h": 1196,
+            "w": 2136,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "h": 1976,
+            "w": 1976,
+            "x": 26,
+            "y": 0
+          },
+          {
+            "h": 1976,
+            "w": 1733,
+            "x": 148,
+            "y": 0
+          },
+          {
+            "h": 1976,
+            "w": 988,
+            "x": 520,
+            "y": 0
+          },
+          {
+            "h": 1976,
+            "w": 2136,
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "height": 1976,
+        "width": 2136
+      },
+      "sizes": {
+        "large": {
+          "h": 1895,
+          "resize": "fit",
+          "w": 2048
+        },
+        "medium": {
+          "h": 1110,
+          "resize": "fit",
+          "w": 1200
+        },
+        "small": {
+          "h": 629,
+          "resize": "fit",
+          "w": 680
+        },
+        "thumb": {
+          "h": 150,
+          "resize": "crop",
+          "w": 150
+        }
+      },
+      "type": "photo",
+      "url": "https://t.co/hHFWcB6PQ2"
+    }
+  ],
+  "photos": [
+    {
+      "backgroundColor": {
+        "red": 204,
+        "green": 214,
+        "blue": 221
+      },
+      "cropCandidates": [
+        {
+          "h": 1196,
+          "w": 2136,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "h": 1976,
+          "w": 1976,
+          "x": 26,
+          "y": 0
+        },
+        {
+          "h": 1976,
+          "w": 1733,
+          "x": 148,
+          "y": 0
+        },
+        {
+          "h": 1976,
+          "w": 988,
+          "x": 520,
+          "y": 0
+        },
+        {
+          "h": 1976,
+          "w": 2136,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "expandedUrl": "https://x.com/MarkFonts/status/2116286199602221241/photo/1",
+      "url": "https://pbs.twimg.com/media/HV6O6RNWIAAVGJq.jpg",
+      "width": 2136,
+      "height": 1976
+    }
+  ],
+  "conversation_count": 1,
+  "news_action_type": "conversation",
+  "isEdited": false,
+  "isStaleEdit": false
+}

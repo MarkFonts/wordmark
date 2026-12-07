@@ -1,0 +1,141 @@
+{
+  "__typename": "Tweet",
+  "favorite_count": 104,
+  "lang": "en",
+  "possibly_sensitive": false,
+  "created_at": "2026-11-30T19:04:00.000Z",
+  "display_text_range": [
+    0,
+    260
+  ],
+  "entities": {
+    "media": [
+      {
+        "display_url": "pic.x.com/uFkSVgwuxm",
+        "expanded_url": "https://x.com/MarkFonts/status/2127478771749900585/photo/1",
+        "indices": [
+          261,
+          284
+        ],
+        "url": "https://t.co/uFkSVgwuxm"
+      }
+    ],
+    "user_mentions": [
+      {
+        "id_str": "1108723014055665664",
+        "indices": [
+          19,
+          28
+        ],
+        "name": "Fontwerk",
+        "screen_name": "fontwerk"
+      }
+    ]
+  },
+  "id_str": "2127478771749900585",
+  "text": "Congratulations to @fontwerk for publishing one of the best engineered mono I’ve seen in years. In two optical sizes. A continuation of Pangea— it also has a handsome amount of multi script and African coverage. All gorgeous, could only be Christoph Koeberlin. https://t.co/uFkSVgwuxm",
+  "user": {
+    "id_str": "11607102",
+    "name": "Mark Davis",
+    "screen_name": "MarkFonts",
+    "is_blue_verified": true,
+    "profile_image_shape": "Circle",
+    "verified": false,
+    "profile_image_url_https": "https://pbs.twimg.com/profile_images/1456084731242631173/wBpeywOg_normal.jpg"
+  },
+  "edit_control": {
+    "edit_tweet_ids": [
+      "2127478771749900585"
+    ],
+    "editable_until_msecs": "1796069040000",
+    "edits_remaining": "5",
+    "is_edit_eligible": false
+  },
+  "mediaDetails": [
+    {
+      "display_url": "pic.x.com/uFkSVgwuxm",
+      "expanded_url": "https://x.com/MarkFonts/status/2127478771749900585/photo/1",
+      "ext_media_availability": {
+        "status": "Available"
+      },
+      "indices": [
+        261,
+        284
+      ],
+      "media_url_https": "https://pbs.twimg.com/tweet_video_thumb/HYRkdSJXAAE_eD9.jpg",
+      "original_info": {
+        "focus_rects": [],
+        "height": 400,
+        "width": 800
+      },
+      "sizes": {
+        "large": {
+          "h": 400,
+          "resize": "fit",
+          "w": 800
+        },
+        "medium": {
+          "h": 400,
+          "resize": "fit",
+          "w": 800
+        },
+        "small": {
+          "h": 340,
+          "resize": "fit",
+          "w": 680
+        },
+        "thumb": {
+          "h": 150,
+          "resize": "crop",
+          "w": 150
+        }
+      },
+      "type": "animated_gif",
+      "url": "https://t.co/uFkSVgwuxm",
+      "video_info": {
+        "aspect_ratio": [
+          2,
+          1
+        ],
+        "variants": [
+          {
+            "bitrate": 0,
+            "content_type": "video/mp4",
+            "url": "https://video.twimg.com/tweet_video/HYRkdSJXAAE_eD9.mp4"
+          }
+        ]
+      }
+    }
+  ],
+  "photos": [],
+  "video": {
+    "aspectRatio": [
+      2,
+      1
+    ],
+    "contentType": "gif",
+    "durationMs": 0,
+    "mediaAvailability": {
+      "status": "available"
+    },
+    "poster": "https://pbs.twimg.com/tweet_video_thumb/HYRkdSJXAAE_eD9.jpg",
+    "variants": [
+      {
+        "type": "video/mp4",
+        "src": "https://video.twimg.com/tweet_video/HYRkdSJXAAE_eD9.mp4"
+      }
+    ],
+    "videoId": {
+      "type": "tweet",
+      "id": "2127478771749900585"
+    },
+    "viewCount": 0
+  },
+  "conversation_count": 2,
+  "news_action_type": "conversation",
+  "isEdited": false,
+  "isStaleEdit": false,
+  "note_tweet": {
+    "id": "Tm90ZVR3ZWV0UmVzdWx0czoyMTI3NDc4NzcxMzA1MzY5NjAw"
+  }
+}

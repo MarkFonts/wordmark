@@ -1,0 +1,265 @@
+{
+  "__typename": "Tweet",
+  "favorite_count": 91,
+  "lang": "en",
+  "place": {
+    "full_name": "Brooklyn, NY",
+    "id": "011add077f4d2da3"
+  },
+  "possibly_sensitive": false,
+  "created_at": "2026-11-19T20:09:08.000Z",
+  "display_text_range": [
+    0,
+    151
+  ],
+  "entities": {
+    "media": [
+      {
+        "display_url": "pic.x.com/yW0UjPA2Hk",
+        "expanded_url": "https://x.com/MarkFonts/status/2123508898233549168/video/1",
+        "indices": [
+          152,
+          175
+        ],
+        "url": "https://t.co/yW0UjPA2Hk"
+      }
+    ],
+    "urls": [
+      {
+        "display_url": "claude.ai/artifact/VYqdH…",
+        "expanded_url": "https://claude.ai/artifact/VYqdHkhzRtUGAMx4WbKP4t",
+        "indices": [
+          128,
+          151
+        ],
+        "url": "https://t.co/0PL0oCwEMa"
+      }
+    ],
+    "user_mentions": [
+      {
+        "id_str": "1943306828697550848",
+        "indices": [
+          27,
+          36
+        ],
+        "name": "Claude",
+        "screen_name": "claudeai"
+      }
+    ]
+  },
+  "id_str": "2123508898233549168",
+  "text": "sure, plus here’s also the @claudeai artifact. you use browser zoom, there’s an updated box made at the bottom. nothing fancy! \nhttps://t.co/0PL0oCwEMa https://t.co/yW0UjPA2Hk",
+  "user": {
+    "id_str": "11607102",
+    "name": "Mark Davis",
+    "screen_name": "MarkFonts",
+    "is_blue_verified": true,
+    "profile_image_shape": "Circle",
+    "verified": false,
+    "profile_image_url_https": "https://pbs.twimg.com/profile_images/1456084731242631173/wBpeywOg_normal.jpg"
+  },
+  "edit_control": {
+    "edit_tweet_ids": [
+      "2123508898233549168"
+    ],
+    "editable_until_msecs": "1795122548000",
+    "edits_remaining": "5",
+    "is_edit_eligible": true
+  },
+  "mediaDetails": [
+    {
+      "additional_media_info": {},
+      "display_url": "pic.x.com/yW0UjPA2Hk",
+      "expanded_url": "https://x.com/MarkFonts/status/2123508898233549168/video/1",
+      "ext_media_availability": {
+        "status": "Available"
+      },
+      "indices": [
+        152,
+        175
+      ],
+      "media_url_https": "https://pbs.twimg.com/amplify_video_thumb/2123508277644328960/img/cSfS3FUcwESfJ2n-.jpg",
+      "original_info": {
+        "focus_rects": [],
+        "height": 1654,
+        "width": 1742
+      },
+      "sizes": {
+        "large": {
+          "h": 1654,
+          "resize": "fit",
+          "w": 1742
+        },
+        "medium": {
+          "h": 1139,
+          "resize": "fit",
+          "w": 1200
+        },
+        "small": {
+          "h": 646,
+          "resize": "fit",
+          "w": 680
+        },
+        "thumb": {
+          "h": 150,
+          "resize": "crop",
+          "w": 150
+        }
+      },
+      "type": "video",
+      "url": "https://t.co/yW0UjPA2Hk",
+      "video_info": {
+        "aspect_ratio": [
+          871,
+          827
+        ],
+        "duration_millis": 10566,
+        "variants": [
+          {
+            "content_type": "application/x-mpegURL",
+            "url": "https://video.twimg.com/amplify_video/2123508277644328960/pl/BYSr3raGwh-cKN80.m3u8"
+          },
+          {
+            "bitrate": 256000,
+            "content_type": "video/mp4",
+            "url": "https://video.twimg.com/amplify_video/2123508277644328960/vid/avc1/284x270/raQROz031YMr5jt8.mp4"
+          },
+          {
+            "bitrate": 832000,
+            "content_type": "video/mp4",
+            "url": "https://video.twimg.com/amplify_video/2123508277644328960/vid/avc1/378x360/06fIQHSR_o9TFXT6.mp4"
+          },
+          {
+            "bitrate": 2176000,
+            "content_type": "video/mp4",
+            "url": "https://video.twimg.com/amplify_video/2123508277644328960/vid/avc1/758x720/1jwd6oar3bNYgRzQ.mp4"
+          },
+          {
+            "bitrate": 10368000,
+            "content_type": "video/mp4",
+            "url": "https://video.twimg.com/amplify_video/2123508277644328960/vid/avc1/1136x1080/jzjrr6598KUfiPOg.mp4"
+          },
+          {
+            "bitrate": 25128000,
+            "content_type": "video/mp4",
+            "url": "https://video.twimg.com/amplify_video/2123508277644328960/vid/avc1/1742x1654/_AEWAk4x1GBDLJY0.mp4"
+          }
+        ]
+      }
+    }
+  ],
+  "photos": [],
+  "video": {
+    "aspectRatio": [
+      871,
+      827
+    ],
+    "contentType": "media_entity",
+    "durationMs": 10566,
+    "mediaAvailability": {
+      "status": "available"
+    },
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2123508277644328960/img/cSfS3FUcwESfJ2n-.jpg",
+    "variants": [
+      {
+        "type": "application/x-mpegURL",
+        "src": "https://video.twimg.com/amplify_video/2123508277644328960/pl/BYSr3raGwh-cKN80.m3u8"
+      },
+      {
+        "type": "video/mp4",
+        "src": "https://video.twimg.com/amplify_video/2123508277644328960/vid/avc1/284x270/raQROz031YMr5jt8.mp4"
+      },
+      {
+        "type": "video/mp4",
+        "src": "https://video.twimg.com/amplify_video/2123508277644328960/vid/avc1/378x360/06fIQHSR_o9TFXT6.mp4"
+      },
+      {
+        "type": "video/mp4",
+        "src": "https://video.twimg.com/amplify_video/2123508277644328960/vid/avc1/758x720/1jwd6oar3bNYgRzQ.mp4"
+      },
+      {
+        "type": "video/mp4",
+        "src": "https://video.twimg.com/amplify_video/2123508277644328960/vid/avc1/1136x1080/jzjrr6598KUfiPOg.mp4"
+      },
+      {
+        "type": "video/mp4",
+        "src": "https://video.twimg.com/amplify_video/2123508277644328960/vid/avc1/1742x1654/_AEWAk4x1GBDLJY0.mp4"
+      }
+    ],
+    "videoId": {
+      "type": "tweet",
+      "id": "2123508898233549168"
+    },
+    "viewCount": 0
+  },
+  "conversation_count": 2,
+  "news_action_type": "conversation",
+  "quoted_tweet": {
+    "favorite_count": 0,
+    "in_reply_to_screen_name": "MarkFonts",
+    "in_reply_to_status_id_str": "2123477660932423683",
+    "in_reply_to_user_id_str": "11607102",
+    "lang": "en",
+    "reply_count": 1,
+    "retweet_count": 0,
+    "created_at": "2026-11-19T18:32:23.000Z",
+    "display_text_range": [
+      32,
+      77
+    ],
+    "entities": {
+      "user_mentions": [
+        {
+          "id_str": "11607102",
+          "indices": [
+            0,
+            10
+          ],
+          "name": "Mark Davis",
+          "screen_name": "MarkFonts"
+        },
+        {
+          "id_str": "3375985313",
+          "indices": [
+            11,
+            23
+          ],
+          "name": "Evil Rabbit",
+          "screen_name": "evilrabbit_"
+        },
+        {
+          "id_str": "4686835494",
+          "indices": [
+            24,
+            31
+          ],
+          "name": "Vercel",
+          "screen_name": "vercel"
+        }
+      ]
+    },
+    "id_str": "2123484550684905643",
+    "text": "@MarkFonts @evilrabbit_ @vercel Do a screen recording please I'm very curious",
+    "user": {
+      "id_str": "517708711",
+      "name": "Blaze Type",
+      "screen_name": "BlazeFoundry",
+      "is_blue_verified": false,
+      "profile_image_shape": "Circle",
+      "verified": false,
+      "profile_image_url_https": "https://pbs.twimg.com/profile_images/1454408132717842433/zlfB0u5D_normal.jpg"
+    },
+    "edit_control": {
+      "edit_tweet_ids": [
+        "2123484550684905643"
+      ],
+      "editable_until_msecs": "1795116743000",
+      "edits_remaining": "5",
+      "is_edit_eligible": false
+    },
+    "isEdited": false,
+    "isStaleEdit": false
+  },
+  "isEdited": false,
+  "isStaleEdit": false
+}

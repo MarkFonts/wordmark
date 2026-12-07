@@ -1,0 +1,58 @@
+/* The simple article: words and pictures, nothing live. /geist-serif/ is the first.
+   Bar, pills, footer, type and colour come from css/case.css and shared/; this is the page.
+   On the house 24: the title and the lead picture run 3 to 22 (20 columns), the reading
+   measure 7 to 18 (12). Below 1024 everything spans the 12. */
+
+@font-face { font-family: 'Geist Serif'; src: url('/fonts/GeistSerifVF.woff2') format('woff2'); font-display: swap; }
+.wm-grid { padding-inline: var(--grid-margin); }   /* case.css's reset zeroes the grid's margin */
+
+.sa { row-gap: 0; padding-bottom: var(--sec); }
+.sa > * { --start: 7; --span: 12; }
+.sa > .sa-wide { --start: 3; --span: 20; }
+
+.sa-draft {
+  margin-top: 30px; padding: 12px 15px; border-radius: var(--r);
+  border: 1px dashed var(--signal-ink); color: var(--text-muted); font-size: 14px; --lh: 21px; line-height: var(--lh);
+}
+.sa-draft b { color: var(--signal-ink); --wght: 600; }
+
+.sa-back { margin-top: 30px; font-size: 14px; }
+.sa-back a { color: var(--text-muted); text-decoration: none; }
+.sa-back a:hover { color: var(--text); }
+
+.sa-head { padding-block: 48px 30px; }
+.sa h1 {
+  --wght: 700;
+  font-size: clamp(36px, 6vw, 72px);
+  --lh: round(nearest, 1.05em, var(--bl)); line-height: var(--lh);
+  letter-spacing: -0.01em;
+}
+.sa-byline { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; color: var(--text-muted); }
+.sa-byline a { color: var(--text-muted); }
+.sa-byline .who { color: var(--signal-ink); --wght: 600; --geom: 100; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
+
+.sa-fig { margin-block: 18px 48px; }
+.sa-fig img { display: block; width: 100%; height: auto; border-radius: var(--r-card); }
+.sa-fig figcaption { margin-top: 9px; font-size: 14px; color: var(--text-dim); }
+
+.sa-body { font-family: var(--serif, 'Geist Serif', Georgia, serif); font-variation-settings: normal; font-size: 20px; --lh: 30px; line-height: var(--lh); }
+.sa-body p + p { margin-top: 18px; }
+.sa-body h2 {
+  font-family: 'CalSans', sans-serif; font-variation-settings: 'wght' 700, 'GEOM' 25, 'SHRP' 0, 'ital' 0;
+  font-size: 26px; --lh: 30px; line-height: var(--lh); margin-block: 54px 15px;
+}
+.sa-body h3 {
+  font-family: 'CalSans', sans-serif; font-variation-settings: 'wght' 600, 'GEOM' 25, 'SHRP' 0, 'ital' 0;
+  font-size: 18px; --lh: 27px; line-height: var(--lh); margin-block: 30px 6px;
+}
+.sa-body ul { margin: 18px 0 0 1.1em; }
+.sa-body li + li { margin-top: 6px; }
+.sa-body code { font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: .8em; background: var(--surface); padding: 2px 6px; border-radius: 4px; }
+.sa-body a { color: inherit; text-decoration-color: var(--border); text-underline-offset: 3px; }
+.sa-body a:hover { text-decoration-color: currentColor; }
+.sa-end { margin-top: 48px; }
+
+@media (max-width: 1023px) {
+  .sa > *, .sa > .sa-wide { --start-md: 1; --span-md: 12; }
+}
+.sa-body .pill { font-family: 'CalSans', sans-serif; font-variation-settings: 'wght' 700, 'GEOM' 50, 'SHRP' 0, 'ital' 0; font-size: 14px; }

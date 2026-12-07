@@ -1,0 +1,237 @@
+/* Three looks to compare, on top of articles.css:
+
+     /articles/?look=wall    whole pictures on a staggered wall, a little off square
+     /articles/?look=blend   one slab an article: the picture blends into dark grey, the words overlap it
+     /articles/?look=icons   a looping icon and a big headline an article, and room around them
+
+   In all three the split is 18 | 6, a picture is never cropped (every share card is
+   1200 x 630, so they all keep that shape), and every picture carries the hairline rule,
+   drawn over it: a black card and a blue one both need an edge against the page. */
+
+.tile-icon:not(.tile-media) { display: none; }   /* icons belong to ?look=icons */
+
+.look .ar-tiles { --span: 18; --n: 18; --half: 9; row-gap: 48px; }
+.look .ar-tiles .tile {
+  display: block; grid-column: 1 / -1; min-height: 0;
+  background: none; box-shadow: none; border-radius: 0; overflow: visible;
+}
+.look .ar-tiles .tile-media { aspect-ratio: 1200 / 630; height: auto; border-radius: var(--r-card); background: var(--surface); }
+.look .ar-tiles .tile-media::after,
+.look .ar-tiles .tile-icon::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+.look .ar-tiles .tile-copy { aspect-ratio: auto; padding: 0; display: block; margin-top: 18px; }
+.look .ar-tiles .tile-title span { display: block; color: var(--text-muted); --wght: 400; }
+.look .ar-tiles .tile-dek { margin-top: 3px; }
+
+/* Build with me is its brick loop in every look */
+.look #bricks { display: block; }
+.look .ar-tiles .tile-media--prints .print { display: none; }
+.look.no-webgl #bricks { display: none; }
+.look.no-webgl .ar-tiles .tile-media--prints .print { display: block; }
+
+/* ═══ wall ══════════════════════════════════════════════
+   The lead runs all 18 with its headline under it. The rest hang two across, the right
+   column half a step lower, each a degree off square until the pointer straightens it. */
+.look-wall .ar-tiles .tile-media { transition: rotate .5s cubic-bezier(.3, 0, .2, 1), scale .5s cubic-bezier(.3, 0, .2, 1); }
+.look-wall .ar-tiles .tile:not(.tile--wide) .tile-media { rotate: -1.1deg; }
+.look-wall .ar-tiles .tile--r:not(.tile--wide) .tile-media { rotate: .9deg; }
+.look-wall .ar-tiles a.tile:hover .tile-media { rotate: 0deg; scale: 1.02; }
+.look-wall .ar-tiles a.tile:hover .tile-media :is(img, video) { transform: none; }
+@media (min-width: 1024px) {
+  .look-wall .ar-tiles { --stagger: calc(var(--w-half) / 1.905 / 2 + 60px); row-gap: 72px; padding-bottom: var(--stagger); }
+  .look-wall .ar-tiles .tile:not(.tile--wide) { grid-column: span 9; }
+  .look-wall .ar-tiles .tile--r { position: relative; top: var(--stagger); }
+  .look-wall .ar-tiles .tile--wide { display: grid; grid-template-columns: subgrid; }
+  .look-wall .ar-tiles .tile--wide .tile-media { grid-column: 1 / -1; }
+  .look-wall .ar-tiles .tile--wide .tile-copy { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: end; margin-top: 24px; }
+  .look-wall .ar-tiles .tile--wide .tile-title { grid-column: 1 / span 12; font-size: 45px; --lh: 51px; }
+  .look-wall .ar-tiles .tile--wide .tile-dek { grid-column: 13 / -1; margin: 0; }
+}
+
+/* ═══ blend ═════════════════════════════════════════════
+   A slab an article, ruled all round. The picture is its left 12 columns and fades into the
+   slab's grey over its right half; the words start two columns inside the picture. */
+.look-blend .ar-tiles { row-gap: var(--grid-gutter); }
+.look-blend .ar-tiles .tile { position: relative; background: var(--surface); border-radius: var(--r-card); overflow: hidden; }
+.look-blend .ar-tiles .tile::after {
+  content: ""; position: absolute; inset: 0; z-index: 2; border-radius: inherit; pointer-events: none;
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+.look-blend .ar-tiles .tile-media { border-radius: 0; }
+.look-blend .ar-tiles .tile-media::after { box-shadow: none; background: linear-gradient(to bottom, transparent 55%, var(--surface)); }
+.look-blend .ar-tiles .tile-copy { position: relative; z-index: 1; margin-top: -30px; padding: 0 var(--grid-gutter) var(--grid-gutter); }
+.look-blend .ar-tiles .tile-title { font-size: 33px; --lh: 36px; }
+.look-blend .ar-tiles .tile-dek { margin-top: 6px; }
+@media (min-width: 1024px) {
+  .look-blend .ar-tiles .tile { display: grid; grid-template-columns: subgrid; }
+  .look-blend .ar-tiles .tile-media { grid-column: 1 / span 12; grid-row: 1; }
+  .look-blend .ar-tiles .tile-media::after { background: linear-gradient(to right, transparent 38%, var(--surface) 86%); }
+  .look-blend .ar-tiles .tile-copy { grid-column: 11 / -1; grid-row: 1; align-self: end; margin: 0; padding: 0 var(--grid-gutter) var(--grid-gutter) 0; }
+}
+
+/* ═══ icons ═════════════════════════════════════════════
+   No share cards here. Each article is a looping icon (a big, live favicon) in 4 columns,
+   an empty column, and its headline as large as the row allows. The loops are stand-ins
+   taken from each article's own page, until each has an icon drawn for it. */
+.look-icons .ar-tiles { row-gap: 66px; }
+.look-icons .ar-tiles .tile-media:not(.tile-icon) { display: none; }
+.look-icons .ar-tiles .tile-icon {
+  display: block; position: relative; overflow: hidden;
+  width: 96px; aspect-ratio: 1; border-radius: 22%; background: var(--surface);
+  transition: rotate .45s cubic-bezier(.3, 1.4, .5, 1), scale .45s cubic-bezier(.3, 1.4, .5, 1);
+}
+.look-icons .ar-tiles .tile-icon video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.look-icons .ar-tiles a.tile:hover .tile-icon { rotate: -5deg; scale: 1.06; }
+.look-icons .ar-tiles .tile-title { font-size: 36px; --lh: 39px; letter-spacing: -0.01em; }
+.look-icons .ar-tiles .tile-dek { font-size: 18px; --lh: 27px; line-height: var(--lh); margin-top: 9px; max-width: 28em; }
+.look-icons .ar-tiles .tile--placeholder { opacity: .5; }
+@media (min-width: 1024px) {
+  .look-icons .ar-tiles { row-gap: 84px; }
+  .look-icons .ar-tiles .tile { display: grid; grid-template-columns: subgrid; align-items: center; }
+  .look-icons .ar-tiles .tile-icon { grid-column: 1 / span 4; width: auto; }
+  .look-icons .ar-tiles .tile-copy { grid-column: 6 / -1; margin: 0; }
+  .look-icons .ar-tiles .tile-title { font-size: 60px; --lh: 63px; }
+}
+
+/* ═══ bento ═════════════════════════════════════════════
+   /articles/?look=bento              18 | 6, every gap the gutter
+   /articles/?look=bento&wide=none    the same with no box asked to be wide (to see a lead as a half)
+
+   A ruled box an article, the page's own colour inside. Two kinds:
+
+   the house box   a loop with no background of its own (so it sits on light and on dark)
+                   and a big headline and dek in Cal Sans. Any article works at either size:
+                     side   loop left, words right: a wide box on a desk, every box on a tablet
+                     stack  loop over words: a half box on a desk, every box on a phone
+                   Everything inside is sized from --u, a hundredth of the loop's share of the
+                   box (the whole box stacked, half of it side by side), so a box is the same
+                   picture at any width.
+   tile--card      a feature somewhere else: nothing but its share image, cropped to the
+                   one share-image shape (1200 / 630), the rule drawn over it since its colours are its own, and
+                   over its foot the page's own share title, an arrow and the site's name.
+
+   Which boxes are wide is the editor's call (tile--wide). The page only tidies: a half box
+   left without a partner grows to full width (the script at the foot of index.html).
+   Every box that leaves the site carries the north-east arrow after its headline. */
+.tile-live, .ar-head-stream, .tile-site, .tile-out { display: none; }
+@property --ry { syntax: '<angle>'; inherits: true; initial-value: -32deg; }
+@keyframes bento-turn { to { --ry: 328deg; } }
+@keyframes bento-shrp { from { font-variation-settings: 'opsz' 45, 'wght' 700, 'GEOM' 100, 'SHRP' 0; } to { font-variation-settings: 'opsz' 45, 'wght' 700, 'GEOM' 100, 'SHRP' 100; } }
+
+.look-bento .ar-tiles { row-gap: var(--grid-gutter); }
+.look-bento .ar-tiles .tile {
+  container-type: inline-size; --u: 1cqi;
+  display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(min-content, 1fr) auto;
+  column-gap: var(--grid-gutter); position: relative;
+  overflow: clip; min-height: auto;   /* clip, not hidden: the box keeps its content-sized minimum, so one with a lot to say grows past its shape */
+  border-radius: var(--r-card); box-shadow: inset 0 0 0 1.5px var(--border);
+  transition: box-shadow .3s;
+}
+.look-bento .ar-tiles a.tile:hover { box-shadow: inset 0 0 0 1.5px var(--text-dim); }
+.look-bento .ar-tiles .tile--placeholder { opacity: .5; }
+.look-bento .ar-tiles .tile > * { grid-column: 1; }   /* articles.css places a wide tile's parts by column: not here */
+.look-bento .ar-tiles .tile > :is(.tile-live, .tile-media) { grid-row: 1; }
+.look-bento .ar-tiles .tile > .tile-copy { grid-row: 2; }
+/* the box's shape is a strut, not aspect-ratio: the box can then grow past it, and two boxes in a row stay as tall as each other */
+.look-bento .ar-tiles .tile::before { content: ""; grid-column: 1 / -1; grid-row: 1 / -1; padding-bottom: 100%; visibility: hidden; pointer-events: none; }
+.look-bento .ar-tiles .tile.tile--card::before { content: none; }
+
+/* the loop's place */
+.look-bento .ar-tiles .tile-media { background: none; border-radius: 0; aspect-ratio: auto; min-height: 0; margin: 0; }
+.look-bento .ar-tiles .tile-media::after { content: none; }
+.look-bento .ar-tiles .tile-live ~ .tile-media { display: none; }
+/* (--u is read by the box's children: on the box itself a cqi would measure the page) */
+.look-bento .ar-tiles .tile-live, .look-bento .ar-tiles .tile-media--prints { min-height: calc(48 * var(--u)); }
+.look-bento .ar-tiles .tile-live { display: grid; place-items: center; margin: calc(10 * var(--u)) calc(10 * var(--u)) calc(5 * var(--u)); }
+
+/* the words */
+.look-bento .ar-tiles .tile-copy { position: relative; margin: 0; padding: 0 calc(13.5 * var(--u)) calc(13.5 * var(--u)); }
+.look-bento .ar-tiles .tile-title { --wght: 400; font-size: clamp(30px, calc(13.5 * var(--u)), 60px); --lh: 1.05em; line-height: var(--lh); letter-spacing: -0.02em; }
+.look-bento .ar-tiles .tile-title span { color: inherit; }
+.look-bento .ar-tiles .tile-dek { font-size: clamp(16px, calc(5.4 * var(--u)), 24px); --lh: 1.375em; line-height: var(--lh); margin-top: .5em; color: var(--text); max-width: 24em; }
+.look-bento .ar-tiles .tile-title .tile-out { display: inline; }   /* the font's own arrow, as drawn: not scaled, not raised, its own sidebearings */
+.look-bento .ar-tiles .tile-site { display: block; margin-top: 1em; font-size: 12px; line-height: 18px; letter-spacing: .1em; text-transform: uppercase; color: var(--text-muted); }
+
+/* side: loop left, words right */
+@media (min-width: 600px) {
+  .look-bento .ar-tiles .tile { --u: .5cqi; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto; align-items: center; }
+  .look-bento .ar-tiles .tile::before { padding-bottom: 52%; }
+  .look-bento .ar-tiles .tile > .tile-copy { grid-row: 1; grid-column: 2; }
+  .look-bento .ar-tiles .tile-live, .look-bento .ar-tiles .tile-media { align-self: stretch; }
+  .look-bento .ar-tiles .tile-live { margin: calc(10 * var(--u)) 0 calc(10 * var(--u)) calc(10 * var(--u)); }
+  .look-bento .ar-tiles .tile-media--prints { margin: 0 0 calc(10 * var(--u)) calc(10 * var(--u)); }
+  .look-bento .ar-tiles .tile-copy { padding: calc(10 * var(--u)) calc(10 * var(--u)) calc(10 * var(--u)) 0; }
+}
+/* a desk: a half box is stacked again, and square */
+@media (min-width: 1024px) {
+  .look-bento .ar-head h1 { grid-column: 1 / span 18; }
+  .look-bento .ar-head-stream { display: block; grid-column: 19 / span 6; font-family: 'CalSans', sans-serif; --wght: 700; --geom: 25; }
+  .look-bento .ar-head :is(h1, .ar-head-stream) { font-size: 60px; --lh: 63px; line-height: var(--lh); letter-spacing: -0.02em; }
+  .look-bento .ar-tiles .tile:not(.tile--wide) {
+    grid-column: span 9; --u: 1cqi;
+    grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(min-content, 1fr) auto; align-items: stretch;
+  }
+  .look-bento .ar-tiles .tile:not(.tile--wide)::before { padding-bottom: 100%; }
+  .look-bento .ar-tiles .tile:not(.tile--wide) > .tile-copy { grid-row: 2; grid-column: 1; }
+  .look-bento .ar-tiles .tile:not(.tile--wide) .tile-live { margin: calc(10 * var(--u)) calc(10 * var(--u)) calc(5 * var(--u)); }
+  .look-bento .ar-tiles .tile:not(.tile--wide) .tile-media--prints { margin: 0; }
+  .look-bento .ar-tiles .tile:not(.tile--wide) .tile-copy { padding: 0 calc(13.5 * var(--u)) calc(13.5 * var(--u)); }
+}
+
+/* ── the loops ── */
+/* the cube: /cal-sans's own (css/case.css), turning by itself, its masters kept facing you;
+   with its labels it comes to about two thirds of the box's height */
+.look-bento .tile-live--cube { --s: calc(33 * var(--u)); perspective: 1200px; }
+.look-bento .tile-live--cube .cube { animation: bento-turn 48s linear infinite; transform: rotateX(-16deg) rotateY(var(--ry)); }
+.look-bento .tile-live--cube .cube .v > span { transform: rotateY(calc(-1 * var(--ry))) rotateX(16deg); width: calc(.87 * var(--s)); margin: calc(-.2 * var(--s)) 0 0 calc(-.435 * var(--s)); gap: 1px; }
+.look-bento .tile-live--cube .cube .v b { font-size: calc(.173 * var(--s)); padding: 2px 0; }
+.look-bento .tile-live--cube .cube .v .vlab { font-size: max(5px, calc(.047 * var(--s))); gap: 1px .8em; }
+/* the bricks run past the box's top and to its sides, so a piece flying in is cut by the box, not in mid-air */
+.look-bento .ar-tiles .tile .tile-media--prints { overflow: visible; }
+.look-bento .tile-media--prints #bricks { top: -48px; height: calc(100% + 48px); }
+/* ReCal's VI: the boldest master, SHRP swinging 0 to 100, filled with a sunset that has a
+   dark-page and a light-page version (deeper on light, so it holds against white) */
+.look-bento .tile-live--recal { --vi: linear-gradient(to bottom, #ffd24a 8%, #ff8a3d 38%, #ff4fa3 66%, #a855f7 96%); }
+:root[data-theme="light"].look-bento .tile-live--recal { --vi: linear-gradient(to bottom, #f59e0b 8%, #f0532d 38%, #d61f7a 66%, #6d28d9 96%); }
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]).look-bento .tile-live--recal { --vi: linear-gradient(to bottom, #f59e0b 8%, #f0532d 38%, #d61f7a 66%, #6d28d9 96%); } }
+.look-bento .tile-live--recal b {
+  font-family: 'CalSans', sans-serif; font-optical-sizing: none; letter-spacing: -0.02em;
+  font-size: calc(39 * var(--u)); line-height: 1; font-weight: 400;
+  padding: .14em .06em; margin: -.14em 0;   /* the fill is clipped to this box: room so no part of a letter is cut */
+  background: var(--vi); -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: bento-shrp 1.8s cubic-bezier(.6, 0, .4, 1) infinite alternate;
+}
+/* a crop of a share card, screened: white on black, so on dark its black drops out and only
+   the drawing is left; on light it is inverted and multiplied. Its edge fades, in the card's
+   own measure, clear of the card's own headline (which ends 35% across). The card is 115%
+   of the loop's place wide, its Gg (70% across the card) on the centre. */
+.look-bento .tile-live--screen { position: relative; overflow: hidden; align-self: stretch; }
+.look-bento .tile-live--screen img {
+  position: absolute; width: 130%; max-width: none; height: auto; left: -41%; top: 50%; translate: 0 -50%;
+  mix-blend-mode: screen;
+  -webkit-mask-image: linear-gradient(to right, transparent 37%, #000 47%, #000 92%, transparent);
+  mask-image: linear-gradient(to right, transparent 37%, #000 47%, #000 92%, transparent);
+}
+:root[data-theme="light"].look-bento .tile-live--screen img { filter: invert(1); mix-blend-mode: multiply; }
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]).look-bento .tile-live--screen img { filter: invert(1); mix-blend-mode: multiply; } }
+@media (prefers-reduced-motion: reduce) { .look-bento .tile-live * { animation: none !important; } }
+
+/* ── tile--card: somebody else's picture ── */
+.look-bento .ar-tiles .tile.tile--card { display: block; aspect-ratio: auto; align-self: start; box-shadow: none; color: #fff; }
+.look-bento .ar-tiles .tile.tile--card .tile-media { aspect-ratio: 1200 / 630; }   /* every picture card the one share-image shape; a taller picture is cropped to it */
+.look-bento .ar-tiles .tile.tile--card .tile-media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.look-bento .ar-tiles .tile.tile--card::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  box-shadow: inset 0 0 0 1.5px var(--border); transition: box-shadow .3s;
+}
+.look-bento .ar-tiles a.tile.tile--card:hover::after { box-shadow: inset 0 0 0 1.5px var(--text-dim); }
+/* the page's own share title, an arrow and the site over the picture's foot, white on a shade whatever the theme */
+.look-bento .ar-tiles .tile.tile--card .tile-copy {
+  position: absolute; inset: auto 0 0 0; padding: 25% 24px 21px;
+  background: linear-gradient(to top, rgb(0 0 0 / .82), rgb(0 0 0 / .5) 45%, transparent);
+}
+.look-bento .ar-tiles .tile.tile--card .tile-title { font-size: clamp(20px, 4.2cqi, 39px); text-wrap: balance; }
+.look-bento .ar-tiles .tile.tile--card .tile-site { margin-top: 3px; color: rgb(255 255 255 / .72); }
+.look-bento .ar-tiles .tile.tile--card .tile-dek { display: none; }

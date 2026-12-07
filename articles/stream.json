@@ -1,0 +1,298 @@
+[
+  {
+    "id": "2129282663756566865",
+    "date": "2026-12-05T18:32:01+00:00",
+    "text": "cant believe @marcelkargul hit me with the @calcom uno reverse",
+    "media": {
+      "kind": "image",
+      "src": "2129282663756566865.jpg",
+      "width": 1290,
+      "height": 3276,
+      "alt": "A DM thread on X: Mark sends Marcel his Cal.com Design Briefing link, and Marcel replies with a Cal.com link of his own for kargul.studio."
+    },
+    "name": "Mark Davis",
+    "handle": "MarkFonts",
+    "likes": 35,
+    "replies": 8
+  },
+  {
+    "id": "2128695833189126491",
+    "date": "2026-12-04T03:40:10+00:00",
+    "text": "Everyone says Claude always picks Newsreader. It was my pick of 2022. Made this video for @theChrisDo.",
+    "media": {
+      "kind": "video",
+      "src": "2128695833189126491.jpg",
+      "width": 1080,
+      "height": 1920,
+      "alt": "A still from the video: seven lines of Newsreader italic in pale green on slate, from light to heavy.",
+      "duration": "0:58",
+      "video": "2128695833189126491.mp4",
+      "poster": "2128695833189126491-poster.jpg"
+    },
+    "name": "Mark Davis",
+    "handle": "MarkFonts",
+    "likes": 5,
+    "replies": 0
+  },
+  {
+    "id": "2128150225973842264",
+    "date": "2026-12-02T15:32:07+00:00",
+    "name": "Mark Davis",
+    "handle": "MarkFonts",
+    "text": "i don’t know who needs to hear this:\n1. you don’t kern a mono, but you CAN space it well\n2. the right and left sides ARE your spacing/rhythm*\n3. no… a monospace should NOT have “easy to scan columns.” that’s rivers in your unjustified justification.\n\nbad vs good",
+    "likes": 118,
+    "replies": 7,
+    "quote": {
+      "id": "2127496451899130238",
+      "name": "Mark Davis",
+      "handle": "MarkFonts",
+      "date": "2026-11-30",
+      "text": "i mean… come on. so good."
+    },
+    "media": [
+      {
+        "kind": "video",
+        "src": "2128150225973842264.jpg",
+        "width": 2072,
+        "height": 1688,
+        "alt": "",
+        "duration": "0:06",
+        "video": "2128150225973842264.mp4"
+      },
+      {
+        "kind": "image",
+        "src": "2128150225973842264-2.jpg",
+        "width": 1290,
+        "height": 2319,
+        "alt": ""
+      },
+      {
+        "kind": "image",
+        "src": "2128150225973842264-3.jpg",
+        "width": 1290,
+        "height": 2796,
+        "alt": ""
+      }
+    ]
+  },
+  {
+    "id": "2127928784276144564",
+    "date": "2026-12-02T00:52:11+00:00",
+    "name": "Mark Davis",
+    "handle": "MarkFonts",
+    "text": "@jasonsbmoc is it a pomodoro tracker or a notepad app",
+    "likes": 327,
+    "replies": 1
+  },
+  {
+    "id": "2127871812105126018",
+    "date": "2026-12-01T21:05:48+00:00",
+    "text": "there is only one way to screenshare type design and it’s zoom. i don’t make the rules.",
+    "media": {
+      "kind": "image",
+      "src": "2127871812105126018.jpg",
+      "width": 1502,
+      "height": 1501,
+      "alt": "A Zoom screenshare of a type design session: Nolan Paparelli on camera above a serif italic in progress, HOCGHO and OSMK, with an O's outline marked up in red."
+    },
+    "name": "Mark Davis",
+    "handle": "MarkFonts",
+    "likes": 23,
+    "replies": 3
+  },
+  {
+    "id": "2127478771749900585",
+    "date": "2026-11-30T19:04:00+00:00",
+    "name": "Mark Davis",
+    "handle": "MarkFonts",
+    "text": "Congratulations to @fontwerk for publishing one of the best engineered mono I’ve seen in years. In two optical sizes. A continuation of Pangea— it also has a handsome amount of multi script and African coverage. All gorgeous, could only be Christoph Koeberlin.",
+    "likes": 104,
+    "replies": 2,
+    "media": {
+      "kind": "video",
+      "src": "2127478771749900585.jpg",
+      "width": 800,
+      "height": 400,
+      "alt": "",
+      "video": "2127478771749900585.mp4"
+    }
+  },
+  {
+    "id": "2126792741225124241",
+    "date": "2026-11-28T21:37:58+00:00",
+    "name": "Mark Davis",
+    "handle": "MarkFonts",
+    "text": "This is what happens when you vibe code  interpolations, don’t listen to what claude says, and don’t bother proofing it",
+    "likes": 436,
+    "replies": 9,
+    "quote": {
+      "id": "2126749002549141822",
+      "name": "brixster",
+      "handle": "brixsterpat",
+      "date": "2026-11-28",
+      "text": "@tanishqk It's a cool concept in theory but SWEET BABY JESUS DON'T SERIF THE G"
+    }
+  },
+  {
+    "id": "2124304805006897439",
+    "date": "2026-11-22T00:51:47+00:00",
+    "name": "Mark Davis",
+    "handle": "MarkFonts",
+    "text": "G¹ curves vs G² curves\nApple exclusively uses curves with uninterrupted geometric continuity. You cannot see an “edge” in their reflections because they are gradual.\n\nGood type design relies on the same Bézier math. Abrupt shifts feel like “bumps” that type designers fix.",
+    "likes": 1494,
+    "replies": 23,
+    "quote": {
+      "id": "2124170695110541484",
+      "name": "Jacob Medure",
+      "handle": "jacobs__blue",
+      "date": "2026-11-21",
+      "text": "@joshpuckett @blancpain @MarkFonts now I need to know what a g2 curve haha what is this math?? So cool. Do all shapes have them?"
+    },
+    "media": [
+      {
+        "kind": "image",
+        "src": "2124304805006897439.jpg",
+        "width": 1200,
+        "height": 1200,
+        "alt": ""
+      },
+      {
+        "kind": "image",
+        "src": "2124304805006897439-2.jpg",
+        "width": 970,
+        "height": 970,
+        "alt": ""
+      },
+      {
+        "kind": "image",
+        "src": "2124304805006897439-3.jpg",
+        "width": 1200,
+        "height": 1200,
+        "alt": ""
+      },
+      {
+        "kind": "image",
+        "src": "2124304805006897439-4.jpg",
+        "width": 1200,
+        "height": 1200,
+        "alt": ""
+      }
+    ]
+  },
+  {
+    "id": "2124285309232026106",
+    "date": "2026-11-21T23:34:19+00:00",
+    "text": "we’ve always had fake pencil sketches that are just tracings. look at this 26-year-old officina display “sketch.”\nmany adopt the style because clients can’t tell the difference between intentional and simple design choices, but AI sketches or traced drawings are still bad.",
+    "media": {
+      "kind": "image",
+      "src": "2124285309232026106.jpg",
+      "width": 1228,
+      "height": 817,
+      "alt": "A traced outline drawing for Officina Display, 2000: atlvl, wnffid and t latif, with handwritten German notes in the margins."
+    },
+    "quote": {
+      "id": "2124183177300414544",
+      "name": "Brett",
+      "handle": "BrettFromDJ",
+      "date": "2026-11-21",
+      "text": "Using AI to create logos is fine.\n\nUsing AI to fake the sketches so people think you're some kind of design genius is not fine."
+    },
+    "name": "Mark Davis",
+    "handle": "MarkFonts",
+    "likes": 16,
+    "replies": 1
+  },
+  {
+    "id": "2123508898233549168",
+    "date": "2026-11-19T20:09:08+00:00",
+    "name": "Mark Davis",
+    "handle": "MarkFonts",
+    "text": "sure, plus here’s also the @claudeai artifact. you use browser zoom, there’s an updated box made at the bottom. nothing fancy! \nhttps://claude.ai/artifact/VYqdHkhzRtUGAMx4WbKP4t",
+    "likes": 91,
+    "replies": 2,
+    "quote": {
+      "id": "2123484550684905643",
+      "name": "Blaze Type",
+      "handle": "BlazeFoundry",
+      "date": "2026-11-19",
+      "text": "@MarkFonts @evilrabbit_ @vercel Do a screen recording please I'm very curious"
+    },
+    "media": {
+      "kind": "video",
+      "src": "2123508898233549168.jpg",
+      "width": 1742,
+      "height": 1654,
+      "alt": "",
+      "duration": "0:10",
+      "video": "2123508898233549168.mp4"
+    }
+  },
+  {
+    "id": "2123477660932423683",
+    "date": "2026-11-19T18:05:01+00:00",
+    "name": "Mark Davis",
+    "handle": "MarkFonts",
+    "text": "you let claude control your points.\ni control claude: it builds me a node picker, i click 138 nodes, and it tweaks only those, via PostScript index.\nwe are not the same.\n\nGeist Serif development continues.",
+    "likes": 74,
+    "replies": 7,
+    "media": {
+      "kind": "image",
+      "src": "2123477660932423683.jpg",
+      "width": 914,
+      "height": 1586,
+      "alt": ""
+    }
+  },
+  {
+    "id": "2116286199602221241",
+    "date": "2026-10-30T21:48:43+00:00",
+    "name": "Mark Davis",
+    "handle": "MarkFonts",
+    "text": "pretext × my shipped geist serif × probably the world’s best “web justification engine” almost 1:1 with InDesign https://wordmark.nyc/font-proofer/vercel/geistserif/#paragraph",
+    "likes": 59,
+    "replies": 1,
+    "media": {
+      "kind": "image",
+      "src": "2116286199602221241.jpg",
+      "width": 2136,
+      "height": 1976,
+      "alt": ""
+    }
+  },
+  {
+    "id": "2116190583027048813",
+    "date": "2026-10-30T15:28:46+00:00",
+    "text": "geist serif drops today. as always, SIL OFL. today marks publicly my ongoing engagement with @vercel for the og @evilrabbit_",
+    "media": {
+      "kind": "video",
+      "src": "2116190583027048813.jpg",
+      "width": 2000,
+      "height": 2000,
+      "alt": "A still from the video: a hatched Geist Serif lowercase a in white on blue, captioned Geist Serif.",
+      "duration": "0:16",
+      "video": "2116190583027048813.mp4"
+    },
+    "name": "Mark Davis",
+    "handle": "MarkFonts",
+    "likes": 489,
+    "replies": 7
+  },
+  {
+    "id": "2032132243687120971",
+    "date": "2026-03-12T16:30:56+00:00",
+    "name": "Mark Davis",
+    "handle": "MarkFonts",
+    "text": "Open source font update 1.5, and a @calcom font mini-site to celebrate!\n\nThanks to @peer_rich, @meewgumi for @Framer development, @tmthyluke for concepting",
+    "likes": 240,
+    "replies": 9,
+    "media": {
+      "kind": "video",
+      "src": "2032132243687120971.jpg",
+      "width": 2700,
+      "height": 1520,
+      "alt": "",
+      "duration": "1:12",
+      "video": "2032132243687120971.mp4"
+    }
+  }
+]

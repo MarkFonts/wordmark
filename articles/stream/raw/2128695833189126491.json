@@ -1,0 +1,179 @@
+{
+  "__typename": "Tweet",
+  "favorite_count": 5,
+  "lang": "en",
+  "place": {
+    "full_name": "Brooklyn, NY",
+    "id": "011add077f4d2da3"
+  },
+  "possibly_sensitive": false,
+  "created_at": "2026-12-04T03:40:10.000Z",
+  "display_text_range": [
+    0,
+    102
+  ],
+  "entities": {
+    "media": [
+      {
+        "display_url": "pic.x.com/eXDMlig9jB",
+        "expanded_url": "https://x.com/MarkFonts/status/2128695833189126491/video/1",
+        "indices": [
+          103,
+          126
+        ],
+        "url": "https://t.co/eXDMlig9jB"
+      }
+    ],
+    "user_mentions": [
+      {
+        "id_str": "44420932",
+        "indices": [
+          90,
+          101
+        ],
+        "name": "Chris Do",
+        "screen_name": "theChrisDo"
+      }
+    ]
+  },
+  "id_str": "2128695833189126491",
+  "text": "Everyone says Claude always picks Newsreader. It was my pick of 2022. Made this video for @theChrisDo. https://t.co/eXDMlig9jB",
+  "user": {
+    "id_str": "11607102",
+    "name": "Mark Davis",
+    "screen_name": "MarkFonts",
+    "is_blue_verified": true,
+    "profile_image_shape": "Circle",
+    "verified": false,
+    "profile_image_url_https": "https://pbs.twimg.com/profile_images/1456084731242631173/wBpeywOg_normal.jpg"
+  },
+  "edit_control": {
+    "edit_tweet_ids": [
+      "2128695833189126491"
+    ],
+    "editable_until_msecs": "1796359210000",
+    "edits_remaining": "5",
+    "is_edit_eligible": true
+  },
+  "mediaDetails": [
+    {
+      "additional_media_info": {},
+      "display_url": "pic.x.com/eXDMlig9jB",
+      "expanded_url": "https://x.com/MarkFonts/status/2128695833189126491/video/1",
+      "ext_media_availability": {
+        "status": "Available"
+      },
+      "indices": [
+        103,
+        126
+      ],
+      "media_url_https": "https://pbs.twimg.com/amplify_video_thumb/2128692730205257728/img/OjmIf76xpUr-hGum.jpg",
+      "original_info": {
+        "focus_rects": [],
+        "height": 1920,
+        "width": 1080
+      },
+      "sizes": {
+        "large": {
+          "h": 1920,
+          "resize": "fit",
+          "w": 1080
+        },
+        "medium": {
+          "h": 1200,
+          "resize": "fit",
+          "w": 675
+        },
+        "small": {
+          "h": 680,
+          "resize": "fit",
+          "w": 383
+        },
+        "thumb": {
+          "h": 150,
+          "resize": "crop",
+          "w": 150
+        }
+      },
+      "type": "video",
+      "url": "https://t.co/eXDMlig9jB",
+      "video_info": {
+        "aspect_ratio": [
+          9,
+          16
+        ],
+        "duration_millis": 58933,
+        "variants": [
+          {
+            "content_type": "application/x-mpegURL",
+            "url": "https://video.twimg.com/amplify_video/2128692730205257728/pl/UdgOVFUdKoFOeqIq.m3u8"
+          },
+          {
+            "bitrate": 632000,
+            "content_type": "video/mp4",
+            "url": "https://video.twimg.com/amplify_video/2128692730205257728/vid/avc1/320x568/5LbJ0o67z-vs5Blc.mp4"
+          },
+          {
+            "bitrate": 950000,
+            "content_type": "video/mp4",
+            "url": "https://video.twimg.com/amplify_video/2128692730205257728/vid/avc1/480x852/I-dj5YUz9RvtrAaQ.mp4"
+          },
+          {
+            "bitrate": 2176000,
+            "content_type": "video/mp4",
+            "url": "https://video.twimg.com/amplify_video/2128692730205257728/vid/avc1/720x1280/V_XCnNhi-8DYCcGF.mp4"
+          },
+          {
+            "bitrate": 10368000,
+            "content_type": "video/mp4",
+            "url": "https://video.twimg.com/amplify_video/2128692730205257728/vid/avc1/1080x1920/UblaGXX1sBvmrPAR.mp4"
+          }
+        ]
+      }
+    }
+  ],
+  "photos": [],
+  "video": {
+    "aspectRatio": [
+      9,
+      16
+    ],
+    "contentType": "media_entity",
+    "durationMs": 58933,
+    "mediaAvailability": {
+      "status": "available"
+    },
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2128692730205257728/img/OjmIf76xpUr-hGum.jpg",
+    "variants": [
+      {
+        "type": "application/x-mpegURL",
+        "src": "https://video.twimg.com/amplify_video/2128692730205257728/pl/UdgOVFUdKoFOeqIq.m3u8"
+      },
+      {
+        "type": "video/mp4",
+        "src": "https://video.twimg.com/amplify_video/2128692730205257728/vid/avc1/320x568/5LbJ0o67z-vs5Blc.mp4"
+      },
+      {
+        "type": "video/mp4",
+        "src": "https://video.twimg.com/amplify_video/2128692730205257728/vid/avc1/480x852/I-dj5YUz9RvtrAaQ.mp4"
+      },
+      {
+        "type": "video/mp4",
+        "src": "https://video.twimg.com/amplify_video/2128692730205257728/vid/avc1/720x1280/V_XCnNhi-8DYCcGF.mp4"
+      },
+      {
+        "type": "video/mp4",
+        "src": "https://video.twimg.com/amplify_video/2128692730205257728/vid/avc1/1080x1920/UblaGXX1sBvmrPAR.mp4"
+      }
+    ],
+    "videoId": {
+      "type": "tweet",
+      "id": "2128695833189126491"
+    },
+    "viewCount": 0
+  },
+  "conversation_count": 0,
+  "news_action_type": "conversation",
+  "isEdited": false,
+  "isStaleEdit": false
+}

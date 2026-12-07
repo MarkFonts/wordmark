@@ -1,0 +1,224 @@
+{
+  "__typename": "Tweet",
+  "favorite_count": 240,
+  "lang": "en",
+  "place": {
+    "full_name": "Brooklyn, NY",
+    "id": "011add077f4d2da3"
+  },
+  "possibly_sensitive": false,
+  "created_at": "2026-03-12T16:30:56.000Z",
+  "display_text_range": [
+    0,
+    155
+  ],
+  "entities": {
+    "media": [
+      {
+        "display_url": "pic.x.com/EDaMEq6XNQ",
+        "expanded_url": "https://x.com/MarkFonts/status/2032132243687120971/video/1",
+        "indices": [
+          156,
+          179
+        ],
+        "url": "https://t.co/EDaMEq6XNQ"
+      }
+    ],
+    "user_mentions": [
+      {
+        "id_str": "1370833096283672580",
+        "indices": [
+          35,
+          42
+        ],
+        "name": "Cal.com",
+        "screen_name": "calcom"
+      },
+      {
+        "id_str": "1004742187",
+        "indices": [
+          83,
+          93
+        ],
+        "name": "Peer Richelsen",
+        "screen_name": "peer_rich"
+      },
+      {
+        "id_str": "2229541872",
+        "indices": [
+          95,
+          104
+        ],
+        "name": "megumi",
+        "screen_name": "meewgumi"
+      },
+      {
+        "id_str": "1056838028",
+        "indices": [
+          109,
+          116
+        ],
+        "name": "Framer",
+        "screen_name": "framer"
+      },
+      {
+        "id_str": "30916850",
+        "indices": [
+          130,
+          140
+        ],
+        "name": "Timothy Luke",
+        "screen_name": "tmthyluke"
+      }
+    ]
+  },
+  "id_str": "2032132243687120971",
+  "text": "Open source font update 1.5, and a @calcom font mini-site to celebrate!\n\nThanks to @peer_rich, @meewgumi for @Framer development, @tmthyluke for concepting https://t.co/EDaMEq6XNQ",
+  "user": {
+    "id_str": "11607102",
+    "name": "Mark Davis",
+    "screen_name": "MarkFonts",
+    "is_blue_verified": true,
+    "profile_image_shape": "Circle",
+    "verified": false,
+    "profile_image_url_https": "https://pbs.twimg.com/profile_images/1456084731242631173/wBpeywOg_normal.jpg"
+  },
+  "edit_control": {
+    "edit_tweet_ids": [
+      "2032132243687120971"
+    ],
+    "editable_until_msecs": "1773336656000",
+    "edits_remaining": "5",
+    "is_edit_eligible": false
+  },
+  "mediaDetails": [
+    {
+      "additional_media_info": {},
+      "display_url": "pic.x.com/EDaMEq6XNQ",
+      "expanded_url": "https://x.com/MarkFonts/status/2032132243687120971/video/1",
+      "ext_media_availability": {
+        "status": "Available"
+      },
+      "indices": [
+        156,
+        179
+      ],
+      "media_url_https": "https://pbs.twimg.com/amplify_video_thumb/2032127716053385218/img/GrTSkVv6tKWjqNfX.jpg",
+      "original_info": {
+        "focus_rects": [],
+        "height": 1520,
+        "width": 2700
+      },
+      "sizes": {
+        "large": {
+          "h": 1153,
+          "resize": "fit",
+          "w": 2048
+        },
+        "medium": {
+          "h": 676,
+          "resize": "fit",
+          "w": 1200
+        },
+        "small": {
+          "h": 383,
+          "resize": "fit",
+          "w": 680
+        },
+        "thumb": {
+          "h": 150,
+          "resize": "crop",
+          "w": 150
+        }
+      },
+      "type": "video",
+      "url": "https://t.co/EDaMEq6XNQ",
+      "video_info": {
+        "aspect_ratio": [
+          135,
+          76
+        ],
+        "duration_millis": 72321,
+        "variants": [
+          {
+            "content_type": "application/x-mpegURL",
+            "url": "https://video.twimg.com/amplify_video/2032127716053385218/pl/WrU9SZzBuh7JV9XT.m3u8"
+          },
+          {
+            "bitrate": 256000,
+            "content_type": "video/mp4",
+            "url": "https://video.twimg.com/amplify_video/2032127716053385218/vid/avc1/478x270/ujXkqr_Rxl3BeqtW.mp4"
+          },
+          {
+            "bitrate": 832000,
+            "content_type": "video/mp4",
+            "url": "https://video.twimg.com/amplify_video/2032127716053385218/vid/avc1/638x360/CH7Kzs9Thz746Ir0.mp4"
+          },
+          {
+            "bitrate": 2176000,
+            "content_type": "video/mp4",
+            "url": "https://video.twimg.com/amplify_video/2032127716053385218/vid/avc1/1278x720/v7zMvG1O60Crkop7.mp4"
+          },
+          {
+            "bitrate": 10368000,
+            "content_type": "video/mp4",
+            "url": "https://video.twimg.com/amplify_video/2032127716053385218/vid/avc1/1918x1080/brTerQsoNF2ByMJx.mp4"
+          },
+          {
+            "bitrate": 25128000,
+            "content_type": "video/mp4",
+            "url": "https://video.twimg.com/amplify_video/2032127716053385218/vid/avc1/2700x1520/Zps-RfLzVrTzPNto.mp4"
+          }
+        ]
+      }
+    }
+  ],
+  "photos": [],
+  "video": {
+    "aspectRatio": [
+      135,
+      76
+    ],
+    "contentType": "media_entity",
+    "durationMs": 72321,
+    "mediaAvailability": {
+      "status": "available"
+    },
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2032127716053385218/img/GrTSkVv6tKWjqNfX.jpg",
+    "variants": [
+      {
+        "type": "application/x-mpegURL",
+        "src": "https://video.twimg.com/amplify_video/2032127716053385218/pl/WrU9SZzBuh7JV9XT.m3u8"
+      },
+      {
+        "type": "video/mp4",
+        "src": "https://video.twimg.com/amplify_video/2032127716053385218/vid/avc1/478x270/ujXkqr_Rxl3BeqtW.mp4"
+      },
+      {
+        "type": "video/mp4",
+        "src": "https://video.twimg.com/amplify_video/2032127716053385218/vid/avc1/638x360/CH7Kzs9Thz746Ir0.mp4"
+      },
+      {
+        "type": "video/mp4",
+        "src": "https://video.twimg.com/amplify_video/2032127716053385218/vid/avc1/1278x720/v7zMvG1O60Crkop7.mp4"
+      },
+      {
+        "type": "video/mp4",
+        "src": "https://video.twimg.com/amplify_video/2032127716053385218/vid/avc1/1918x1080/brTerQsoNF2ByMJx.mp4"
+      },
+      {
+        "type": "video/mp4",
+        "src": "https://video.twimg.com/amplify_video/2032127716053385218/vid/avc1/2700x1520/Zps-RfLzVrTzPNto.mp4"
+      }
+    ],
+    "videoId": {
+      "type": "tweet",
+      "id": "2032132243687120971"
+    },
+    "viewCount": 0
+  },
+  "conversation_count": 9,
+  "news_action_type": "conversation",
+  "isEdited": false,
+  "isStaleEdit": false
+}

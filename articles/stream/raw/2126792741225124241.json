@@ -1,0 +1,211 @@
+{
+  "__typename": "Tweet",
+  "favorite_count": 436,
+  "lang": "en",
+  "created_at": "2026-11-28T21:37:58.000Z",
+  "display_text_range": [
+    0,
+    119
+  ],
+  "entities": {},
+  "id_str": "2126792741225124241",
+  "text": "This is what happens when you vibe code  interpolations, don’t listen to what claude says, and don’t bother proofing it",
+  "user": {
+    "id_str": "11607102",
+    "name": "Mark Davis",
+    "screen_name": "MarkFonts",
+    "is_blue_verified": true,
+    "profile_image_shape": "Circle",
+    "verified": false,
+    "profile_image_url_https": "https://pbs.twimg.com/profile_images/1456084731242631173/wBpeywOg_normal.jpg"
+  },
+  "edit_control": {
+    "edit_tweet_ids": [
+      "2126792741225124241"
+    ],
+    "editable_until_msecs": "1795905478000",
+    "edits_remaining": "5",
+    "is_edit_eligible": true
+  },
+  "conversation_count": 9,
+  "news_action_type": "conversation",
+  "quoted_tweet": {
+    "favorite_count": 72,
+    "in_reply_to_screen_name": "tanishqk",
+    "in_reply_to_status_id_str": "2126563776329871723",
+    "in_reply_to_user_id_str": "1025168604013191168",
+    "lang": "en",
+    "possibly_sensitive": false,
+    "reply_count": 3,
+    "retweet_count": 3,
+    "created_at": "2026-11-28T18:44:09.000Z",
+    "display_text_range": [
+      10,
+      78
+    ],
+    "entities": {
+      "media": [
+        {
+          "display_url": "pic.x.com/nMnIkLCDlB",
+          "expanded_url": "https://x.com/brixsterpat/status/2126749002549141822/video/1",
+          "indices": [
+            79,
+            102
+          ],
+          "url": "https://t.co/nMnIkLCDlB"
+        }
+      ],
+      "user_mentions": [
+        {
+          "id_str": "1025168604013191168",
+          "indices": [
+            0,
+            9
+          ],
+          "name": "Tanishq (tk)",
+          "screen_name": "tanishqk"
+        }
+      ]
+    },
+    "id_str": "2126749002549141822",
+    "text": "@tanishqk It's a cool concept in theory but SWEET BABY JESUS DON'T SERIF THE G https://t.co/nMnIkLCDlB",
+    "user": {
+      "id_str": "1061775797982158848",
+      "name": "brixster",
+      "screen_name": "brixsterpat",
+      "is_blue_verified": true,
+      "profile_image_shape": "Circle",
+      "verified": false,
+      "profile_image_url_https": "https://pbs.twimg.com/profile_images/2075839630734450688/8vujB6v__normal.jpg"
+    },
+    "edit_control": {
+      "edit_tweet_ids": [
+        "2126749002549141822"
+      ],
+      "editable_until_msecs": "1795895049000",
+      "edits_remaining": "5",
+      "is_edit_eligible": false
+    },
+    "mediaDetails": [
+      {
+        "additional_media_info": {},
+        "display_url": "pic.x.com/nMnIkLCDlB",
+        "expanded_url": "https://x.com/brixsterpat/status/2126749002549141822/video/1",
+        "ext_media_availability": {
+          "status": "Available"
+        },
+        "indices": [
+          79,
+          102
+        ],
+        "media_url_https": "https://pbs.twimg.com/amplify_video_thumb/2126748958626328576/img/V71RQXWM5ETsbDWw.jpg",
+        "original_info": {
+          "focus_rects": [],
+          "height": 1258,
+          "width": 1288
+        },
+        "sizes": {
+          "large": {
+            "h": 1258,
+            "resize": "fit",
+            "w": 1288
+          },
+          "medium": {
+            "h": 1172,
+            "resize": "fit",
+            "w": 1200
+          },
+          "small": {
+            "h": 664,
+            "resize": "fit",
+            "w": 680
+          },
+          "thumb": {
+            "h": 150,
+            "resize": "crop",
+            "w": 150
+          }
+        },
+        "type": "video",
+        "url": "https://t.co/nMnIkLCDlB",
+        "video_info": {
+          "aspect_ratio": [
+            644,
+            629
+          ],
+          "duration_millis": 13793,
+          "variants": [
+            {
+              "content_type": "application/x-mpegURL",
+              "url": "https://video.twimg.com/amplify_video/2126748958626328576/pl/F3jfy9OsQAr_dw3I.m3u8?v=cfc"
+            },
+            {
+              "bitrate": 256000,
+              "content_type": "video/mp4",
+              "url": "https://video.twimg.com/amplify_video/2126748958626328576/vid/avc1/276x270/CH5m6cluxYGFCaAS.mp4"
+            },
+            {
+              "bitrate": 832000,
+              "content_type": "video/mp4",
+              "url": "https://video.twimg.com/amplify_video/2126748958626328576/vid/avc1/368x360/wDj2LGHKfKigM3U8.mp4"
+            },
+            {
+              "bitrate": 2176000,
+              "content_type": "video/mp4",
+              "url": "https://video.twimg.com/amplify_video/2126748958626328576/vid/avc1/736x720/74oEgD56azMKsHj2.mp4"
+            },
+            {
+              "bitrate": 10368000,
+              "content_type": "video/mp4",
+              "url": "https://video.twimg.com/amplify_video/2126748958626328576/vid/avc1/1288x1258/OhazAmlToEAv-ziw.mp4"
+            }
+          ]
+        }
+      }
+    ],
+    "photos": [],
+    "video": {
+      "aspectRatio": [
+        644,
+        629
+      ],
+      "contentType": "media_entity",
+      "durationMs": 13793,
+      "mediaAvailability": {
+        "status": "available"
+      },
+      "poster": "https://pbs.twimg.com/amplify_video_thumb/2126748958626328576/img/V71RQXWM5ETsbDWw.jpg",
+      "variants": [
+        {
+          "type": "application/x-mpegURL",
+          "src": "https://video.twimg.com/amplify_video/2126748958626328576/pl/F3jfy9OsQAr_dw3I.m3u8?v=cfc"
+        },
+        {
+          "type": "video/mp4",
+          "src": "https://video.twimg.com/amplify_video/2126748958626328576/vid/avc1/276x270/CH5m6cluxYGFCaAS.mp4"
+        },
+        {
+          "type": "video/mp4",
+          "src": "https://video.twimg.com/amplify_video/2126748958626328576/vid/avc1/368x360/wDj2LGHKfKigM3U8.mp4"
+        },
+        {
+          "type": "video/mp4",
+          "src": "https://video.twimg.com/amplify_video/2126748958626328576/vid/avc1/736x720/74oEgD56azMKsHj2.mp4"
+        },
+        {
+          "type": "video/mp4",
+          "src": "https://video.twimg.com/amplify_video/2126748958626328576/vid/avc1/1288x1258/OhazAmlToEAv-ziw.mp4"
+        }
+      ],
+      "videoId": {
+        "type": "tweet",
+        "id": "2126749002549141822"
+      },
+      "viewCount": 0
+    },
+    "isEdited": false,
+    "isStaleEdit": false
+  },
+  "isEdited": false,
+  "isStaleEdit": false
+}
