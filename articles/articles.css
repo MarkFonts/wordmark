@@ -118,9 +118,24 @@ a.tile:hover .tile-media--prints .print img { transform: none; }
   .ar-stream {
     position: sticky; top: calc(var(--nav-h) + var(--grid-gutter)); align-self: start;
     max-height: calc(100vh - var(--nav-h) - 2 * var(--grid-gutter)); max-height: calc(100dvh - var(--nav-h) - 2 * var(--grid-gutter));
-    overflow-y: auto; scrollbar-width: none;
+    overflow-y: auto;
+    /* the column fades out where there is more to scroll to: at the bottom until the end, at the top once moved */
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 var(--fade-top), #000 calc(100% - var(--fade-end)), transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 var(--fade-top), #000 calc(100% - var(--fade-end)), transparent 100%);
+    transition: --fade-top 300ms ease, --fade-end 300ms ease;
   }
-  .ar-stream::-webkit-scrollbar { display: none; }
+  /* a handle that is always there: a thin rounded one in the gutter, brighter under the pointer.
+     Drawn with the -webkit- parts where they exist (they keep it on screen on a Mac); the standard pair elsewhere */
+  .ar-stream::-webkit-scrollbar { width: 6px; }
+  .ar-stream::-webkit-scrollbar-track { background: transparent; }
+  .ar-stream::-webkit-scrollbar-thumb { background: var(--border); border-radius: 999px; }
+  .ar-stream:hover::-webkit-scrollbar-thumb { background: var(--text-dim); }
+  @supports not selector(::-webkit-scrollbar) {
+    .ar-stream { scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
+    .ar-stream:hover { scrollbar-color: var(--text-dim) transparent; }
+  }
+  .ar-stream.more-above { --fade-top: 48px; }
+  .ar-stream.more-below { --fade-end: 96px; }
 }
 .stream-more { display: flex; margin: 24px auto 6px; cursor: pointer; }
 .stream { list-style: none; border-top: 1px solid var(--border); }
@@ -134,6 +149,37 @@ a.tile:hover .tile-media--prints .print img { transform: none; }
 .st-media { position: relative; border-radius: var(--r); overflow: hidden; }
 .st-media img { display: block; width: 100%; height: auto; max-height: 360px; object-fit: cover; object-position: center; }
 .st-media--tall img { object-position: top; }
+/* several pictures: one row, one picture wide, swiped sideways (touch, trackpad, or the arrow keys); the count sits top right */
+.st-swipe-wrap { position: relative; }
+.st-swipe { display: flex; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; aspect-ratio: var(--ar); max-height: 360px; border-radius: var(--r); }
+.st-swipe::-webkit-scrollbar { display: none; }
+.st-swipe > * { flex: 0 0 100%; scroll-snap-align: start; height: 100%; border-radius: 0; }
+.st-swipe :is(img, video) { width: 100%; height: 100%; max-width: none; max-height: none; object-fit: cover; object-position: top; }
+/* on a tweet's own page every picture in the row is shown whole, in the middle of the row's box, with its own
+   rounded corners and nothing behind it: a tall screenshot after a wide video stands free rather than in a black frame */
+.si-swipe { max-height: min(78vh, 900px); border-radius: 0; }
+.si .st-n { display: none; }   /* the bar's dots count here; a number in the box's corner would float beside a narrow picture */
+.si-swipe > .si-media { display: flex; align-items: center; justify-content: center; max-width: none; overflow: visible; border-radius: 0; }
+.si-swipe > .si-media :is(img, video) { width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; border-radius: var(--r-card); }
+.st-dur.st-n { left: auto; bottom: auto; right: 9px; top: 9px; }
+/* the bar under a row of pictures: back, a dot for each (the one in view long), next; the /cal-sans slideshow's bar */
+.sw-bar { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 12px; }
+.sw-bar .sw-arrow { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 999px; background: var(--surface); color: var(--text); cursor: pointer; }
+.sw-bar .sw-arrow:hover { background: var(--surface-hi); }
+.sw-bar .sw-arrow:disabled { color: var(--text-dim); cursor: default; background: var(--surface); }
+.sw-arrow-sys { font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size: 18px; --lh: 18px; line-height: var(--lh); }
+.sw-dots { display: flex; align-items: center; height: 36px; padding: 0 9px; border-radius: 999px; background: var(--surface); }
+.sw-bar .sw-dot { position: relative; display: inline-block; width: 18px; height: 24px; padding: 0; border: 0; border-radius: 999px; background: none; cursor: pointer; transition: width 300ms ease; }
+.sw-bar .sw-dot::after { content: ''; position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; transform: translate(-50%, -50%); border-radius: 999px; background: var(--text-dim); transition: width 300ms ease, background 300ms ease; }
+.sw-bar .sw-dot:hover::after { background: var(--text-muted); }
+.sw-bar .sw-dot.on { width: 36px; }
+.sw-bar .sw-dot.on::after { width: 30px; background: var(--text); }
+:is(.sw-arrow, .sw-dot):focus-visible { outline: 1.5px solid var(--signal-ink); outline-offset: 3px; }
+/* in the column the link stops above the row and starts again below it */
+.st-multi > a:first-child { padding-bottom: 12px; }
+.st-multi > .st-swipe-wrap { margin-bottom: 24px; }
+.st-multi > .st-swipe-wrap:not(:last-child) { margin-bottom: 12px; }
+.st-multi > a:last-child:not(:first-child) { padding-top: 0; }
 .stream a:hover .st-text { text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 3px; }
 .st-dur {
   position: absolute; left: 9px; bottom: 9px;
@@ -145,6 +191,14 @@ a.tile:hover .tile-media--prints .print img { transform: none; }
 .si-back { display: inline-block; margin-block: 30px 18px; color: var(--text-muted); text-decoration: none; font-size: 14px; }
 .si-back:hover { color: var(--text); }
 .si { row-gap: 30px; padding-bottom: var(--sec); align-items: start; }
+/* side by side, the picture's column is only as wide as the picture, so the words sit one gap from it */
+@media (min-width: 1024px) {
+  .si.wm-grid { grid-template-columns: fit-content(52%) minmax(0, 600px); justify-content: center; column-gap: calc(2 * var(--grid-gutter)); }   /* the pair sits in the middle of the page */
+  .si.wm-grid > * { grid-column: auto; }
+  .si .st-swipe-wrap { width: min(calc((100vw - 2 * var(--grid-margin)) * .5), calc(min(78vh, 900px) * var(--ar-n, 1))); }   /* never wider than its column */
+  .si.wm-grid > div:empty { display: none; }   /* a tweet of words alone: one column, in the middle */
+  .si.wm-grid:has(> div:empty) { grid-template-columns: minmax(0, 600px); }
+}
 .si-media { position: relative; display: block; border-radius: var(--r-card); overflow: hidden; justify-self: start; max-width: 100%; }
 .si-media img { display: block; width: auto; max-width: 100%; max-height: min(78vh, 900px); height: auto; }
 .si-media .st-dur { font-size: 14px; line-height: 27px; padding: 0 9px; left: 15px; bottom: 15px; }
@@ -174,3 +228,7 @@ a.tile:hover .tile-media--prints .print img { transform: none; }
 .ar-foot { position: relative; z-index: 2; }
 #footer-letterbox { width: 100%; position: relative; z-index: 1; margin-top: calc(15px - 20vh); }
 #lb-footer { display: block; margin: 0 auto; cursor: crosshair; }
+
+/* lengths the tweets column's fade moves between (registered, so they can ease) */
+@property --fade-top { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@property --fade-end { syntax: '<length>'; inherits: false; initial-value: 0px; }

@@ -1,0 +1,687 @@
+{
+  "__typename": "Tweet",
+  "favorite_count": 118,
+  "lang": "en",
+  "possibly_sensitive": false,
+  "created_at": "2026-12-02T15:32:07.000Z",
+  "display_text_range": [
+    0,
+    262
+  ],
+  "entities": {
+    "media": [
+      {
+        "display_url": "pic.x.com/abyn0b2D4q",
+        "expanded_url": "https://x.com/MarkFonts/status/2128150225973842264/video/1",
+        "indices": [
+          263,
+          286
+        ],
+        "url": "https://t.co/abyn0b2D4q"
+      }
+    ]
+  },
+  "id_str": "2128150225973842264",
+  "text": "i don’t know who needs to hear this:\n1. you don’t kern a mono, but you CAN space it well\n2. the right and left sides ARE your spacing/rhythm*\n3. no… a monospace should NOT have “easy to scan columns.” that’s rivers in your unjustified justification.\n\nbad vs good https://t.co/abyn0b2D4q",
+  "user": {
+    "id_str": "11607102",
+    "name": "Mark Davis",
+    "screen_name": "MarkFonts",
+    "is_blue_verified": true,
+    "profile_image_shape": "Circle",
+    "verified": false,
+    "profile_image_url_https": "https://pbs.twimg.com/profile_images/1456084731242631173/wBpeywOg_normal.jpg"
+  },
+  "edit_control": {
+    "edit_tweet_ids": [
+      "2128150225973842264"
+    ],
+    "editable_until_msecs": "1796229127000",
+    "edits_remaining": "5",
+    "is_edit_eligible": false
+  },
+  "mediaDetails": [
+    {
+      "additional_media_info": {},
+      "display_url": "pic.x.com/abyn0b2D4q",
+      "expanded_url": "https://x.com/MarkFonts/status/2128150225973842264/video/1",
+      "ext_media_availability": {
+        "status": "Available"
+      },
+      "indices": [
+        263,
+        286
+      ],
+      "media_url_https": "https://pbs.twimg.com/amplify_video_thumb/2127633407576256512/img/83JwsmJGF_4ipQLz.jpg",
+      "original_info": {
+        "focus_rects": [],
+        "height": 1688,
+        "width": 2072
+      },
+      "sizes": {
+        "large": {
+          "h": 1668,
+          "resize": "fit",
+          "w": 2048
+        },
+        "medium": {
+          "h": 978,
+          "resize": "fit",
+          "w": 1200
+        },
+        "small": {
+          "h": 554,
+          "resize": "fit",
+          "w": 680
+        },
+        "thumb": {
+          "h": 150,
+          "resize": "crop",
+          "w": 150
+        }
+      },
+      "type": "video",
+      "url": "https://t.co/abyn0b2D4q",
+      "video_info": {
+        "aspect_ratio": [
+          259,
+          211
+        ],
+        "duration_millis": 6216,
+        "variants": [
+          {
+            "content_type": "application/x-mpegURL",
+            "url": "https://video.twimg.com/amplify_video/2127633407576256512/pl/gcMYfEh6RqhEFxIK.m3u8"
+          },
+          {
+            "bitrate": 256000,
+            "content_type": "video/mp4",
+            "url": "https://video.twimg.com/amplify_video/2127633407576256512/vid/avc1/330x270/5ZdJuelK_cOSsRVF.mp4"
+          },
+          {
+            "bitrate": 832000,
+            "content_type": "video/mp4",
+            "url": "https://video.twimg.com/amplify_video/2127633407576256512/vid/avc1/440x360/H8RTf-oKOXdSOmJd.mp4"
+          },
+          {
+            "bitrate": 2176000,
+            "content_type": "video/mp4",
+            "url": "https://video.twimg.com/amplify_video/2127633407576256512/vid/avc1/882x720/oHtGgBYtVR1K7Bmv.mp4"
+          },
+          {
+            "bitrate": 10368000,
+            "content_type": "video/mp4",
+            "url": "https://video.twimg.com/amplify_video/2127633407576256512/vid/avc1/1324x1080/mD-MmbhfnPk9Xkad.mp4"
+          },
+          {
+            "bitrate": 25128000,
+            "content_type": "video/mp4",
+            "url": "https://video.twimg.com/amplify_video/2127633407576256512/vid/avc1/2072x1688/F2aq1X-aRpQWEyCG.mp4"
+          }
+        ]
+      }
+    },
+    {
+      "display_url": "pic.x.com/abyn0b2D4q",
+      "expanded_url": "https://x.com/MarkFonts/status/2128150225973842264/photo/2",
+      "ext_media_availability": {
+        "status": "Available"
+      },
+      "indices": [
+        263,
+        286
+      ],
+      "media_url_https": "https://pbs.twimg.com/media/HYbd8jPXYAEmo17.jpg",
+      "original_info": {
+        "focus_rects": [
+          {
+            "h": 722,
+            "w": 1290,
+            "x": 0,
+            "y": 160
+          },
+          {
+            "h": 1290,
+            "w": 1290,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "h": 1471,
+            "w": 1290,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "h": 2319,
+            "w": 1160,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "h": 2319,
+            "w": 1290,
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "height": 2319,
+        "width": 1290
+      },
+      "sizes": {
+        "large": {
+          "h": 2048,
+          "resize": "fit",
+          "w": 1139
+        },
+        "medium": {
+          "h": 1200,
+          "resize": "fit",
+          "w": 668
+        },
+        "small": {
+          "h": 680,
+          "resize": "fit",
+          "w": 378
+        },
+        "thumb": {
+          "h": 150,
+          "resize": "crop",
+          "w": 150
+        }
+      },
+      "type": "photo",
+      "url": "https://t.co/abyn0b2D4q"
+    },
+    {
+      "display_url": "pic.x.com/abyn0b2D4q",
+      "expanded_url": "https://x.com/MarkFonts/status/2128150225973842264/photo/3",
+      "ext_media_availability": {
+        "status": "Available"
+      },
+      "indices": [
+        263,
+        286
+      ],
+      "media_url_https": "https://pbs.twimg.com/media/HYbd_LMXQAA5NvN.jpg",
+      "original_info": {
+        "focus_rects": [
+          {
+            "h": 722,
+            "w": 1290,
+            "x": 0,
+            "y": 406
+          },
+          {
+            "h": 1290,
+            "w": 1290,
+            "x": 0,
+            "y": 122
+          },
+          {
+            "h": 1471,
+            "w": 1290,
+            "x": 0,
+            "y": 32
+          },
+          {
+            "h": 2580,
+            "w": 1290,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "h": 2796,
+            "w": 1290,
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "height": 2796,
+        "width": 1290
+      },
+      "sizes": {
+        "large": {
+          "h": 2048,
+          "resize": "fit",
+          "w": 945
+        },
+        "medium": {
+          "h": 1200,
+          "resize": "fit",
+          "w": 554
+        },
+        "small": {
+          "h": 680,
+          "resize": "fit",
+          "w": 314
+        },
+        "thumb": {
+          "h": 150,
+          "resize": "crop",
+          "w": 150
+        }
+      },
+      "type": "photo",
+      "url": "https://t.co/abyn0b2D4q"
+    }
+  ],
+  "photos": [
+    {
+      "backgroundColor": {
+        "red": 204,
+        "green": 214,
+        "blue": 221
+      },
+      "cropCandidates": [
+        {
+          "h": 722,
+          "w": 1290,
+          "x": 0,
+          "y": 160
+        },
+        {
+          "h": 1290,
+          "w": 1290,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "h": 1471,
+          "w": 1290,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "h": 2319,
+          "w": 1160,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "h": 2319,
+          "w": 1290,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "expandedUrl": "https://x.com/MarkFonts/status/2128150225973842264/photo/2",
+      "url": "https://pbs.twimg.com/media/HYbd8jPXYAEmo17.jpg",
+      "width": 1290,
+      "height": 2319
+    },
+    {
+      "backgroundColor": {
+        "red": 204,
+        "green": 214,
+        "blue": 221
+      },
+      "cropCandidates": [
+        {
+          "h": 722,
+          "w": 1290,
+          "x": 0,
+          "y": 406
+        },
+        {
+          "h": 1290,
+          "w": 1290,
+          "x": 0,
+          "y": 122
+        },
+        {
+          "h": 1471,
+          "w": 1290,
+          "x": 0,
+          "y": 32
+        },
+        {
+          "h": 2580,
+          "w": 1290,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "h": 2796,
+          "w": 1290,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "expandedUrl": "https://x.com/MarkFonts/status/2128150225973842264/photo/3",
+      "url": "https://pbs.twimg.com/media/HYbd_LMXQAA5NvN.jpg",
+      "width": 1290,
+      "height": 2796
+    }
+  ],
+  "video": {
+    "aspectRatio": [
+      259,
+      211
+    ],
+    "contentType": "media_entity",
+    "durationMs": 6216,
+    "mediaAvailability": {
+      "status": "available"
+    },
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2127633407576256512/img/83JwsmJGF_4ipQLz.jpg",
+    "variants": [
+      {
+        "type": "application/x-mpegURL",
+        "src": "https://video.twimg.com/amplify_video/2127633407576256512/pl/gcMYfEh6RqhEFxIK.m3u8"
+      },
+      {
+        "type": "video/mp4",
+        "src": "https://video.twimg.com/amplify_video/2127633407576256512/vid/avc1/330x270/5ZdJuelK_cOSsRVF.mp4"
+      },
+      {
+        "type": "video/mp4",
+        "src": "https://video.twimg.com/amplify_video/2127633407576256512/vid/avc1/440x360/H8RTf-oKOXdSOmJd.mp4"
+      },
+      {
+        "type": "video/mp4",
+        "src": "https://video.twimg.com/amplify_video/2127633407576256512/vid/avc1/882x720/oHtGgBYtVR1K7Bmv.mp4"
+      },
+      {
+        "type": "video/mp4",
+        "src": "https://video.twimg.com/amplify_video/2127633407576256512/vid/avc1/1324x1080/mD-MmbhfnPk9Xkad.mp4"
+      },
+      {
+        "type": "video/mp4",
+        "src": "https://video.twimg.com/amplify_video/2127633407576256512/vid/avc1/2072x1688/F2aq1X-aRpQWEyCG.mp4"
+      }
+    ],
+    "videoId": {
+      "type": "tweet",
+      "id": "2128150225973842264"
+    },
+    "viewCount": 0
+  },
+  "conversation_count": 7,
+  "news_action_type": "conversation",
+  "quoted_tweet": {
+    "favorite_count": 7,
+    "in_reply_to_screen_name": "MarkFonts",
+    "in_reply_to_status_id_str": "2127478771749900585",
+    "in_reply_to_user_id_str": "11607102",
+    "lang": "en",
+    "possibly_sensitive": false,
+    "reply_count": 0,
+    "retweet_count": 0,
+    "created_at": "2026-11-30T20:14:15.000Z",
+    "display_text_range": [
+      0,
+      25
+    ],
+    "entities": {
+      "media": [
+        {
+          "display_url": "pic.x.com/10CTOeUPiJ",
+          "expanded_url": "https://x.com/MarkFonts/status/2127496451899130238/photo/1",
+          "indices": [
+            26,
+            49
+          ],
+          "url": "https://t.co/10CTOeUPiJ"
+        }
+      ]
+    },
+    "id_str": "2127496451899130238",
+    "text": "i mean… come on. so good. https://t.co/10CTOeUPiJ",
+    "user": {
+      "id_str": "11607102",
+      "name": "Mark Davis",
+      "screen_name": "MarkFonts",
+      "is_blue_verified": true,
+      "profile_image_shape": "Circle",
+      "verified": false,
+      "profile_image_url_https": "https://pbs.twimg.com/profile_images/1456084731242631173/wBpeywOg_normal.jpg"
+    },
+    "edit_control": {
+      "edit_tweet_ids": [
+        "2127496451899130238"
+      ],
+      "editable_until_msecs": "1796073255000",
+      "edits_remaining": "5",
+      "is_edit_eligible": false
+    },
+    "mediaDetails": [
+      {
+        "display_url": "pic.x.com/10CTOeUPiJ",
+        "expanded_url": "https://x.com/MarkFonts/status/2127496451899130238/photo/1",
+        "ext_media_availability": {
+          "status": "Available"
+        },
+        "indices": [
+          26,
+          49
+        ],
+        "media_url_https": "https://pbs.twimg.com/media/HYZivwzWcAA4Cdd.jpg",
+        "original_info": {
+          "focus_rects": [
+            {
+              "h": 722,
+              "w": 1290,
+              "x": 0,
+              "y": 160
+            },
+            {
+              "h": 1290,
+              "w": 1290,
+              "x": 0,
+              "y": 0
+            },
+            {
+              "h": 1471,
+              "w": 1290,
+              "x": 0,
+              "y": 0
+            },
+            {
+              "h": 2319,
+              "w": 1160,
+              "x": 0,
+              "y": 0
+            },
+            {
+              "h": 2319,
+              "w": 1290,
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "height": 2319,
+          "width": 1290
+        },
+        "sizes": {
+          "large": {
+            "h": 2048,
+            "resize": "fit",
+            "w": 1139
+          },
+          "medium": {
+            "h": 1200,
+            "resize": "fit",
+            "w": 668
+          },
+          "small": {
+            "h": 680,
+            "resize": "fit",
+            "w": 378
+          },
+          "thumb": {
+            "h": 150,
+            "resize": "crop",
+            "w": 150
+          }
+        },
+        "type": "photo",
+        "url": "https://t.co/10CTOeUPiJ"
+      },
+      {
+        "display_url": "pic.x.com/10CTOeUPiJ",
+        "expanded_url": "https://x.com/MarkFonts/status/2127496451899130238/photo/2",
+        "ext_media_availability": {
+          "status": "Available"
+        },
+        "indices": [
+          26,
+          49
+        ],
+        "media_url_https": "https://pbs.twimg.com/media/HYZivwkX0AA5Sd_.jpg",
+        "original_info": {
+          "focus_rects": [
+            {
+              "h": 722,
+              "w": 1290,
+              "x": 0,
+              "y": 406
+            },
+            {
+              "h": 1290,
+              "w": 1290,
+              "x": 0,
+              "y": 122
+            },
+            {
+              "h": 1471,
+              "w": 1290,
+              "x": 0,
+              "y": 32
+            },
+            {
+              "h": 2580,
+              "w": 1290,
+              "x": 0,
+              "y": 0
+            },
+            {
+              "h": 2796,
+              "w": 1290,
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "height": 2796,
+          "width": 1290
+        },
+        "sizes": {
+          "large": {
+            "h": 2048,
+            "resize": "fit",
+            "w": 945
+          },
+          "medium": {
+            "h": 1200,
+            "resize": "fit",
+            "w": 554
+          },
+          "small": {
+            "h": 680,
+            "resize": "fit",
+            "w": 314
+          },
+          "thumb": {
+            "h": 150,
+            "resize": "crop",
+            "w": 150
+          }
+        },
+        "type": "photo",
+        "url": "https://t.co/10CTOeUPiJ"
+      }
+    ],
+    "photos": [
+      {
+        "backgroundColor": {
+          "red": 204,
+          "green": 214,
+          "blue": 221
+        },
+        "cropCandidates": [
+          {
+            "h": 722,
+            "w": 1290,
+            "x": 0,
+            "y": 160
+          },
+          {
+            "h": 1290,
+            "w": 1290,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "h": 1471,
+            "w": 1290,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "h": 2319,
+            "w": 1160,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "h": 2319,
+            "w": 1290,
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "expandedUrl": "https://x.com/MarkFonts/status/2127496451899130238/photo/1",
+        "url": "https://pbs.twimg.com/media/HYZivwzWcAA4Cdd.jpg",
+        "width": 1290,
+        "height": 2319
+      },
+      {
+        "backgroundColor": {
+          "red": 204,
+          "green": 214,
+          "blue": 221
+        },
+        "cropCandidates": [
+          {
+            "h": 722,
+            "w": 1290,
+            "x": 0,
+            "y": 406
+          },
+          {
+            "h": 1290,
+            "w": 1290,
+            "x": 0,
+            "y": 122
+          },
+          {
+            "h": 1471,
+            "w": 1290,
+            "x": 0,
+            "y": 32
+          },
+          {
+            "h": 2580,
+            "w": 1290,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "h": 2796,
+            "w": 1290,
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "expandedUrl": "https://x.com/MarkFonts/status/2127496451899130238/photo/2",
+        "url": "https://pbs.twimg.com/media/HYZivwkX0AA5Sd_.jpg",
+        "width": 1290,
+        "height": 2796
+      }
+    ],
+    "isEdited": false,
+    "isStaleEdit": false
+  },
+  "isEdited": false,
+  "isStaleEdit": false
+}

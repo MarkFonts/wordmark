@@ -1,0 +1,170 @@
+{
+  "__typename": "Tweet",
+  "favorite_count": 74,
+  "lang": "en",
+  "place": {
+    "full_name": "Brooklyn, NY",
+    "id": "011add077f4d2da3"
+  },
+  "possibly_sensitive": false,
+  "created_at": "2026-11-19T18:05:01.000Z",
+  "display_text_range": [
+    0,
+    205
+  ],
+  "entities": {
+    "media": [
+      {
+        "display_url": "pic.x.com/8EHkZd9WE0",
+        "expanded_url": "https://x.com/MarkFonts/status/2123477660932423683/photo/1",
+        "indices": [
+          206,
+          229
+        ],
+        "url": "https://t.co/8EHkZd9WE0"
+      }
+    ]
+  },
+  "id_str": "2123477660932423683",
+  "text": "you let claude control your points.\ni control claude: it builds me a node picker, i click 138 nodes, and it tweaks only those, via PostScript index.\nwe are not the same.\n\nGeist Serif development continues. https://t.co/8EHkZd9WE0",
+  "user": {
+    "id_str": "11607102",
+    "name": "Mark Davis",
+    "screen_name": "MarkFonts",
+    "is_blue_verified": true,
+    "profile_image_shape": "Circle",
+    "verified": false,
+    "profile_image_url_https": "https://pbs.twimg.com/profile_images/1456084731242631173/wBpeywOg_normal.jpg"
+  },
+  "edit_control": {
+    "edit_tweet_ids": [
+      "2123477660932423683"
+    ],
+    "editable_until_msecs": "1795115101000",
+    "edits_remaining": "5",
+    "is_edit_eligible": true
+  },
+  "mediaDetails": [
+    {
+      "display_url": "pic.x.com/8EHkZd9WE0",
+      "expanded_url": "https://x.com/MarkFonts/status/2123477660932423683/photo/1",
+      "ext_media_availability": {
+        "status": "Available"
+      },
+      "indices": [
+        206,
+        229
+      ],
+      "media_url_https": "https://pbs.twimg.com/media/HXgUt55WEAA5SO1.jpg",
+      "original_info": {
+        "focus_rects": [
+          {
+            "h": 512,
+            "w": 914,
+            "x": 0,
+            "y": 1074
+          },
+          {
+            "h": 914,
+            "w": 914,
+            "x": 0,
+            "y": 672
+          },
+          {
+            "h": 1042,
+            "w": 914,
+            "x": 0,
+            "y": 544
+          },
+          {
+            "h": 1586,
+            "w": 793,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "h": 1586,
+            "w": 914,
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "height": 1586,
+        "width": 914
+      },
+      "sizes": {
+        "large": {
+          "h": 1586,
+          "resize": "fit",
+          "w": 914
+        },
+        "medium": {
+          "h": 1200,
+          "resize": "fit",
+          "w": 692
+        },
+        "small": {
+          "h": 680,
+          "resize": "fit",
+          "w": 392
+        },
+        "thumb": {
+          "h": 150,
+          "resize": "crop",
+          "w": 150
+        }
+      },
+      "type": "photo",
+      "url": "https://t.co/8EHkZd9WE0"
+    }
+  ],
+  "photos": [
+    {
+      "backgroundColor": {
+        "red": 204,
+        "green": 214,
+        "blue": 221
+      },
+      "cropCandidates": [
+        {
+          "h": 512,
+          "w": 914,
+          "x": 0,
+          "y": 1074
+        },
+        {
+          "h": 914,
+          "w": 914,
+          "x": 0,
+          "y": 672
+        },
+        {
+          "h": 1042,
+          "w": 914,
+          "x": 0,
+          "y": 544
+        },
+        {
+          "h": 1586,
+          "w": 793,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "h": 1586,
+          "w": 914,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "expandedUrl": "https://x.com/MarkFonts/status/2123477660932423683/photo/1",
+      "url": "https://pbs.twimg.com/media/HXgUt55WEAA5SO1.jpg",
+      "width": 914,
+      "height": 1586
+    }
+  ],
+  "conversation_count": 7,
+  "news_action_type": "conversation",
+  "isEdited": false,
+  "isStaleEdit": false
+}

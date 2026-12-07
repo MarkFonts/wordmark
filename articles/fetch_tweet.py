@@ -85,7 +85,10 @@ def from_syndication(tid):
             if ms:
                 item["duration"] = f"{ms // 60000}:{ms // 1000 % 60:02d}"
             mp4s = [v for v in vi.get("variants", []) if v.get("content_type") == "video/mp4"]
-            small = [v for v in mp4s if int(re.search(r"/(\d+)x\d+/", v["url"]).group(1)) <= 720] or mp4s
+            def wide(v):   # a GIF's file has no /WxH/ in its address: count it as small
+                m = re.search(r"/(\d+)x\d+/", v["url"])
+                return int(m.group(1)) if m else 0
+            small = [v for v in mp4s if wide(v) <= 720] or mp4s
             if small:
                 best = max(small, key=lambda v: v.get("bitrate", 0))
                 item["video"] = f"{d['id_str']}{suffix}.mp4"

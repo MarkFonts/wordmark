@@ -1,0 +1,82 @@
+{
+  "__typename": "Tweet",
+  "favorite_count": 327,
+  "in_reply_to_screen_name": "jasonsbmoc",
+  "in_reply_to_status_id_str": "2127928358063468963",
+  "in_reply_to_user_id_str": "20340830",
+  "lang": "en",
+  "created_at": "2026-12-02T00:52:11.000Z",
+  "display_text_range": [
+    12,
+    53
+  ],
+  "entities": {
+    "user_mentions": [
+      {
+        "id_str": "20340830",
+        "indices": [
+          0,
+          11
+        ],
+        "name": "⌍jason⌎",
+        "screen_name": "jasonsbmoc"
+      }
+    ]
+  },
+  "id_str": "2127928784276144564",
+  "text": "@jasonsbmoc is it a pomodoro tracker or a notepad app",
+  "user": {
+    "id_str": "11607102",
+    "name": "Mark Davis",
+    "screen_name": "MarkFonts",
+    "is_blue_verified": true,
+    "profile_image_shape": "Circle",
+    "verified": false,
+    "profile_image_url_https": "https://pbs.twimg.com/profile_images/1456084731242631173/wBpeywOg_normal.jpg"
+  },
+  "edit_control": {
+    "edit_tweet_ids": [
+      "2127928784276144564"
+    ],
+    "editable_until_msecs": "1796176331000",
+    "edits_remaining": "5",
+    "is_edit_eligible": false
+  },
+  "conversation_count": 1,
+  "news_action_type": "conversation",
+  "parent": {
+    "favorite_count": 8998,
+    "lang": "en",
+    "reply_count": 54,
+    "retweet_count": 580,
+    "created_at": "2026-12-02T00:50:30.000Z",
+    "display_text_range": [
+      0,
+      241
+    ],
+    "entities": {},
+    "id_str": "2127928358063468963",
+    "text": "Runs entirely in your browser. No signup. No tracking. Your files never leave your device. 12 features. 4 colors. 1 button. Built with care. Crafted with intention. Your data is yours. Free forever. Open by default. Closed when you close it.",
+    "user": {
+      "id_str": "20340830",
+      "name": "⌍jason⌎",
+      "screen_name": "jasonsbmoc",
+      "is_blue_verified": false,
+      "profile_image_shape": "Circle",
+      "verified": false,
+      "profile_image_url_https": "https://pbs.twimg.com/profile_images/1481786674225070084/sMtvx7ai_normal.png"
+    },
+    "edit_control": {
+      "edit_tweet_ids": [
+        "2127928358063468963"
+      ],
+      "editable_until_msecs": "1796176230000",
+      "edits_remaining": "5",
+      "is_edit_eligible": true
+    },
+    "isEdited": false,
+    "isStaleEdit": false
+  },
+  "isEdited": false,
+  "isStaleEdit": false
+}
