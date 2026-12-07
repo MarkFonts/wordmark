@@ -235,3 +235,10 @@
 .look-bento .ar-tiles .tile.tile--card .tile-title { font-size: clamp(20px, 4.2cqi, 39px); text-wrap: balance; }
 .look-bento .ar-tiles .tile.tile--card .tile-site { margin-top: 3px; color: rgb(255 255 255 / .72); }
 .look-bento .ar-tiles .tile.tile--card .tile-dek { display: none; }
+
+/* phone: a box's headline is the size of the page's own headings ("Articles", "Tweets"), in its own weight, and the
+   loop floating above it gets more room on every side */
+@media (max-width: 599px) {
+  .look-bento .ar-tiles .tile:not(.tile--card) .tile-title { font-size: 36px; --lh: 39px; }
+  .look-bento .ar-tiles .tile-live { margin: calc(16 * var(--u)) calc(13.5 * var(--u)) calc(11 * var(--u)); }
+}
