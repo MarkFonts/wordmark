@@ -1142,7 +1142,13 @@ footer {
 .fa { position: relative; display: flex; align-items: center; gap: 18px; color: var(--text); text-decoration: none; width: max-content; max-width: 100%; }
 /* the holder: the loop's whole 1080 square, never cut */
 .fa-loop { flex: none; height: var(--fa-h); aspect-ratio: 1; }
-.fa-loop :is(video, img) { display: block; width: 100%; height: 100%; object-fit: contain; }   /* img: the HDR loop, where the display has the range */
+.fa-loop :is(video, img) { display: block; width: 100%; height: 100%; object-fit: contain; }
+/* Safari's HDR loop is a video on black: added to the dark page, its black adds nothing and is gone */
+.fa-loop video[data-range="hdr"] { mix-blend-mode: plus-lighter; }
+/* ...but a blend only reaches as far as its own stacking context, and the pinned (sticky) block is
+   one: with nothing painted inside it the black stayed, as a square a shade under the page. So the
+   holder paints the page's ground itself, for the video to be added to. */
+.fa-loop:has(> video[data-range="hdr"]) { background: var(--bg); }   /* img: the HDR loop, where the display has the range */
 /* the word and the line under it take the work copy's own classes (.work-headline, .para), so
    they are the size of "Consistency holds..." and its paragraph at every width. They sit on the
    picture's empty lower right, under the arm, so the elbow never reaches them. */

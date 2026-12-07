@@ -67,7 +67,7 @@
 <link rel="stylesheet" href="shared/src/icon.css">
 <link rel="stylesheet" href="shared/src/themeSwitch.css">
 <link rel="stylesheet" href="shared/src/grid.css">
-<link rel="stylesheet" href="css/main.css?v=71">
+<link rel="stylesheet" href="css/main.css?v=73">
 <link rel="stylesheet" href="css/cta-b.css?v=4">
 <link rel="stylesheet" href="css/cta-modal.css?v=6">
 <link rel="stylesheet" href="css/about-ring.css?v=16">
@@ -289,10 +289,15 @@
       <!-- the way to /articles: the share loop (1080 square, see-through) with the words on it.
            What is in the markup is the loop for hardware confirmed not HDR-capable: SDR, WebM for
            Chrome and Firefox, HEVC for Safari, the PNG its still. On a display that reports high
-           dynamic range the script below tries the HDR loop (articles/loop-hdr.avif) and, only if
-           that file is there and decodes, puts it in the video's place; anything else keeps the SDR. -->
+           dynamic range the script below puts an HDR loop in its place:
+             Chrome and the like   articles/loop-hdr.avif, an animated AVIF in PQ with its own see-through ground
+             Safari                articles/loop-hdr.mp4, a PQ video on black, blended onto the dark page so the
+                                   black is not there (Safari draws the AVIF on a black square without its range;
+                                   its HDR video cannot be see-through). On the light page there is nothing to
+                                   blend black into, so Safari keeps the SDR loop there.
+           Anything missing or undecodable keeps the SDR. -->
       <div class="articles-track"><div class="footer-articles"><a class="fa" href="/articles/">
-        <span class="fa-loop" data-hdr="articles/loop-hdr.avif"><video data-range="sdr" poster="articles/loop.png" width="1080" height="1080" autoplay muted loop playsinline preload="metadata" aria-hidden="true"><source src="articles/loop.mov" type='video/quicktime; codecs="hvc1"'><source src="articles/loop.webm" type="video/webm"></video></span>
+        <span class="fa-loop" data-hdr="articles/loop-hdr.avif" data-hdr-video="articles/loop-hdr.mp4"><video data-range="sdr" poster="articles/loop.png" width="1080" height="1080" autoplay muted loop playsinline preload="metadata" aria-hidden="true"><source src="articles/loop.mov" type='video/quicktime; codecs="hvc1"'><source src="articles/loop.webm" type="video/webm"></video></span>
         <span class="fa-copy"><span class="work-headline fa-word">articles</span><span class="para fa-dek">Mark&rsquo;s remarks.</span></span>
       </a></div></div>
       <script>
@@ -300,9 +305,48 @@
           var slot = document.querySelector('.fa-loop[data-hdr]');
           // hdr-confirmed-not-capable hardware stops here and keeps the SDR video
           if (!slot || !window.matchMedia || !matchMedia('(dynamic-range: high)').matches) return;
+
+          if (/^Apple/.test(navigator.vendor || '')) {
+            // Safari: the PQ video on black, blended (.fa-loop video[data-range="hdr"] in main.css), on the dark page only
+            var sdr = slot.querySelector('video'), ok = true;
+            var hdr = document.createElement('video');
+            hdr.muted = true; hdr.loop = true; hdr.playsInline = true; hdr.autoplay = true; hdr.preload = 'metadata';
+            hdr.width = 1080; hdr.height = 1080; hdr.setAttribute('aria-hidden', 'true'); hdr.dataset.range = 'hdr';
+            hdr.addEventListener('error', function () { ok = false; pick(); });
+            hdr.src = slot.dataset.hdrVideo;
+            // is the page dark right now? Its ground, painted into one pixel, whatever notation the colour is in
+            function dark() {
+              try {
+                var c = document.createElement('canvas'); c.width = c.height = 1;
+                var x = c.getContext('2d'); x.fillStyle = getComputedStyle(document.body).backgroundColor; x.fillRect(0, 0, 1, 1);
+                var d = x.getImageData(0, 0, 1, 1).data;
+                return 0.2126 * d[0] + 0.7152 * d[1] + 0.0722 * d[2] < 64;
+              } catch (e) { return false; }
+            }
+            function pick() {
+              var want = ok && dark() ? hdr : sdr;
+              if (want.parentNode !== slot) { slot.replaceChildren(want); var p = want.play(); if (p && p.catch) p.catch(function () {}); }
+            }
+            pick();
+            // the theme switch, and the system's own light and dark: the ground fades over 0.25s, so look after it
+            var later = function () { setTimeout(pick, 350); };
+            new MutationObserver(later).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+            matchMedia('(prefers-color-scheme: dark)').addEventListener('change', later);
+            return;
+          }
+
           var img = new Image();
           img.alt = ''; img.width = 1080; img.height = 1080; img.setAttribute('aria-hidden', 'true'); img.dataset.range = 'hdr';
-          img.onload = function () { slot.replaceChildren(img); };   // a missing or undecodable file never fires this
+          img.onload = function () {   // a missing or undecodable file never fires this
+            // and a browser that decodes it without its see-through ground is turned away: the
+            // frame's corner is empty, so an opaque corner means the alpha was dropped
+            try {
+              var c = document.createElement('canvas'); c.width = c.height = 8;
+              var x = c.getContext('2d'); x.drawImage(img, 0, 0, 8, 8);
+              if (x.getImageData(0, 0, 1, 1).data[3] > 8) return;
+            } catch (e) { return; }
+            slot.replaceChildren(img);
+          };
           img.src = slot.dataset.hdr;
         }());
       </script>
