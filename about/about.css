@@ -221,6 +221,9 @@
   .about .e-head .work-headline { margin-top: 0; }
 }
 
+/* the glance columns under the intro (D's .d-cols, reused) */
+.e-glance { margin-top: 72px; }
+@media (max-width: 680px) { .e-glance { margin-top: 48px; } }
 .e-rows-all { --start: 1; --span: 24; --start-md: 1; --span-md: 12; margin-top: 96px; }
 
 /* ═══ ROWS · one list grammar (wire-F) ═════════════════════════ */
