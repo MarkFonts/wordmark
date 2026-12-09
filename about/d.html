@@ -7,26 +7,10 @@
 <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=2">
 <!-- stamp the stored theme before first paint (the homepage's head script, verbatim) -->
 <script>try{var t=localStorage.getItem('wm-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<!-- the about A/B test (studio = d.html, person = e.html), before first paint: this page stamps its own
-     letter on <html data-abid> and stores it (wm-abid) so /about/ keeps showing it; ?abid=d|e
-     names the other page -> go there. Separate names from the homepage CTA test (wm-gaid). -->
-<script>
-(function () {
-  var d = document.documentElement, K = 'wm-abid', page = 'd', q = null;
-  try { q = new URLSearchParams(location.search).get('abid'); } catch (e) {}
-  if ((q === 'd' || q === 'e') && q !== page) {
-    try { localStorage.setItem(K, q); } catch (e) {}
-    location.replace(q + '.html' + location.search + location.hash);
-    return;
-  }
-  try { localStorage.setItem(K, page); } catch (e) {}
-  d.setAttribute('data-abid', page);
-  /* the address stays /about/: the assigner sent the browser here, this hands the URL back
-     without a reload (a reload runs the assigner again, which lands on the stored variant).
-     Before gtag below, so the page_view's location is /about/ too. */
-  try { if (/\/about\/[de]\.html$/.test(location.pathname)) history.replaceState(null, '', '/about/' + location.hash); } catch (e) {}
-})();
-</script>
+<!-- The studio page, parked 2026-12-09: /about/ is the person page now. Kept for the day WORDMARK is
+     more than one person. Unlisted: nothing links here and search engines are told not to index it. -->
+<meta name="robots" content="noindex, nofollow">
+<script>document.documentElement.setAttribute('data-abid', 'd');</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-MZ4M1P8P1P"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -35,7 +19,6 @@
   gtag('set', 'user_properties', { about_variant: document.documentElement.getAttribute('data-abid') === 'e' ? 'person' : 'studio' });
   gtag('config', 'G-MZ4M1P8P1P');
 </script>
-<link rel="canonical" href="https://wordmark.nyc/about/">
 <!-- the homepage's layer order: main.css's reset sits below the shared layers -->
 <style>@layer reset;</style>
 <!-- Cal Sans before the sheets: the nameplate never paints in a fallback face -->
@@ -50,7 +33,7 @@
 <link rel="stylesheet" href="../shared/src/space.css">
 <link rel="stylesheet" href="../css/main.css?v=59">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="../fonts/Newsreader-latin.woff2">
-<link rel="stylesheet" href="about.css?v=27">
+<link rel="stylesheet" href="about.css?v=28">
 <title>About WORDMARK — Mark Davis, type design studio in Brooklyn</title>
 <meta name="description" content="WORDMARK is Mark Davis’s type design practice in Brooklyn: custom typefaces and logotypes for Vercel, Cal.com, and Pentagram, from logotypes to variable families.">
 <meta property="og:title" content="About WORDMARK — Mark Davis, type design studio in Brooklyn">
