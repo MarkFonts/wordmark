@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inaccessible Fonts — WORDMARK</title>
+<meta name="description" content="A font that re-keys itself in the browser: the text on the page holds no readable characters, and only the fonts loaded with it draw the right letters.">
+<link rel="canonical" href="https://wordmark.nyc/articles/wordrow/">
+<meta property="og:title" content="Inaccessible Fonts — WORDMARK">
+<meta property="og:description" content="A font that re-keys itself in the browser: the text on the page holds no readable characters, and only the fonts loaded with it draw the right letters.">
+<meta property="og:url" content="https://wordmark.nyc/articles/wordrow/">
+<meta property="og:type" content="article">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2">
+<link rel="preload" href="/shared/fonts/CalSansVF.woff2" as="font" type="font/woff2" crossorigin>
+<!-- the whole Material Symbols face, while the design settles; the house subset (wm-primitives fonts/) does not hold these marks -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block">
+<style>
+/* A document page: the WORDMARK mark centred at the top, then one column of
+   12 of the house 24 (wm-primitives src/grid.css). Colour is the house ramp
+   and signal (src/color.css) and sizes are the house roles on the 3px line
+   (src/type.css), restated here so the page stands alone. The page's own copy for
+   working on it away from the site is hellbox/wordrow.
+
+   The page is set in Cal Sans. The WORDROW fonts appear only on the dark
+   stages, which keep the dark ramp in both themes. */
+@font-face {
+  font-family: 'CalSans';
+  src: url('/shared/fonts/CalSansVF.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+:root {
+  --acid: #eeff41;
+  --bg: #0f0f0f; --surface: #1a1a1a; --surface-hi: #252525; --text: #e8e8e8;
+  --text-muted: rgba(232, 232, 232, .62); --text-dim: rgba(232, 232, 232, .38);
+  --border: rgba(232, 232, 232, .14);
+  --signal: var(--acid); --signal-ink: var(--acid); --err: #e0603a;
+  --grid-gutter: 24px; --grid-margin: clamp(20px, 5vw, 40px); --r: 10px;
+  --mono: ui-monospace, 'SF Mono', Menlo, monospace;
+  --cipher: monospace;
+  color-scheme: dark;
+}
+@supports (color: color(display-p3 1 1 1)) { :root { --acid: color(display-p3 0.9333 1 0.2549); } }
+@media (min-width: 681px) { :root { --grid-margin: clamp(32px, 7vw, 112px); } }
+@media (max-width: 599px) { :root { --grid-gutter: 12px; } }
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #f4f4f4; --surface: #ffffff; --surface-hi: #ebebeb; --text: #161616;
+    --text-muted: rgba(22, 22, 22, .66); --text-dim: rgba(22, 22, 22, .42);
+    --border: rgba(22, 22, 22, .16);
+    --signal: #96d500; --signal-ink: #557b00; --err: #b42318;
+    color-scheme: light;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg); color: var(--text);
+  font: 16px/24px 'CalSans', -apple-system, sans-serif;
+  font-variation-settings: 'wght' 400, 'GEOM' 25;
+  font-optical-sizing: auto; font-synthesis: none;
+  font-feature-settings: 'liga' 0, 'dlig' 0, 'calt' 0;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: underline; text-decoration-color: var(--text-dim); text-underline-offset: 3px; }
+a:hover { text-decoration-color: currentColor; }
+:focus-visible { outline: 1.5px solid var(--signal-ink); outline-offset: 3px; }
+
+/* a Material Symbols mark beside the thing it names; the box holds its place while the face loads */
+.icon {
+  font: 24px/1 'Material Symbols Outlined'; font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  font-feature-settings: 'liga' 1; letter-spacing: 0; text-transform: none; white-space: nowrap;
+  flex: none; width: 1em; height: 1em; overflow: hidden; color: var(--text-muted); user-select: none;
+}
+
+.top { display: flex; justify-content: center; padding-block: 30px; }
+.mark {
+  font-size: 15px; line-height: 18px; font-variation-settings: 'wght' 700, 'GEOM' 100;
+  letter-spacing: .05em; padding-left: .05em;  /* tracking 50; the pad centres the word, which the tracking trails */
+  text-decoration: none;
+}
+
+.grid {
+  display: grid; grid-template-columns: repeat(24, minmax(0, 1fr));
+  column-gap: var(--grid-gutter); padding-inline: var(--grid-margin);
+}
+.doc { grid-column: 7 / span 12; min-width: 0; padding-block: 48px 96px; }
+@media (max-width: 1023px) {
+  .grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .doc { grid-column: 3 / span 8; }
+}
+@media (max-width: 680px) { .doc { grid-column: 1 / -1; padding-top: 24px; } }
+
+h1 { font-size: 45px; line-height: 51px; font-weight: inherit; font-variation-settings: 'wght' 700, 'GEOM' 25; }
+h2 { font-size: 36px; line-height: 39px; font-weight: inherit; font-variation-settings: 'wght' 700, 'GEOM' 25; margin-top: 96px; }
+h3 { display: flex; align-items: center; gap: 9px; font-size: 26px; line-height: 30px; font-weight: inherit; font-variation-settings: 'wght' 700, 'GEOM' 25; }
+.lede, .prose { font-size: 18px; line-height: 27px; margin-top: 36px; }
+.prose p + p { margin-top: 27px; }
+.prose + section, section + .prose { margin-top: 36px; }
+.hint { font-size: 14px; line-height: 21px; color: var(--text-muted); }
+
+/* the page's properties, as a document lists them under its title */
+.props { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 24px; margin-top: 24px; color: var(--text-muted); }
+.props dt {
+  font-size: 12px; font-variation-settings: 'wght' 600, 'GEOM' 100;
+  letter-spacing: .12em; text-transform: uppercase; color: var(--text-dim);
+}
+
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 36px; }
+.pill {
+  font: inherit; font-size: 14px; font-variation-settings: 'wght' 700, 'GEOM' 50;
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 30px; padding: 0 .95em 0 .7em; border: 0; border-radius: 999px;
+  color: var(--bg); background: var(--text); cursor: pointer;
+}
+.pill .icon { font-size: 18px; color: inherit; }
+.pill:hover { opacity: .78; }
+label { display: flex; align-items: center; gap: 9px; cursor: pointer; }
+input { accent-color: var(--signal-ink); margin: 0; }
+input[type="checkbox"] { width: 15px; height: 15px; }
+input[type="range"] { width: 96px; }
+output { min-width: 4em; }
+output, #status { font-feature-settings: 'tnum' 1; }
+#status { flex-basis: 100%; display: flex; align-items: center; gap: 6px; }
+#status .icon { font-size: 18px; }
+/* Time left on the current key, as an authenticator app draws it: a disc that
+   drains, and turns red for the last seconds before the re-key. */
+.clock { width: 24px; height: 24px; align-self: center; }
+.pie { fill: none; stroke: var(--signal-ink); stroke-width: 10; stroke-dasharray: 1; transform: rotate(-90deg); transform-origin: center; transition: stroke .3s; }
+.due .pie { stroke: var(--err); }
+
+section { display: grid; gap: 12px; margin-top: 48px; }
+.head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 24px; }
+.head label { font-size: 14px; line-height: 21px; color: var(--text-muted); }
+
+.stage {
+  --text: #e8e8e8; --text-muted: rgba(232, 232, 232, .62); --text-dim: rgba(232, 232, 232, .38);
+  --border: rgba(232, 232, 232, .14);
+  background: #1a1a1a; color: var(--text); color-scheme: dark;
+  border-radius: var(--r); box-shadow: inset 0 0 0 1px var(--border);
+}
+.sheet { padding: 24px; overflow-y: auto; white-space: pre-wrap; overflow-wrap: break-word; }
+[contenteditable] { caret-color: var(--acid); }
+#sheet { height: 372px; font: 18px/27px var(--cipher), sans-serif; }
+/* one protected line at the head of the article; it never wraps, so the page below holds still */
+#hero { height: 93px; font: 36px/45px var(--cipher), sans-serif; white-space: pre; overflow: hidden; }
+#dump { height: 216px; font: 13px/21px var(--mono); color: var(--text-muted); }
+/* a character that still holds its code from the last key */
+::highlight(stale) { color: #eeff41; }
+@supports (color: color(display-p3 1 1 1)) { ::highlight(stale) { color: color(display-p3 0.9333 1 0.2549); } }
+
+#board { display: grid; grid-template-columns: repeat(auto-fill, minmax(48px, 1fr)); gap: 6px; padding: 12px; }
+.tile { display: grid; justify-items: center; gap: 3px; padding: 9px 0 6px; background: #252525; border-radius: 6px; }
+.tile b { font: 24px/27px var(--cipher), sans-serif; min-height: 27px; }
+.tile.stale b { color: var(--acid); }
+.tile i { font: normal 9px/12px var(--mono); color: var(--text-dim); min-height: 12px; }
+
+details { border-top: 1px solid var(--border); padding-block: 15px; }
+details:first-of-type { margin-top: 48px; }
+details:last-of-type { border-bottom: 1px solid var(--border); }
+summary { cursor: pointer; font-variation-settings: 'wght' 600, 'GEOM' 25; }
+details p { margin-top: 9px; color: var(--text-muted); }
+footer { margin-top: 48px; font-size: 14px; line-height: 21px; color: var(--text-dim); }
+</style>
+</head>
+<body>
+<header class="top"><a class="mark" href="/">WORDMARK</a></header>
+<main class="grid">
+<article class="doc">
+  <h1>Inaccessible Fonts</h1>
+
+  <div class="prose">
+    <p>One hallmark of a good childhood is a consistent supply of Calvin &amp; Hobbes cartoons. I know they left an impression on who I wanted to be, and who I wanted to have around me: to be curious, to have a salubrious vocabulary, and to at least be aware of when one is or isn’t building character.</p>
+  </div>
+
+  <section>
+    <div class="head"><span class="icon lock" aria-hidden="true" translate="no">lock</span> <svg class="clock" viewBox="0 0 20 20" aria-hidden="true" style="visibility: hidden"><circle class="pie" cx="10" cy="10" r="5" pathLength="1"/></svg></div>
+    <div id="hero" class="stage sheet" contenteditable="true" role="textbox" aria-label="Protected text, one line" spellcheck="false" autocapitalize="off" autocorrect="off"></div>
+  </section>
+
+  <div class="prose">
+    <p>One of Calvin’s multi-week storylines was that of his Decoder Ring. A decoder ring is a more transportable version of a codex, all devices to create, store, and uncover simple cyphers. They use physically translation groups of symbols like those of english into different target encoded symbols. Today they are simple enough a mechanism to be considered a puzzle, or “security through obscurity” rather than a reliable storage scheme. Just like RSA encryption in our post-AGI world, or simply setting the security key of architecture to the web as “4.”</p>
+    <p>What I would call an interesting implementation of this cypher would be one in reverse, a message that appears normal, but is actually encoded. What could that mean? Turing Fonts are typefaces that have digitally translated designs from their standard encoding. They are usually based on one final piece of copy, then a program encodes the text of the article, and the typeface is then encoded like a key, so the “true” designs are moved to the encoded glyph. When the encoded font is placed in the encoded text, it looks as if nothing happened, except for machine learning or web crawlers or search engines or screen readers that don’t consider the look of a page, they only consider what is encoded: gibberish.</p>
+    <p>A modern version of this has been achieved by MRIT and then, through inspiration and admiration, WORDMARK and yours truly, to create something equally useful and useless.</p>
+    <p>Now would be the correct moment to disclose that commonplace and accessibly distributed counter algorithms have these all but trivial, like Optical Character Recognition (OCR) or Neural Networks (I guess). However this is a defensive measure against at-scale unpermitted harvesting, like creeps sliding into your DMs for your phone number.</p>
+  </div>
+
+  <h2>WORDROW</h2>
+  <dl class="props">
+    <dt>After</dt><dd><a href="https://www.dezeen.com/2026/12/10/sans-ai-font/">Sans AI</a>, by RMIT with TBWA\Melbourne and Public Letters</dd>
+    <dt>Typeface</dt><dd>Cal Sans Text A11y Medium</dd>
+    <dt>Engine</dt><dd>Pyodide and fontTools: Python running in this browser</dd>
+  </dl>
+  <p class="lede">Type on the page below. No readable character is stored: each keypress becomes a code, usually a Private Use code point of its own and sometimes a wrong Latin letter, and only the WORDROW fonts loaded here draw those codes as the right letters. Six times a minute a new key is drawn, the fonts are rebuilt and every character is re-coded.</p>
+
+  <div class="controls">
+    <button id="now" class="pill" type="button"><span class="icon" aria-hidden="true" translate="no">vpn_key</span>Re-key now</button>
+    <label for="auto"><input id="auto" type="checkbox" checked> Re-key every 10 seconds</label>
+    <label for="level">Level <input id="level" type="range" min="1" max="5" value="3"> <output id="split" for="level">3 fonts</output></label>
+    <p id="status" class="hint"><span class="icon" aria-hidden="true" translate="no">confirmation_number</span><span id="said" role="status">Loading Python and fontTools…</span></p>
+  </div>
+
+  <section>
+    <div class="head"><h3 id="sheet-label"><span class="icon lock" aria-hidden="true" translate="no">lock</span>Protected text</h3> <svg class="clock" viewBox="0 0 20 20" aria-hidden="true" style="visibility: hidden"><circle class="pie" cx="10" cy="10" r="5" pathLength="1"/></svg></div>
+    <div id="sheet" class="stage sheet" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="sheet-label" spellcheck="false" autocapitalize="off" autocorrect="off"></div>
+    <p class="hint">Type, paste, select and copy here. At each new key the fonts change over first and the text follows, code by code. The disc drains to the next key and turns red for the last three seconds. A character in acid green still holds its code from the last key. Once the new fonts answer for that code it reads as some other letter, so the lines change length and break in new places.</p>
+  </section>
+
+  <section>
+    <div class="head"><h3><span class="icon" aria-hidden="true" translate="no">attach_file</span>What a scraper reads</h3> <label for="hex"><input id="hex" type="checkbox"> Show code points</label></div>
+    <div id="dump" class="stage sheet"></div>
+    <p class="hint">The same text as it pastes into another app: undefined boxes and stray Latin letters. Spaces and line breaks stay readable so lines still wrap.</p>
+  </section>
+
+  <section>
+    <h3><span class="icon" aria-hidden="true" translate="no">nest_secure_alarm</span>Current key</h3>
+    <div id="board" class="stage"></div>
+    <p class="hint">One sample code for each of 94 characters, in code-point order. A new key deals the same codes out to different characters, so every tile moves. The level is the number of fonts. Every font holds every letter, and chance picks which font draws each character.</p>
+  </section>
+
+  <details>
+    <summary>What the page never holds</summary>
+    <p>A table of letters and codes, or the key. Both stay inside Python. Script on the page gets one code per keypress and, at each new key, the old text re-coded directly into new codes. A Private Use code belongs to one character at a time, so typing A to Z teaches nothing about the other characters on the page. A Latin code repeats for ten seconds, until the next key.</p>
+  </details>
+  <details>
+    <summary>What is still exposed</summary>
+    <p>The fonts have to carry the letter shapes, so anyone who draws the glyphs and compares them can read one snapshot: all of it with every font, a share of it with one. Inside a font, every instance of a letter points at the same glyph, so letter counts survive. Script on the page can watch keys as you press them, and screen readers get the codes. There is no kerning: it would tell letters apart, and neighbours are often in different fonts.</p>
+  </details>
+
+  <footer>&copy; 2026 Mark Davis and WORDMARK. Set in Cal Sans; the stages are set in WORDROW fonts, cut from Cal Sans Text A11y Medium.</footer>
+</article>
+</main>
+
+<script type="text/x-python" id="cipher">
+"""One key, two rewrites: the fonts' character maps and the text that asks for their glyphs.
+
+The page never receives a table of characters and codes, or the key. It calls:
+
+  press(text)         one code per typed character
+  rekey(text, split)  a new key: `split` reshuffled fonts, and the page's text
+                      re-coded from old codes straight to new ones, without
+                      passing through readable characters
+  build()             the current fonts again, after press() ran out of spare codes
+"""
+import array
+import hashlib
+import hmac
+import itertools
+import secrets
+import string
+from io import BytesIO
+
+from fontTools.ttLib import TTFont
+from fontTools.ttLib.tables import ttProgram
+from fontTools.ttLib.tables._c_m_a_p import CmapSubtable
+from fontTools.ttLib.tables._g_l_y_f import Glyph
+
+SPARES = 12  # codes kept ready per character, so typing needs no font rebuild
+LATIN = string.ascii_letters + string.digits
+SLOTS = [chr(c) for c in range(0x21, 0x7F)]  # the characters shown on the page's key board
+KEEP = "GlyphOrder head hhea maxp OS/2 hmtx cmap loca glyf name post prep gasp".split() + ["cvt ", "fpgm"]
+
+font = None
+plain = {}  # readable code point -> glyph name
+blank = {}  # whitespace code point -> glyph name; kept readable so lines still wrap
+outlines = []  # every glyph name that draws something
+live = {}  # cipher code point -> glyph name, under the current key
+home = {}  # cipher code point -> the one font that answers to it
+alias = {}  # glyph name -> the Latin letter or digit that stands in for it
+orders = []  # one shuffled glyph order per font
+spare = {}  # readable character -> codes ready to hand out
+board = []  # one code per slot of the page's key board
+stream = None  # uniform 32-bit integers derived from the current key
+split = 0  # how many fonts the current key is spread over
+
+
+def load(data):
+    global font, plain, blank, outlines
+    font = TTFont(BytesIO(bytes(data.to_py())), recalcBBoxes=False)
+    cmap = font.getBestCmap()
+    blank = {cp: glyph for cp, glyph in cmap.items() if chr(cp).isspace()}
+    plain = {cp: glyph for cp, glyph in cmap.items() if cp not in blank}
+    outlines = sorted(set(plain.values()))  # glyphs no character reaches are left out
+
+    # Every font gets the glyphs in a new order at every key, so nothing may
+    # refer to a glyph's position. That rules out kerning and the other layout
+    # tables, which would also tell letters apart by how they pair up.
+    font["hmtx"]
+    glyf = font["glyf"]
+    flat = {}
+    for name in (".notdef", *blank.values(), *outlines):
+        glyph = glyf.glyphs[name]
+        if glyph.isComposite():
+            whole = Glyph()
+            whole.coordinates, whole.endPtsOfContours, flags = glyf[name].getCoordinates(glyf)
+            whole.flags = array.array("B", (flag & 1 for flag in flags))  # on-curve bit only; parts carry flags a whole glyph may not
+            whole.numberOfContours = len(whole.endPtsOfContours)
+            whole.program = ttProgram.Program()
+            whole.program.fromBytecode(b"")
+            flat[name] = Glyph(whole.compile(glyf))
+    glyf.glyphs.update(flat)
+    font["post"].formatType = 3.0  # no glyph names: they would spell out the key
+    # The fonts go by their own name, not the typeface they were cut from; its copyright line stays.
+    names = font["name"]
+    names.names = [record for record in names.names if record.nameID == 0]
+    for nameID, value in ((1, "WORDROW"), (2, "Regular"), (4, "WORDROW"), (6, "WORDROW-Regular")):
+        names.setName(value, nameID, 3, 1, 0x409)
+    for tag in set(font.keys()) - set(KEEP):
+        del font[tag]
+    secrets.SystemRandom().shuffle(SLOTS)  # so a slot's position says nothing about its letter
+
+
+def draws(key):
+    for counter in itertools.count():
+        block = hmac.digest(key, counter.to_bytes(8, "big"), "sha256")
+        for i in range(0, 32, 4):
+            yield int.from_bytes(block[i : i + 4], "big")
+
+
+def below(n):
+    """Unbiased integer in [0, n) from the key stream."""
+    limit = 2**32 - 2**32 % n
+    return next(x for x in stream if x < limit) % n
+
+
+def shuffled(items):
+    items = list(items)
+    for i in range(len(items) - 1, 0, -1):
+        j = below(i + 1)
+        items[i], items[j] = items[j], items[i]
+    return items
+
+
+def issue(glyph):
+    """A code for one character on the page. One time in six it is the glyph's
+    Latin stand-in. Otherwise it is an unused code point in Private Use planes
+    15 and 16: no other character shares it, and one font, picked by chance,
+    answers to it."""
+    if glyph in alias and below(6) == 0:
+        return alias[glyph]
+    while True:
+        code = 0xF0000 + below(0x20000)
+        if code & 0xFFFE != 0xFFFE and code not in live:
+            live[code] = glyph
+            home[code] = below(split)
+            return code
+
+
+def press(text):
+    """Typed text -> (cipher text, whether the page needs build() to draw it)."""
+    out, stale = [], False
+    for ch in text:
+        glyph = plain.get(ord(ch))
+        if glyph is None:
+            out.append(ch)
+            continue
+        if not spare[ch]:
+            spare[ch] = [issue(glyph) for _ in range(SPARES)]
+            stale = True
+        out.append(chr(spare[ch].pop()))
+    return "".join(out), stale
+
+
+def build():
+    """The current key as `split` fonts. Every font holds every glyph, in its
+    own order, and each code is in the character map of exactly one font."""
+    out = []
+    for k, order in enumerate(orders):
+        font.setGlyphOrder([".notdef", *sorted(set(blank.values())), *order])
+        cmap = blank | {code: glyph for code, glyph in live.items() if home[code] == k}
+        subtables = []
+        for fmt, encoding, codes in ((4, 1, {c: g for c, g in cmap.items() if c < 0x10000}), (12, 10, cmap)):
+            sub = CmapSubtable.newSubtable(fmt)
+            sub.platformID, sub.platEncID, sub.language, sub.cmap = 3, encoding, 0, codes
+            subtables.append(sub)
+        font["cmap"].tables = subtables
+        data = BytesIO()
+        font.save(data)
+        out.append(data.getvalue())
+    return out
+
+
+def rekey(text, fonts):
+    """Cipher text on the page -> (fonts, key fingerprint, re-coded text, board codes)."""
+    global stream, live, home, alias, orders, spare, board, split
+    key = secrets.token_bytes(32)
+    stream = draws(key)
+    split = fonts
+    orders = [shuffled(outlines) for _ in range(split)]
+
+    # The codes in use trade places. Every code on the page is still a code
+    # under the new key, but for a different character, so old text in the new
+    # fonts, or new text in the old fonts, reads as other letters. Codes that
+    # have left the page are dropped.
+    held = dict.fromkeys(
+        c for c in (*map(ord, text), *board, *itertools.chain(*spare.values())) if c >= 0xF0000 and c in live
+    )
+    swap = dict(zip(held, shuffled(held)))
+    # Letters and digits stand in for one another, round one ring, so none
+    # stands in for itself.
+    ring = shuffled(LATIN)
+    stand = {plain[ord(a)]: ord(b) for a, b in zip(ring, ring[1:] + ring[:1])}
+    swap.update((code, stand[glyph]) for glyph, code in alias.items())
+    alias = stand
+    live = {swap[code]: glyph for code, glyph in live.items() if code in swap}
+    live.update((code, glyph) for glyph, code in alias.items())
+    home = {code: below(split) for code in live}
+
+    moved = "".join(chr(swap.get(ord(c), ord(c))) for c in text)
+    board = [swap[c] for c in board] or [issue(plain[ord(ch)]) for ch in SLOTS]
+    spare = {chr(cp): [swap[c] for c in spare.get(chr(cp), ())] for cp in plain}
+    for cp, glyph in plain.items():
+        spare[chr(cp)] += [issue(glyph) for _ in range(SPARES - len(spare[chr(cp)]))]
+    return build(), hashlib.sha256(key).hexdigest()[:12], moved, "".join(map(chr, board))
+</script>
+<script src="https://cdn.jsdelivr.net/pyodide/v314.0.8/full/pyodide.js"></script>
+<script>
+(async () => {
+const $ = id => document.getElementById(id);
+const dump = $('dump'), board = $('board'), status = $('said'), locks = document.querySelectorAll('.lock');
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const SPAN = 1800, STEPS = 24, EVERY = 10000, WARN = 3000, TOP = 0x10FFFF;
+const HERO = 'Calvin & Hobbes';
+const SAMPLE = `Night, in the writers\u2019 room. A cursor blinks on an empty page. Mara types one line, then stops.
+
+\u201cWho reads this before the audience does?\u201d
+
+She selects the line and copies it into a chat window. It lands as a row of empty boxes with a few stray letters in between. She reads it twice, to be sure, and leaves it there.
+
+\u201cGood.\u201d`;
+
+// A sheet is a box of protected text: one text node, and one cell per
+// character. A cell holds cipher codes only: `now` under the current key and,
+// while a re-key plays, `was` under the last one.
+const sheets = [$('hero'), $('sheet')].map(el => ({
+  el,
+  node: el.appendChild(document.createTextNode('\n')),  // the closing line break gives an empty last line its height
+  cells: [],
+  shown: [],        // the code each cell displays right now
+  composing: null,  // cell range being replaced by an input method
+}));
+const [hero, main] = sheets;
+let slots = [], past = [];  // the key board's codes under the current key and the last one
+let reach = TOP;       // while a re-key plays, the new fonts answer for code points up to here
+let caught = TOP;      // and characters whose old code is up to here have been re-coded
+let py, faces = [], leaving = [], fonts = 0, keys = 0, running = false, timer, ticking = [], warning, installs = Promise.resolve();
+// The cells that still show their past code, for the page to colour.
+const stale = window.Highlight && new Highlight();
+if (stale) CSS.highlights.set('stale', stale);
+
+// The tiles know their slot number. Only Python knows which character a slot is.
+const tiles = Array.from({ length: 94 }, (_, slot) => {
+  const el = board.appendChild(document.createElement('div'));
+  el.className = 'tile';
+  return { slot, el, glyph: el.appendChild(document.createElement('b')), code: el.appendChild(document.createElement('i')) };
+});
+
+const hex = ch => ch.codePointAt(0).toString(16).toUpperCase();
+// A character moves from its old code to its new one when the re-coding passes the old code.
+const current = (was, now) => was && was.codePointAt(0) > caught ? was : now;
+const call = (name, ...args) => { const proxy = py.globals.get(name)(...args), value = proxy.toJs(); proxy.destroy(); return value; };
+
+// Positions: the text node counts UTF-16 units, the model counts cells. A Latin
+// code is one unit and a Private Use code is two, so convert through `shown`.
+const cellAt = (s, offset) => { let i = 0; for (let o = 0; i < s.shown.length && o < offset; i++) o += s.shown[i].length; return i; };
+const offsetOf = (s, i) => s.shown.slice(0, i).join('').length;
+const inNode = (s, container, offset) => Math.min(container === s.node ? offset : offset ? s.node.length : 0, s.node.length - 1);
+
+function selection(s) {
+  const at = getSelection();
+  return at.rangeCount && s.el.contains(at.anchorNode) && s.el.contains(at.focusNode)
+    ? [inNode(s, at.anchorNode, at.anchorOffset), inNode(s, at.focusNode, at.focusOffset)] : null;
+}
+
+function render() {
+  stale?.clear();
+  for (const s of sheets) {
+    if (s.composing) continue;
+    const held = document.activeElement === s.el ? selection(s)?.map(offset => cellAt(s, offset)) : null;
+    s.shown = s.cells.map(c => current(c.was, c.now));
+    s.node.data = s.shown.join('') + '\n';
+    if (held) getSelection().setBaseAndExtent(s.node, offsetOf(s, held[0]), s.node, offsetOf(s, held[1]));
+    let at = 0;
+    s.cells.forEach((c, i) => {
+      const end = at + s.shown[i].length;
+      if (s.shown[i] === c.was) stale?.add(new StaticRange({ startContainer: s.node, startOffset: at, endContainer: s.node, endOffset: end }));
+      at = end;
+    });
+  }
+  dump.textContent = $('hex').checked ? main.shown.map(c => /\s/.test(c) ? c : hex(c)).join(' ') : main.shown.join('');
+  for (const tile of tiles) {
+    const code = current(past[tile.slot], slots[tile.slot]) ?? '';
+    tile.glyph.textContent = code;
+    tile.code.textContent = code && hex(code);
+    tile.el.classList.toggle('stale', code === past[tile.slot] && code !== slots[tile.slot]);
+  }
+}
+
+// Replace cells [from, to) of a sheet with typed text. The text goes straight
+// to Python and comes back as codes; nothing readable is kept.
+function edit(s, from, to, text) {
+  text = text.replace(/\r\n?/g, '\n');
+  if (s === hero) text = text.replace(/\n/g, ' ');  // the line at the head of the article stays one line
+  const [codes, short] = call('press', text);
+  const typed = Array.from(codes, now => ({ now }));
+  s.cells.splice(from, to - from, ...typed);
+  render();
+  const at = offsetOf(s, from + typed.length);
+  if (document.activeElement === s.el) getSelection().setBaseAndExtent(s.node, at, s.node, at);
+  if (short) install(call('build'));  // Python ran out of spare codes and added some to the fonts
+}
+
+for (const s of sheets) {
+  s.el.addEventListener('beforeinput', e => {
+    if (e.isComposing || e.inputType === 'insertCompositionText') return;
+    e.preventDefault();
+    if (!py) return;
+    const range = e.getTargetRanges()[0], held = selection(s);
+    const ends = range ? [inNode(s, range.startContainer, range.startOffset), inNode(s, range.endContainer, range.endOffset)] : held;
+    if (!ends) return;
+    const text = e.inputType.startsWith('insert') ? e.data ?? e.dataTransfer?.getData('text/plain') ?? '\n' : '';
+    edit(s, cellAt(s, Math.min(...ends)), cellAt(s, Math.max(...ends)), text);
+  });
+  // Input methods and dead keys write to the page themselves; take their result back out.
+  s.el.addEventListener('compositionstart', () => { const held = selection(s) ?? [0, 0]; s.composing = [cellAt(s, Math.min(...held)), cellAt(s, Math.max(...held))]; });
+  s.el.addEventListener('compositionend', e => {
+    const [from, to] = s.composing;
+    s.composing = null;
+    s.el.replaceChildren(s.node);
+    s.el.focus();
+    edit(s, from, to, e.data);
+  });
+}
+
+// One key is a stack of fonts, and the browser finds each code in the one font
+// that has it. During a re-key the outgoing fonts stay at the back of the stack,
+// and the new ones in front answer only for code points up to `reach`.
+const stack = () => document.documentElement.style.setProperty('--cipher', [...faces, ...leaving].map(face => face.family).join(', '));
+const range = () => `U+0-${reach.toString(16)}`;
+
+// Fonts go live in the order Python built them.
+function install(set, rekeying) {
+  return installs = installs.then(async () => {
+    const next = set.map(bytes => new FontFace(`WORDROW-${++fonts}`, bytes));
+    await Promise.all(next.map(face => face.load()));
+    for (const face of next) { face.unicodeRange = range(); document.fonts.add(face); }
+    if (rekeying) leaving = faces; else for (const face of faces) document.fonts.delete(face);
+    faces = next;
+    stack();
+  });
+}
+
+// Reorder the tiles by their new codes and fly each one from where it was.
+function fly() {
+  const was = new Map(tiles.map(tile => [tile, tile.el.getBoundingClientRect()]));
+  tiles.sort((a, b) => slots[a.slot].codePointAt(0) - slots[b.slot].codePointAt(0));
+  board.append(...tiles.map(tile => tile.el));
+  if (calm) return;
+  for (const tile of tiles) {
+    const a = was.get(tile), b = tile.el.getBoundingClientRect();
+    const dx = a.left - b.left, dy = a.top - b.top;
+    tile.el.animate([
+      { transform: `translate(${dx}px, ${dy}px)`, zIndex: 1 },
+      { transform: `translate(${dx / 2}px, ${dy / 2}px) scale(1.5)`, zIndex: 1 },
+      { transform: 'none', zIndex: 1 },
+    ], { duration: SPAN * (0.6 + 0.4 * Math.random()), easing: 'ease-in-out' });
+  }
+}
+
+// Play one re-key. Nothing here is faked. Codes trade places at a new key, so
+// a code means one letter in the old fonts and another in the new ones. First
+// the new fonts take the codes over, climbing the code points in steps, and the
+// text, still holding its past codes, comes out as other letters. Then the text
+// is re-coded in the same order and reads right again. The order is the order
+// of the codes, which has nothing to do with where a character is on the page.
+function changeOver() {
+  const t0 = performance.now(), half = STEPS / 2;
+  const upTo = step => step <= 0 ? 0 : step >= half ? TOP : 0xF0000 + Math.floor(step / half * 0x20000);
+  fly();
+  for (const lock of locks) lock.textContent = 'lock_open';  // fonts and text are out of step
+  return new Promise(done => {
+    (function frame(now) {
+      // With data-changeover="off" on the sheet, fonts and text swap before the browser paints again.
+      const step = calm || main.el.dataset.changeover === 'off' ? STEPS : Math.min(STEPS, Math.floor((now - t0) / SPAN * STEPS));
+      if (upTo(step) !== reach || upTo(step - half) !== caught) {
+        reach = upTo(step);
+        caught = upTo(step - half);
+        for (const face of faces) face.unicodeRange = range();
+        render();
+      }
+      if (step < STEPS) return requestAnimationFrame(frame);
+      for (const lock of locks) lock.textContent = 'lock';
+      done();
+    })(t0);
+  });
+}
+
+// Drain the clock over the time a key has left, and turn the page red near
+// the end. Or put the clock away.
+function count(ms) {
+  for (const drain of ticking) drain.cancel();
+  clearTimeout(warning);
+  document.body.classList.remove('due');
+  for (const clock of document.querySelectorAll('.clock')) clock.style.visibility = ms ? '' : 'hidden';
+  ticking = ms ? Array.from(document.querySelectorAll('.pie'), pie => pie.animate({ strokeDashoffset: [0, -1] }, ms)) : [];
+  if (ms) warning = setTimeout(() => document.body.classList.add('due'), ms - WARN);
+}
+
+async function rotate() {
+  clearTimeout(timer);
+  if (running) return;
+  running = true;
+  count($('auto').checked && EVERY);
+  const t0 = performance.now();
+  const all = sheets.flatMap(s => s.cells);
+  const [set, mark, moved, codes] = call('rekey', all.map(c => c.now).join(''), +$('level').value);
+  const built = Math.round(performance.now() - t0);
+  Array.from(moved, (now, i) => { const c = all[i]; if (now !== c.now) { c.was = c.now; c.now = now; } });
+  past = slots;
+  slots = Array.from(codes);
+  reach = caught = 0;  // nothing has changed over yet: old codes, drawn by the old fonts
+  await install(set, true);
+  const size = Math.round(set.reduce((sum, bytes) => sum + bytes.length, 0) / 1024);
+  status.textContent = `Key ${++keys} · ${mark} · ${set.length} WORDROW ${set.length > 1 ? 'fonts' : 'font'}, ${size} kB, built in ${built} ms`;
+  await changeOver();
+  for (const c of sheets.flatMap(s => s.cells)) delete c.was;
+  past = [];
+  for (const face of leaving) document.fonts.delete(face);
+  leaving = [];
+  stack();
+  running = false;
+  if (+$('level').value !== set.length) return rotate();  // the level moved while this key was playing
+  if ($('auto').checked) timer = setTimeout(rotate, Math.max(0, EVERY - (performance.now() - t0)));
+}
+
+$('now').onclick = () => py && rotate();
+$('auto').onchange = () => {
+  clearTimeout(timer);
+  const on = $('auto').checked && py && !running;
+  if (on) timer = setTimeout(rotate, EVERY);
+  count(on && EVERY);
+};
+$('level').oninput = () => { $('split').textContent = $('level').value === '1' ? '1 font' : `${$('level').value} fonts`; };
+$('level').onchange = () => py && rotate();
+$('hex').onchange = render;
+
+try {
+  // Where the host blocks the Pyodide download, loadPyodide() waits forever. Ask first.
+  await fetch('https://cdn.jsdelivr.net/pyodide/v314.0.8/full/pyodide-lock.json').catch(() => {
+    throw new Error('this page\'s host blocks the Pyodide download from cdn.jsdelivr.net');
+  });
+  const [pyodide, base] = await Promise.all([
+    loadPyodide().then(async p => { await p.loadPackage('fonttools'); return p; }),
+    fetch('CalSansTextA11y-Medium.ttf').then(r => r.arrayBuffer()),
+  ]);
+  pyodide.runPython($('cipher').textContent);
+  pyodide.globals.get('load')(new Uint8Array(base));
+  py = pyodide;
+  await rotate();
+  edit(hero, 0, 0, HERO);
+  edit(main, 0, 0, SAMPLE);
+} catch (error) {
+  status.textContent = `Could not start: ${error.message}. Open this page from a web server of your own.`;
+}
+})();
+</script>
+</body>
+</html>
