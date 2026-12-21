@@ -39,9 +39,8 @@
      row gaps; /articles/?gaps=none has no empty columns -->
 <script>if(/[?&]gaps=none\b/.test(location.search))document.documentElement.classList.add('gaps-none')</script>
 <!-- three looks to compare (articles/looks.css): ?look=wall, ?look=blend, ?look=icons, ?look=bento (add &wide=none to see every lead as a half) -->
-<link rel="stylesheet" href="/articles/looks.css?v=24">
-<script>(function(){var m=/[?&]look=(wall|blend|icons|bento)\b/.exec(location.search),c=document.documentElement.classList;if(!/[?&]look=none\b/.test(location.search))c.add('look','look-'+(m?m[1]:'bento'));if(/[?&]wide=none\b/.test(location.search))c.add('wide-none')})()</script>
-</head>
+<link rel="stylesheet" href="/articles/looks.css?v=29">
+<script>(function(){var m=/[?&]look=(wall|blend|icons|bento)\b/.exec(location.search),c=document.documentElement.classList;if(!/[?&]look=none\b/.test(location.search))c.add('look','look-'+(m?m[1]:'bento'));if(/[?&]wide=none\b/.test(location.search))c.add('wide-none')})()</script></head>
 <body>
 
 <nav class="cs-nav" aria-label="Articles">
@@ -79,6 +78,30 @@
       <div class="tile-copy">
         <h2 class="tile-title">Cal Sans <span>The family Cal.com keeps</span></h2>
         <p class="tile-dek">Across five years and three fundamental shifts, WORDMARK made Cal.com&rsquo;s logo and united its brand.</p>
+      </div>
+    </a>
+
+    <!-- leaves the site: WORDMARK's profile on claude.ai -->
+    <a data-ring="Read me" data-ring-reps="4" class="tile" href="https://claude.ai/u/wordmark?view=personal" target="_blank" rel="noopener">
+      <!-- ?look=bento: Anthropic's head loop, its grey ground cut away so it sits on light and on dark
+           (articles/claude_head_cutout.py); a still where motion is turned down -->
+      <div class="tile-live tile-live--pic" aria-hidden="true"><picture><source media="(prefers-reduced-motion: reduce)" srcset="/articles/claude-head-still.webp"><img src="/articles/claude-head.webp" width="800" height="927" alt="" loading="lazy"></picture></div>
+      <div class="tile-media tile-media--whole"><img src="/articles/claude-head-still.webp" alt="" loading="lazy"></div>
+      <div class="tile-copy">
+        <h2 class="tile-title">Claude Artifacts<span class="tile-out" aria-hidden="true">&#x2197;</span></h2>
+        <p class="tile-dek">Slop tools for not-slop fonts.</p>
+        <p class="tile-site">claude.ai</p>
+      </div>
+    </a>
+
+    <a data-ring="Read me" data-ring-reps="4" class="tile tile--r" href="/articles/wordrow/">
+      <!-- ?look=bento: the word cypher, extruded and stood up in the bricks' isometric view (/articles/cypher.js). At each key
+           its letters turn to a scramble and come back, in alphabetical order. The plain word is what shows without WebGL -->
+      <div class="tile-live tile-live--rekey" aria-hidden="true"><canvas id="cypher"></canvas><b>cypher</b></div>
+      <div class="tile-copy">
+        <p class="tile-eyebrow">New tool</p>
+        <h2 class="tile-title">Inaccessible Fonts</h2>
+        <p class="tile-dek">WORDROW shuffles hosted font&rsquo;s letters (CMAP + PUA) with the page&rsquo;s text every ten seconds, challenging adversarial decoding.</p>
       </div>
     </a>
 
@@ -304,6 +327,7 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(glyphs); else glyphs();
   });
 </script>
+<script src="/articles/cypher.js?v=3" defer></script>
 <script src="/build-with-me/bricks.js?v=14" defer></script>
 <script src="/js/about-ring.js?v=21" defer></script>
 <script>
