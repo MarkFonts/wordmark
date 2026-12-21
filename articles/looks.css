@@ -152,6 +152,10 @@
 .look-bento .ar-tiles .tile-title span { color: inherit; }
 .look-bento .ar-tiles .tile-dek { font-size: clamp(16px, calc(5.4 * var(--u)), 24px); --lh: 1.375em; line-height: var(--lh); margin-top: .5em; color: var(--text); max-width: 24em; }
 .look-bento .ar-tiles .tile-title .tile-out { display: inline; }   /* the font's own arrow, as drawn: not scaled, not raised, its own sidebearings */
+/* an eyebrow over a headline, in the site line's own size and case */
+.tile-eyebrow { font-size: 12px; line-height: 18px; letter-spacing: .1em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 6px; }
+/* a picture shown whole in the looks that crop to a share card */
+.tile-media--whole img { object-fit: contain; }
 .look-bento .ar-tiles .tile-site { display: block; margin-top: 1em; font-size: 12px; line-height: 18px; letter-spacing: .1em; text-transform: uppercase; color: var(--text-muted); }
 
 /* side: loop left, words right */
@@ -216,6 +220,18 @@
 }
 :root[data-theme="light"].look-bento .tile-live--screen img { filter: invert(1); mix-blend-mode: multiply; }
 @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]).look-bento .tile-live--screen img { filter: invert(1); mix-blend-mode: multiply; } }
+/* a picture with no ground of its own (the Claude head): whole, in the middle of the loop's place */
+.look-bento .tile-live--pic picture { display: contents; }
+.look-bento .tile-live--pic img { display: block; height: calc(48 * var(--u)); width: auto; }
+/* WORDROW: the word cypher in the signal color (acid on dark), extruded and stood up in the bricks' isometric view by
+   /articles/cypher.js, which reads its ink from this box's color. Where there is no WebGL the box keeps the plain word,
+   set in the house Cal Sans at opsz 14, GEOM 0, wght 400 with its A11Y set (ss18) */
+.look-bento .tile-live--rekey { position: relative; color: var(--signal-ink); }
+/* the word runs corner to corner, so its canvas takes some of the box's margin too */
+.look-bento .tile-live--rekey canvas { display: none; position: absolute; top: calc(-5.5 * var(--u)); left: calc(-6 * var(--u)); width: calc(100% + 12 * var(--u)); height: calc(100% + 11 * var(--u)); color: var(--signal-ink); transition: none; }
+.look-bento .tile-live--rekey canvas.is-live { display: block; }
+.look-bento .tile-live--rekey canvas.is-live + b { visibility: hidden; }
+.look-bento .tile-live--rekey b { font-family: 'CalSans', sans-serif; font-optical-sizing: none; font-variation-settings: 'opsz' 14, 'GEOM' 0, 'wght' 400; font-feature-settings: 'ss18' 1; font-weight: 400; font-size: calc(18 * var(--u)); line-height: 1.25; letter-spacing: 0; white-space: pre; }
 @media (prefers-reduced-motion: reduce) { .look-bento .tile-live * { animation: none !important; } }
 
 /* ── tile--card: somebody else's picture ── */
