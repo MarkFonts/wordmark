@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
+<title>Wordpad</title>
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Wordpad">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#ffd21f" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#2b2609" media="(prefers-color-scheme: dark)">
+<meta name="claude:search" content="A full-screen broad-nib lettering pad for Apple Pencil. Leaning the Pencil rotates the nib while you draw on endless 5 by 8.5 inch page spreads or an infinite canvas. Pinch to zoom; the pen keeps its thickness on screen. Four pens run from monoline to sharp thick-and-thin. White pages on a pencil-yellow desk, with floating glass buttons. Also called a calligraphy sketchbook or tilt pen.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cal+Sans&family=Instrument+Sans:wght@500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--paper:light-dark(#fff,#151513);--ink:light-dark(#11110f,#f6f3e6);--guide:light-dark(#b9c9e8,#38445c);
+--deck:light-dark(#ffd21f,#2b2609);--on:light-dark(#11110f,#ffe57a);--sel:light-dark(#11110f,#ffd21f);--onsel:light-dark(#ffd21f,#11110f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+html{background:var(--deck)}
+body{margin:0;display:flex;flex-direction:column;background:var(--deck);color:var(--on);font:500 15px/1.3 "Instrument Sans",system-ui,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-text-size-adjust:100%}
+button{font:inherit;font-weight:600;color:inherit;background:none;border:0;border-radius:8px;min-height:44px;padding:0 10px;cursor:pointer;touch-action:manipulation}
+button:disabled{opacity:.35}
+button[aria-pressed=true]{background:var(--sel);color:var(--onsel)}
+:focus-visible{outline:3px solid var(--on);outline-offset:-3px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+[hidden]{display:none!important}
+h1{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
+#box{position:relative;flex:1;min-height:0;background:var(--deck);color:var(--ink);overflow:hidden}
+#box.canvas{background:var(--paper)}
+#bg,#pad{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+#pad{cursor:crosshair}
+#ink i{display:none}
+#hint{position:absolute;inset:44% 24px auto;margin:0 auto;max-width:32ch;text-align:center;pointer-events:none;font-size:16px}
+button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+:focus-visible{outline-color:var(--ink)}
+svg{width:22px;height:22px;display:block;margin:auto;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+/* glass: frosted blur, a bright rim and a soft shadow */
+.glass{background:color-mix(in srgb,var(--paper) 48%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.8);backdrop-filter:blur(14px) saturate(1.8);
+box-shadow:inset 0 1px 1px light-dark(#fffc,#fff5),inset 0 0 0 1px light-dark(#ffffff80,#ffffff26),0 0 0 .5px #0003,0 4px 16px #0000002b}
+#chrome{position:absolute;top:calc(env(safe-area-inset-top,0px) + 8px);left:max(12px,env(safe-area-inset-left,0px));display:flex;gap:8px;transition:opacity .15s}
+.drawing #chrome{opacity:.35}
+#lock{display:flex;align-items:center;gap:4px;height:48px;padding:0 6px 0 12px;border-radius:24px}
+#lock svg{margin:0}
+#lock[aria-pressed=true]{background:var(--ink)}
+#lock[aria-pressed=true] rect{fill:currentColor}
+#angle{min-width:2.1em;text-align:center;font:400 20px/1 "Cal Sans","Instrument Sans",sans-serif;font-variant-numeric:tabular-nums}
+#tip{flex:none;width:36px;height:36px;border-radius:50%;background:var(--paper);color:var(--ink)}
+#more{width:48px;height:48px;padding:0;border-radius:24px}
+#more svg{transition:transform .2s}
+#more[aria-expanded=true] svg{transform:rotate(180deg)}
+#deck{position:absolute;top:calc(env(safe-area-inset-top,0px) + 64px);left:max(12px,env(safe-area-inset-left,0px));width:min(480px,calc(100% - 24px));max-height:calc(100% - env(safe-area-inset-top,0px) - 76px);overflow-y:auto;display:grid;gap:8px;padding:12px;border-radius:24px;background:color-mix(in srgb,var(--paper) 72%,transparent)}
+@media(orientation:landscape){
+#chrome{flex-direction:column}
+#lock{flex-direction:column;width:48px;height:auto;padding:12px 0 6px;gap:6px}
+#angle{font-size:17px}
+#deck{top:calc(env(safe-area-inset-top,0px) + 8px);left:calc(max(12px,env(safe-area-inset-left,0px)) + 56px);width:min(480px,calc(100% - 80px));max-height:calc(100% - env(safe-area-inset-top,0px) - 16px)}
+}
+#nav{display:flex;align-items:center;font-variant-numeric:tabular-nums}
+#nav button{min-width:44px}
+#where{flex:1;text-align:center}
+#pens,#surf,#acts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+#modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#pens button,#modes button,#surf button,#acts button{padding:0 4px;line-height:1.15;border-radius:12px;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ink) 22%,transparent)}
+#pens button{padding:6px 2px;font-size:14px}
+#pens canvas{display:block;width:60px;height:54px;margin:0 auto 2px}
+#sl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+#sl .off{opacity:.5}
+#sl label{display:block}
+#sl span{display:flex;justify-content:space-between}
+#acts{grid-template-columns:1fr 1fr}
+input{display:block;width:100%;height:32px;margin:0;accent-color:var(--ink)}
+#svgout{display:block;width:100%;height:110px;font:13px/1.4 ui-monospace,monospace;user-select:text;-webkit-user-select:text}
+/* screen check: a temporary readout for testing the Home Screen app */
+#check{grid-column:1/-1}
+#probe{position:fixed;inset:0;pointer-events:none;color:var(--ink)}
+#safe{position:fixed;visibility:hidden;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+#rule{position:fixed;top:0;left:0;right:0;height:2px;background:var(--ink)}
+#rule b{position:fixed;left:70%;width:10px;height:1px;background:var(--ink);font:600 11px/1 "Instrument Sans",system-ui,sans-serif}
+#rule b[data-n]{width:22px}
+#rule b[data-n]::after{content:attr(data-n);position:absolute;left:28px;top:-5px}
+#read{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(440px,calc(100% - 24px));padding:12px;border-radius:24px;pointer-events:auto;background:color-mix(in srgb,var(--paper) 86%,transparent)}
+#facts{margin:0 0 8px;font:13px/1.5 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text}
+#read div{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#read button{border-radius:12px;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ink) 22%,transparent)}
+</style>
+<section id="box" aria-label="Drawing pad">
+  <h1>Wordpad</h1>
+  <div id="ink"><i style="color:var(--paper)"></i><i style="color:var(--guide)"></i><i style="color:var(--on)"></i></div>
+  <canvas id="bg"></canvas>
+  <canvas id="pad"></canvas>
+  <p id="hint">Draw with the Pencil. Two fingers move and zoom, and a two-finger tap undoes.</p>
+  <div id="chrome">
+    <button id="lock" class="glass" aria-pressed="false" aria-label="Lock nib angle"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path id="bow" d="M8 11V7a4 4 0 0 1 7.6-1.7"/></svg><span id="angle">30°</span><canvas id="tip"></canvas></button>
+    <button id="more" class="glass" aria-label="Tools" aria-expanded="false" aria-controls="deck"><svg viewBox="0 0 24 24"><path d="m6 9.5 6 6 6-6"/></svg></button>
+  </div>
+  <div id="deck" class="glass" role="group" aria-label="Tools" hidden>
+    <div id="nav">
+      <button id="undo" aria-label="Undo"><svg viewBox="0 0 24 24"><path d="M9 5 4 10l5 5M4 10h10a5 5 0 0 1 0 10h-3"/></svg></button>
+      <button id="redo" aria-label="Redo"><svg viewBox="0 0 24 24"><path d="m15 5 5 5-5 5M20 10H10a5 5 0 0 0 0 10h3"/></svg></button>
+      <button id="prev" aria-label="Previous pages"><svg viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg></button>
+      <span id="where"></span>
+      <button id="next" aria-label="Next pages"><svg viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></svg></button>
+      <button id="fit">Fit</button>
+    </div>
+  <div id="pens" role="group" aria-label="Pen"></div>
+  <div id="modes" role="group" aria-label="What turns the nib">
+    <button data-m="dir">Lean direction</button><button data-m="amt">Lean amount</button><button data-m="fix">Locked</button>
+  </div>
+  <div id="sl">
+    <label for="size"><span>Size <b id="sizeV"></b></span><input id="size" type="range" min="4" max="90"></label>
+    <label for="turn"><span>Offset <b id="turnV"></b></span><input id="turn" type="range" min="-90" max="90"></label>
+    <label for="over"><span>Override <b id="overV"></b></span><input id="over" type="range" min="0" max="90"></label>
+  </div>
+  <div id="surf"><button data-s="pages">Pages</button><button data-s="canvas">Canvas</button><button id="guide">Guides</button><button id="ends">Round ends</button></div>
+  <div id="acts"><button id="copy">Copy view as SVG</button><button id="clear">Clear view</button><button id="check">Screen check</button></div>
+    <textarea id="svgout" readonly hidden aria-label="SVG code"></textarea>
+  </div>
+  <div id="probe" hidden>
+    <i id="safe"></i>
+    <div id="rule"></div>
+    <div id="read" class="glass" role="group" aria-label="Screen check"><pre id="facts"></pre><div><button id="pcopy">Copy</button><button id="pclose">Close</button></div></div>
+  </div>
+</section>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const PI = Math.PI, DEG = 180 / PI;
+// thin = thin stroke as a share of the thick stroke. Edit these to change the pens.
+const PENS = [
+  { name: 'Monoline', thin: 1 },
+  { name: 'Low contrast', thin: .55 },
+  { name: 'Medium contrast', thin: .25 },
+  { name: 'High contrast', thin: .06 }
+];
+// Pages are 5 x 8.5 in at 96 units an inch, two side by side, spreads stacked downward forever.
+const PW = 480, PH = 816, GAP = 48, PITCH = PH + GAP, ROW = 204;
+const S = { pen: 2, size: 36, mode: 'dir', off: 0, fix: 30, round: false, guides: true, layout: 'pages', hasPen: false, fitted: true, view: { x: 0, y: 0, z: 1 } };
+let strokes = [], past = [], future = [], V = S.view;
+// strokes made before zoom existed had a half-pixel minimum hairline: keep their look
+const modern = a => a.map(s => s.n ? s : { ...s, thin: Math.max(s.thin, 1 / s.w), n: 1 });
+try { Object.assign(S, JSON.parse(localStorage.getItem('tiltnib.set') || '{}')); V = S.view; S.fix = Math.min(179, Math.max(0, S.fix)); if (S.mode !== 'fix') S.lean = S.mode; } catch (e) {}
+let db = null, artT = 0, loaded = false;
+const keep = () => { try { localStorage.setItem('tiltnib.set', JSON.stringify(S)); } catch (e) {} };
+function saveArt() {
+  clearTimeout(artT); artT = 0;
+  if (!loaded) return;
+  try {
+    if (db) db.transaction('kv', 'readwrite').objectStore('kv').put(strokes, 'art');
+    else localStorage.setItem('tiltnib.art', JSON.stringify(strokes));
+  } catch (e) {}
+}
+const save = () => { keep(); if (loaded && !artT) artT = setTimeout(saveArt, 300); };
+addEventListener('pagehide', () => { keep(); saveArt(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) { keep(); saveArt(); } });
+function loadArt() {
+  const done = a => {
+    if (loaded) return;
+    if (!a) try { a = JSON.parse(localStorage.getItem('tiltnib.art') || '[]'); } catch (e) { a = []; }
+    loaded = true; strokes = modern(a).concat(strokes); redraw(); sync();
+  };
+  try {
+    const q = indexedDB.open('tiltnib', 1);
+    q.onupgradeneeded = () => q.result.createObjectStore('kv');
+    q.onerror = () => done();
+    q.onsuccess = () => { db = q.result; const g = db.transaction('kv').objectStore('kv').get('art'); g.onsuccess = () => done(g.result); g.onerror = () => done(); };
+  } catch (e) { done(); }
+}
+
+/* ---- nib geometry. Angles are screen radians (clockwise); shown to the user counterclockwise. ---- */
+function nib(x, y, a, w, thin, round) {
+  const c = Math.cos(a), s = Math.sin(a), h = w / 2, t = h * thin, out = [];
+  const add = (u, v) => out.push([x + u * c - v * s, y + u * s + v * c]);
+  if (round || thin === 1) for (let i = 0; i < 28; i++) add(h * Math.cos(i * PI / 14), t * Math.sin(i * PI / 14));
+  else { add(-h, -t); add(h, -t); add(h, t); add(-h, t); }
+  return out;
+}
+function hull(p) {
+  p.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  const half = q => { const o = [];
+    for (const r of q) {
+      while (o.length > 1) {
+        const a = o[o.length - 2], b = o[o.length - 1];
+        if ((b[0] - a[0]) * (r[1] - a[1]) - (b[1] - a[1]) * (r[0] - a[0]) > 0) break;
+        o.pop();
+      }
+      o.push(r);
+    }
+    o.pop(); return o; };
+  return half(p).concat(half(p.slice().reverse()));
+}
+// shortest turn between two nib angles; a nib looks the same after half a turn
+const turnBy = (a, b) => { let d = (b - a) % PI; if (d > PI / 2) d -= PI; if (d < -PI / 2) d += PI; return d; };
+function shapes(st, i) {
+  const n = p => nib(p[0], p[1], p[2], st.w, st.thin, st.round), q = st.p[i];
+  if (!i) return [hull(n(q))];
+  const o = st.p[i - 1], d = turnBy(o[2], q[2]), k = Math.max(1, Math.ceil(Math.abs(d) / .06)), out = [];
+  let prev = o;
+  for (let j = 1; j <= k; j++) {
+    const f = j / k, m = [o[0] + (q[0] - o[0]) * f, o[1] + (q[1] - o[1]) * f, o[2] + d * f];
+    out.push(hull(n(prev).concat(n(m)))); prev = m;
+  }
+  return out;
+}
+function paint(c, st, from = 0) {
+  c.beginPath();
+  for (let i = from; i < st.p.length; i++) for (const h of shapes(st, i)) {
+    h.forEach((v, j) => j ? c.lineTo(v[0], v[1]) : c.moveTo(v[0], v[1]));
+    c.closePath();
+  }
+  c.fill('nonzero');
+}
+
+// Rounds off the corners between samples: a smooth curve through the recorded points, turning as it goes.
+function fine(st) {
+  const p = st.p.map(q => q.slice()), n = p.length;
+  if (n < 3) return st;
+  for (let i = 1; i < n; i++) p[i][2] = p[i - 1][2] + turnBy(p[i - 1][2], p[i][2]);
+  const d = p.map((q, i) => i ? Math.hypot(q[0] - p[i - 1][0], q[1] - p[i - 1][1]) || 1e-6 : 0);
+  const v = p.map((q, i) => { const a = p[Math.max(0, i - 1)], b = p[Math.min(n - 1, i + 1)], l = (d[i] || 0) + (d[i + 1] || 0) || 1; return [0, 1, 2].map(k => (b[k] - a[k]) / l); });
+  const out = [p[0]];
+  for (let i = 1; i < n; i++) {
+    const a = p[i - 1], b = p[i], k = Math.min(8, Math.max(1, Math.ceil(d[i] / (st.w * .1))));
+    for (let j = 1; j <= k; j++) {
+      const t = j / k, t2 = t * t, t3 = t2 * t;
+      out.push([0, 1, 2].map(c => (2 * t3 - 3 * t2 + 1) * a[c] + (t3 - 2 * t2 + t) * d[i] * v[i - 1][c] + (3 * t2 - 2 * t3) * b[c] + (t3 - t2) * d[i] * v[i][c]));
+    }
+  }
+  return { ...st, p: out };
+}
+const cache = new WeakMap(); // finished stroke -> its outline and bounds
+function made(st) {
+  let m = cache.get(st);
+  if (!m) {
+    const path = new Path2D(), f = fine(st), b = [1e9, 1e9, -1e9, -1e9];
+    f.p.forEach((_, i) => shapes(f, i).forEach(h => { h.forEach((q, j) => {
+      j ? path.lineTo(q[0], q[1]) : path.moveTo(q[0], q[1]);
+      b[0] = Math.min(b[0], q[0]); b[1] = Math.min(b[1], q[1]); b[2] = Math.max(b[2], q[0]); b[3] = Math.max(b[3], q[1]);
+    }); path.closePath(); }));
+    cache.set(st, m = { path, b });
+  }
+  return m;
+}
+
+/* ---- canvas and view. screen = (world - V) * V.z ---- */
+const pad = $('pad'), ctx = pad.getContext('2d'), bg = $('bg'), bx = bg.getContext('2d');
+const dpr = () => devicePixelRatio || 1, W = () => pad.clientWidth, H = () => pad.clientHeight;
+const paged = () => S.layout === 'pages', narrow = () => W() < 480;
+function prep(cv, c) {
+  const d = dpr(), w = cv.clientWidth, h = cv.clientHeight;
+  if (cv.width !== Math.round(w * d) || cv.height !== Math.round(h * d)) { cv.width = Math.round(w * d); cv.height = Math.round(h * d); }
+  c.setTransform(d, 0, 0, d, 0, 0); c.clearRect(0, 0, w, h);
+  c.fillStyle = getComputedStyle(cv).color;
+}
+function world(c) { const k = dpr() * V.z; c.setTransform(k, 0, 0, k, -V.x * k, -V.y * k); }
+function spreads() { const o = []; for (let s = Math.max(0, Math.floor(V.y / PITCH)); s * PITCH < V.y + H() / V.z && o.length < 60; s++) o.push(s); return o; }
+function clipPages(c) { if (!paged()) return; c.beginPath(); for (const s of spreads()) c.rect(0, s * PITCH, PW * 2, PH); c.clip(); }
+const inView = b => b[2] > V.x && b[0] < V.x + W() / V.z && b[3] > V.y && b[1] < V.y + H() / V.z;
+
+function backdrop() {
+  prep(bg, bx); world(bx);
+  const [paper, guide, on] = [...document.querySelectorAll('#ink i')].map(e => getComputedStyle(e).color), px = 1 / V.z;
+  const rows = (x0, x1, y0, y1, o) => {
+    if (!S.guides || ROW * V.z < 22) return;
+    bx.strokeStyle = guide; bx.lineWidth = px * 1.25; bx.beginPath();
+    for (let k = Math.floor((y0 - o) / ROW); o + k * ROW < y1; k++) for (const g of [51, 153]) {
+      const y = o + k * ROW + g; if (y > y0 && y < y1) { bx.moveTo(x0, y); bx.lineTo(x1, y); }
+    }
+    bx.stroke();
+  };
+  if (!paged()) { rows(V.x, V.x + W() * px, V.y, V.y + H() * px, 0); return; }
+  for (const s of spreads()) {
+    const y = s * PITCH;
+    bx.fillStyle = paper; bx.fillRect(0, y, PW * 2, PH);
+    rows(0, PW * 2, y, y + PH, y);
+    bx.strokeStyle = guide; bx.lineWidth = px * 1.25; bx.beginPath(); bx.moveTo(PW, y); bx.lineTo(PW, y + PH); bx.stroke();
+    if (GAP * V.z > 18) {
+      bx.fillStyle = on; bx.font = `600 ${13 * px}px "Instrument Sans",system-ui,sans-serif`; bx.textBaseline = 'middle';
+      bx.textAlign = 'left'; bx.fillText(s * 2 + 1, 2 * px, y + PH + 12 * px);
+      bx.textAlign = 'right'; bx.fillText(s * 2 + 2, PW * 2 - 2 * px, y + PH + 12 * px);
+    }
+  }
+}
+let cost = 0;
+function redraw() {
+  if (!W()) return;
+  const t = performance.now();
+  backdrop(); prep(pad, ctx);
+  ctx.save(); world(ctx); clipPages(ctx);
+  for (const s of strokes) { const m = made(s); if (inView(m.b)) ctx.fill(m.path); }
+  if (cur) paint(ctx, cur);
+  ctx.restore();
+  cost = performance.now() - t; snapV = null; where();
+}
+// While moving, a busy page slides as a picture and is drawn sharp again once it settles.
+const snap = document.createElement('canvas'); let snapV = null, settleT = 0, moving = false;
+function moved() {
+  S.fitted = false;
+  if (moving) return;
+  moving = true;
+  requestAnimationFrame(() => {
+    moving = false; clearTimeout(settleT);
+    if (cost < 10 && !snapV) { redraw(); keepSoon(); return; }
+    const k = V.z / snapV.z, d = dpr();
+    backdrop(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, pad.width, pad.height);
+    ctx.drawImage(snap, (snapV.x - V.x) * V.z * d, (snapV.y - V.y) * V.z * d, snap.width * k, snap.height * k);
+    where(); settleT = setTimeout(() => { redraw(); keep(); }, 110);
+  });
+}
+let keepT = 0; const keepSoon = () => { clearTimeout(keepT); keepT = setTimeout(keep, 300); };
+function shoot() { // take the picture just before the view starts to change
+  if (snapV || cost < 10) return;
+  snap.width = pad.width; snap.height = pad.height; snap.getContext('2d').drawImage(pad, 0, 0); snapV = { ...V };
+}
+const zClamp = z => Math.min(24, Math.max(.06, z));
+const spot = () => { const s = Math.max(0, Math.round((V.y + H() / V.z / 2 - PH / 2) / PITCH)); return narrow() ? s * 2 + (V.x + W() / V.z / 2 > PW ? 1 : 0) : s; };
+function go(n) { // show one whole spread, or one page on a narrow phone
+  n = Math.max(0, n);
+  const one = narrow(), w = one ? PW : PW * 2, x = one ? (n % 2) * PW : 0, y = (one ? n >> 1 : n) * PITCH;
+  V.z = Math.min((W() - 20) / w, (H() - 20) / PH);
+  V.x = x + w / 2 - W() / V.z / 2; V.y = y + PH / 2 - H() / V.z / 2;
+  S.fitted = true; S.at = n; redraw(); keep();
+}
+function fitAll() {
+  const a = [1e9, 1e9, -1e9, -1e9];
+  for (const s of strokes) { const b = made(s).b; a[0] = Math.min(a[0], b[0]); a[1] = Math.min(a[1], b[1]); a[2] = Math.max(a[2], b[2]); a[3] = Math.max(a[3], b[3]); }
+  if (!strokes.length) { V.x = V.y = 0; V.z = 1; }
+  else {
+    V.z = zClamp(Math.min((W() - 48) / (a[2] - a[0]), (H() - 120) / (a[3] - a[1]), 4));
+    V.x = (a[0] + a[2]) / 2 - W() / V.z / 2; V.y = (a[1] + a[3]) / 2 - H() / V.z / 2;
+  }
+  redraw(); keep();
+}
+function where() {
+  const n = spot(), z = Math.round(V.z * 100) + '%';
+  $('prev').hidden = $('next').hidden = !paged();
+  $('where').textContent = !paged() ? z : S.fitted ? (narrow() ? `Page ${n + 1}` : `Pages ${n * 2 + 1}–${n * 2 + 2}`) : `${narrow() ? n + 1 : n * 2 + 1 + '–' + (n * 2 + 2)}, ${z}`;
+  $('prev').disabled = n < 1;
+}
+$('prev').onclick = () => go(spot() - 1);
+$('next').onclick = () => go(spot() + 1);
+$('fit').onclick = () => paged() ? go(spot()) : fitAll();
+
+/* ---- lean to nib angle ---- */
+let cur = null, curId = null, curType = '', penAt = 0;
+let ang = -S.fix / DEG, vx = Math.cos(2 * ang), vy = Math.sin(2 * ang);
+function lean(e) {
+  let alt = e.altitudeAngle, az = e.azimuthAngle;
+  if (typeof alt !== 'number' || typeof az !== 'number') {
+    const x = Math.tan((e.tiltX || 0) / DEG), y = Math.tan((e.tiltY || 0) / DEG), m = Math.hypot(x, y);
+    alt = m ? Math.atan(1 / m) : PI / 2; az = Math.atan2(y, x);
+  }
+  return { tilt: 90 - alt * DEG, az };
+}
+let held = null; // how the Pencil itself is leaning, for the preview
+function aim(e, snap) {
+  if (e.pointerType === 'pen') { held = lean(e); later(); }
+  if (e.pointerType !== 'pen' || S.mode === 'fix') { setAng(-S.fix / DEG); return; }
+  const { tilt, az } = lean(e);
+  let a, k = .4;
+  if (S.mode === 'dir') {               // the nib's edge sits square to the way the Pencil leans
+    a = az + PI / 2 - S.off / DEG;
+    k *= Math.min(1, Math.max(0, (tilt - 4) / 14)); // direction means little when the Pencil is upright
+    if (snap && tilt > 6) k = 1;
+  } else { a = -(tilt + S.off) / DEG; if (snap) k = 1; }
+  vx += (Math.cos(2 * a) - vx) * k; vy += (Math.sin(2 * a) - vy) * k;
+  ang = Math.atan2(vy, vx) / 2; later();
+}
+function setAng(a) { ang = a; vx = Math.cos(2 * a); vy = Math.sin(2 * a); later(); }
+
+/* ---- pointer input: the Pencil draws, two fingers move and zoom ---- */
+function put(e, r) {
+  const q = V.z > 2 ? 3 : 2, x = +(V.x + (e.clientX - r.left) / V.z).toFixed(q), y = +(V.y + (e.clientY - r.top) / V.z).toFixed(q), l = cur.p[cur.p.length - 1];
+  if (l && Math.hypot(x - l[0], y - l[1]) * V.z < .8 && Math.abs(turnBy(l[2], ang)) < .02) return;
+  cur.p.push([x, y, +ang.toFixed(3)]);
+  ctx.save(); world(ctx); clipPages(ctx); paint(ctx, cur, cur.p.length - 1); ctx.restore();
+}
+const fingers = new Map(); let grip = null, tap = null;
+function hold() { // start or restart the pinch from where the two fingers are now
+  if (fingers.size !== 2) { grip = null; return; }
+  const [a, b] = [...fingers.values()];
+  shoot(); grip = { ...V, cx: (a.x + b.x) / 2, cy: (a.y + b.y) / 2, d: Math.max(20, Math.hypot(a.x - b.x, a.y - b.y)) };
+}
+function pinch() {
+  const [a, b] = [...fingers.values()], cx = (a.x + b.x) / 2, cy = (a.y + b.y) / 2;
+  if (tap) { // still a tap until the fingers really travel
+    if (Math.hypot(cx - grip.cx, cy - grip.cy) < 8 && Math.abs(Math.hypot(a.x - b.x, a.y - b.y) - grip.d) < 12) return;
+    tap = null; hold(); return;
+  }
+  const z = zClamp(grip.z * Math.max(20, Math.hypot(a.x - b.x, a.y - b.y)) / grip.d);
+  V.x = grip.x + grip.cx / grip.z - cx / z; V.y = grip.y + grip.cy / grip.z - cy / z; V.z = z; moved();
+}
+const local = (e, r) => ({ x: e.clientX - r.left, y: e.clientY - r.top });
+pad.addEventListener('pointerdown', e => {
+  e.preventDefault();
+  if (e.button > 0) return;
+  const r = pad.getBoundingClientRect();
+  if (e.pointerType === 'pen') {
+    penAt = Date.now(); S.hasPen = true;
+    if (fingers.size) { fingers.clear(); grip = tap = null; }
+    if (cur && curType !== 'pen') cur = null;
+    if (snapV || moving) { clearTimeout(settleT); redraw(); }
+  } else if (e.pointerType === 'touch') {
+    if ((cur && curType === 'pen') || Date.now() - penAt < 400) return; // a palm beside the Pencil
+    fingers.set(e.pointerId, local(e, r));
+    if (fingers.size === 2) { if (cur) { cur = null; redraw(); } document.body.classList.remove('drawing'); tap = { at: Date.now(), n: 2 }; hold(); return; }
+    if (fingers.size === 3 && tap) tap.n = 3;
+    if (S.hasPen || fingers.size > 2) return;
+  }
+  if (cur) return;
+  try { pad.setPointerCapture(e.pointerId); } catch (x) {}
+  curId = e.pointerId; curType = e.pointerType;
+  $('hint').hidden = true; $('svgout').hidden = true; menu(false);
+  document.body.classList.add('drawing');
+  aim(e, true);
+  ctx.fillStyle = getComputedStyle(pad).color;
+  // the pen's size is a size on screen, whatever the zoom
+  cur = { w: +(S.size / V.z).toFixed(3), thin: Math.max(PENS[S.pen].thin, 1 / S.size), round: S.round, n: 1, p: [] };
+  put(e, r);
+});
+pad.addEventListener('pointermove', e => {
+  if (fingers.has(e.pointerId)) {
+    fingers.set(e.pointerId, local(e, pad.getBoundingClientRect()));
+    if (grip) { pinch(); return; }
+  }
+  if (e.pointerType === 'pen') penAt = Date.now();
+  if (!cur) { if (e.pointerType === 'pen') aim(e); return; }
+  if (e.pointerId !== curId) return;
+  const r = pad.getBoundingClientRect(), b = e.getCoalescedEvents ? e.getCoalescedEvents() : [];
+  for (const c of b.length ? b : [e]) { aim(c.pointerType ? c : e); put(c, r); }
+});
+const lift = e => {
+  if (!fingers.delete(e.pointerId)) return;
+  if (e.type === 'pointercancel') tap = null;
+  if (tap && !fingers.size) { if (Date.now() - tap.at < 300) tap.n === 3 ? step(future, past) : step(past, future); tap = null; }
+  hold();
+};
+addEventListener('pointerup', lift); addEventListener('pointercancel', lift);
+pad.addEventListener('wheel', e => {
+  e.preventDefault(); if (cur) return; shoot();
+  const k = e.deltaMode ? 16 : 1;
+  if (e.ctrlKey || e.metaKey) {
+    const p = local(e, pad.getBoundingClientRect()), z = zClamp(V.z * Math.exp(-e.deltaY * k * .008));
+    V.x += p.x / V.z - p.x / z; V.y += p.y / V.z - p.y / z; V.z = z;
+  } else { V.x += e.deltaX * k / V.z; V.y += e.deltaY * k / V.z; }
+  moved();
+}, { passive: false });
+for (const t of ['gesturestart', 'gesturechange']) document.addEventListener(t, e => e.preventDefault(), { passive: false });
+function end(e) {
+  if (e.pointerId === curId) document.body.classList.remove('drawing');
+  if (!cur || e.pointerId !== curId) return;
+  const s = cur; cur = null;
+  if (e.type === 'pointercancel' && curType === 'touch') { redraw(); return; }
+  penAt = curType === 'pen' ? Date.now() : penAt;
+  commit(strokes.concat(s)); redraw();
+}
+pad.addEventListener('pointerup', end); pad.addEventListener('pointercancel', end);
+pad.addEventListener('touchstart', e => e.preventDefault(), { passive: false });
+pad.addEventListener('touchmove', e => e.preventDefault(), { passive: false });
+document.addEventListener('contextmenu', e => { if (e.target !== $('svgout')) e.preventDefault(); });
+
+/* ---- history ---- */
+function commit(next) { past.push(strokes); future = []; strokes = next; if (past.length > 200) past.shift(); sync(); }
+function step(from, to) { if (!from.length || cur) return; to.push(strokes); strokes = from.pop(); redraw(); sync(); }
+$('undo').onclick = () => step(past, future);
+$('redo').onclick = () => step(future, past);
+$('clear').onclick = () => { const left = strokes.filter(s => !inView(made(s).b)); if (left.length < strokes.length) { commit(left); redraw(); } };
+addEventListener('keydown', e => {
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); e.shiftKey ? step(future, past) : step(past, future); }
+});
+
+/* ---- copy as SVG: one path per stroke, overlaps kept. Takes what is in view. ---- */
+function svg() {
+  let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+  const paths = strokes.filter(s => inView(made(s).b)).map(fine).map(s => '<path d="' + s.p.map((_, i) => shapes(s, i).map(h => 'M' + h.map(v => {
+    x0 = Math.min(x0, v[0]); y0 = Math.min(y0, v[1]); x1 = Math.max(x1, v[0]); y1 = Math.max(y1, v[1]);
+    return v[0].toFixed(2) + ' ' + v[1].toFixed(2);
+  }).join('L') + 'Z').join('')).join('') + '"/>').join('\n');
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${[x0, y0, x1 - x0, y1 - y0].map(n => n.toFixed(1)).join(' ')}">\n${paths}\n</svg>`;
+}
+let noteT;
+$('copy').onclick = () => {
+  if (!strokes.some(s => inView(made(s).b))) { $('copy').textContent = 'Nothing in view'; clearTimeout(noteT); noteT = setTimeout(() => $('copy').textContent = 'Copy view as SVG', 1500); return; }
+  const t = svg(), b = $('copy'), fail = () => { const o = $('svgout'); o.value = t; o.hidden = false; o.focus(); o.select(); };
+  try { navigator.clipboard.writeText(t).then(() => { b.textContent = 'Copied'; clearTimeout(noteT); noteT = setTimeout(() => b.textContent = 'Copy view as SVG', 1500); }, fail); } catch (e) { fail(); }
+};
+
+/* ---- controls ---- */
+$('pens').innerHTML = PENS.map((p, i) => `<button data-i="${i}"><canvas></canvas>${p.name}</button>`).join('');
+const minis = [...document.querySelectorAll('#pens canvas')];
+$('pens').onclick = e => { const b = e.target.closest('button'); if (b) { S.pen = +b.dataset.i; sync(); } };
+$('modes').onclick = e => { const b = e.target.closest('button'); if (b) { S.mode = b.dataset.m; if (S.mode !== 'fix') S.lean = S.mode; if (S.mode === 'fix') setAng(-S.fix / DEG); sync(); } };
+$('size').oninput = e => { S.size = +e.target.value; sync(); };
+$('turn').oninput = e => { const v = +e.target.value; if (S.mode !== 'fix') setAng(ang - (v - S.off) / DEG); S.off = v; sync(); };
+// touching the override locks the nib; choosing a lean mode lets it go
+$('over').oninput = e => { S.mode = 'fix'; S.fix = +e.target.value; setAng(-S.fix / DEG); sync(); };
+// the lock holds the nib at the angle it has right now, also in the middle of a stroke
+$('lock').onclick = () => {
+  if (S.mode === 'fix') S.mode = S.lean || 'dir';
+  else { S.lean = S.mode; S.mode = 'fix'; S.fix = shownAngle(); setAng(-S.fix / DEG); }
+  sync();
+};
+$('ends').onclick = () => { S.round = !S.round; sync(); };
+$('guide').onclick = () => { S.guides = !S.guides; sync(); redraw(); };
+function menu(open) { $('deck').hidden = !open; $('more').setAttribute('aria-expanded', open); if (open) live(); }
+$('more').onclick = () => menu($('deck').hidden);
+$('surf').addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (!b || b.dataset.s === S.layout) return;
+  S.layout = b.dataset.s; if (paged()) go(spot()); else { S.fitted = false; redraw(); } sync(); });
+
+function sync() {
+  document.querySelectorAll('#pens button').forEach((b, i) => b.setAttribute('aria-pressed', i === S.pen));
+  document.querySelectorAll('#modes button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === S.mode));
+  $('ends').setAttribute('aria-pressed', S.round); $('guide').setAttribute('aria-pressed', S.guides);
+  document.querySelectorAll('[data-s]').forEach(b => b.setAttribute('aria-pressed', b.dataset.s === S.layout));
+  $('box').className = S.layout;
+  $('size').value = S.size; $('sizeV').textContent = S.size;
+  const fix = S.mode === 'fix';
+  $('lock').setAttribute('aria-pressed', fix);
+  $('bow').setAttribute('d', fix ? 'M8 11V7a4 4 0 0 1 8 0v4' : 'M8 11V7a4 4 0 0 1 7.6-1.7');
+  $('turn').value = S.off; $('turnV').textContent = S.off + '°'; $('turn').parentNode.className = fix ? 'off' : '';
+  $('over').value = S.fix; $('overV').textContent = fix ? S.fix + '°' : 'Off'; $('over').parentNode.className = fix ? '' : 'off';
+  $('undo').disabled = !past.length; $('redo').disabled = !future.length;
+  $('clear').disabled = $('copy').disabled = !strokes.length;
+  if (strokes.length) $('hint').hidden = true;
+  save(); later();
+}
+let queued = false;
+function later() { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; live(); }); } }
+function tip() { // seen from above: the Pencil's shaft in blue, the nib's edge in ink
+  const cv = $('tip'), c = cv.getContext('2d'); prep(cv, c);
+  const ink = c.fillStyle;
+  if (held) {
+    const l = 17 * Math.sin(held.tilt / DEG);
+    c.strokeStyle = '#4f8dff'; c.lineWidth = 5; c.lineCap = 'round';
+    c.beginPath(); c.moveTo(18, 18); c.lineTo(18 + l * Math.cos(held.az), 18 + l * Math.sin(held.az)); c.stroke();
+  }
+  c.fillStyle = ink;
+  paint(c, { w: PENS[S.pen].thin === 1 ? 11 : 24, thin: Math.max(.13, PENS[S.pen].thin), round: S.round, p: [[18, 18, ang]] });
+}
+const shownAngle = () => ((Math.round(-ang * DEG) % 180) + 180) % 180;
+function live() { // the four pens each draw an o at the current nib angle
+  const shown = shownAngle();
+  $('angle').textContent = shown + '°';
+  tip();
+  if ($('deck').hidden) return;
+  minis.forEach((cv, i) => {
+    const c = cv.getContext('2d'); prep(cv, c);
+    const p = []; for (let k = 0; k <= 40; k++) p.push([30 + 18 * Math.cos(k * PI / 20), 27 + 18 * Math.sin(k * PI / 20), ang]);
+    paint(c, { w: 12, thin: PENS[i].thin, round: S.round, p });
+  });
+}
+/* ---- screen check: temporary. Says how much of the screen the Home Screen app really gets.
+   Open it from Tools, or add ?probe to the address. A line marks the page's top edge and a
+   ruler counts points down from it, so what iOS covers at the top can be read off the glass. ---- */
+for (let y = 10; y <= 120; y += 10) { const b = document.createElement('b'); b.style.top = y + 'px'; if (y % 20 === 0) b.dataset.n = y; $('rule').append(b); }
+function probe(open) {
+  $('probe').hidden = !open; if (!open) return;
+  menu(false);
+  const cs = getComputedStyle($('safe')), vv = window.visualViewport, tall = innerHeight >= innerWidth;
+  const sw = tall ? Math.min(screen.width, screen.height) : Math.max(screen.width, screen.height), sh = tall ? Math.max(screen.width, screen.height) : Math.min(screen.width, screen.height);
+  const alone = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+  const n = v => +(+v).toFixed(1);
+  $('facts').textContent = [
+    'Wordpad screen check',
+    'Home Screen app  ' + (alone ? 'yes' : 'no, this is a browser tab'),
+    'page             ' + innerWidth + ' x ' + innerHeight + (tall ? ' portrait' : ' landscape'),
+    'screen           ' + sw + ' x ' + sh,
+    'screen - page    ' + n(sw - innerWidth) + ' wide, ' + n(sh - innerHeight) + ' tall',
+    'visible area     ' + (vv ? n(vv.width) + ' x ' + n(vv.height) + ' at ' + n(vv.offsetLeft) + ', ' + n(vv.offsetTop) : 'not reported'),
+    'safe area        ' + ['Top', 'Right', 'Bottom', 'Left'].map(k => k.toLowerCase() + ' ' + n(parseFloat(cs['padding' + k]) || 0)).join(', '),
+    'buttons start    ' + n($('chrome').getBoundingClientRect().top) + ' pt below the page top',
+    'pixel ratio      ' + n(dpr()),
+    navigator.userAgent
+  ].join('\n');
+}
+$('check').onclick = () => probe(true);
+$('pclose').onclick = () => probe(false);
+$('pcopy').onclick = () => {
+  const b = $('pcopy'), said = t => { b.textContent = t; setTimeout(() => b.textContent = 'Copy', 1500); };
+  const pick = () => { const r = document.createRange(); r.selectNodeContents($('facts')); const g = getSelection(); g.removeAllRanges(); g.addRange(r); said('Selected'); };
+  try { navigator.clipboard.writeText($('facts').textContent).then(() => said('Copied'), pick); } catch (e) { pick(); }
+};
+addEventListener('resize', () => { if (!$('probe').hidden) probe(true); });
+if (/[?&]probe\b/.test(location.search)) probe(true);
+
+const ro = new ResizeObserver(() => { if (paged() && S.fitted) go(narrow() === S.one ? S.at || 0 : narrow() ? (S.at || 0) * 2 : (S.at || 0) >> 1); else redraw(); S.one = narrow(); });
+S.one = S.one ?? narrow(); sync(); ro.observe($('box')); loadArt();
+document.fonts?.ready.then(redraw);
+const mo = new MutationObserver(() => { redraw(); later(); }); mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { redraw(); later(); });
+}
+</script>
+</body>
+</html>

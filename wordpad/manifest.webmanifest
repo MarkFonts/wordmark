@@ -1,0 +1,17 @@
+{
+  "name": "Wordpad",
+  "short_name": "Wordpad",
+  "description": "A broad-nib lettering pad for Apple Pencil. Leaning the Pencil rotates the nib.",
+  "id": "/wordpad/",
+  "start_url": "/wordpad/",
+  "scope": "/wordpad/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#ffd21f",
+  "theme_color": "#ffd21f",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
