@@ -6,7 +6,8 @@
 <title>Wordpad</title>
 <meta name="robots" content="noindex">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-192.png">
+<link rel="icon" href="favicon.png" type="image/png" sizes="96x96">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -20,7 +21,7 @@
 /* All type is Cal Sans 2.021, served with the page: the lean upright variable build (calsans-cossui).
    Its optical size follows the type size by itself; the other axes stay at their defaults. */
 @font-face{font-family:"Cal Sans";src:url(CalSans-2.021.woff2) format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
-:root{color-scheme:light dark;--paper:light-dark(#fff,#151513);--ink:light-dark(#11110f,#f6f3e6);--guide:light-dark(#b9c9e8,#38445c);
+:root{color-scheme:light dark;--paper:light-dark(#fff,#151513);--ink:light-dark(#11110f,#f6f3e6);--guide:light-dark(#b9c9e8,#38445c);--rule:light-dark(#d3ddf1,#2a3243);--dot:light-dark(#9aaed6,#55648a);
 --deck:light-dark(#ffd21f,#2b2609);--on:light-dark(#11110f,#ffe57a);--sel:light-dark(#11110f,#ffd21f);--onsel:light-dark(#ffd21f,#11110f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -51,7 +52,9 @@ svg{width:22px;height:22px;display:block;margin:auto;fill:none;stroke:currentCol
 /* glass: frosted blur, a bright rim and a soft shadow */
 .glass{background:color-mix(in srgb,var(--paper) 48%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.8);backdrop-filter:blur(14px) saturate(1.8);
 box-shadow:inset 0 1px 1px light-dark(#fffc,#fff5),inset 0 0 0 1px light-dark(#ffffff80,#ffffff26),0 0 0 .5px #0003,0 4px 16px #0000002b}
-#chrome{position:absolute;top:calc(env(safe-area-inset-top,0px) + 8px);left:max(12px,env(safe-area-inset-left,0px));display:flex;gap:8px;transition:opacity .15s}
+/* the buttons sit on a grid; only the buttons take touches, so the pad can be drawn on between them */
+#chrome{position:absolute;top:calc(env(safe-area-inset-top,0px) + 8px);left:max(12px,env(safe-area-inset-left,0px));display:grid;grid-template-columns:auto repeat(4,48px);gap:8px;pointer-events:none;transition:opacity .15s}
+#chrome>*{pointer-events:auto}
 .drawing #chrome{opacity:.35}
 #lock{display:flex;align-items:center;gap:4px;height:48px;padding:0 6px 0 12px;border-radius:24px}
 #lock svg{margin:0}
@@ -59,22 +62,29 @@ box-shadow:inset 0 1px 1px light-dark(#fffc,#fff5),inset 0 0 0 1px light-dark(#f
 #lock[aria-pressed=true] rect{fill:currentColor}
 #angle{min-width:2.1em;text-align:center;font:600 20px/1 "Cal Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums}
 #tip{flex:none;width:36px;height:36px;border-radius:50%;background:var(--paper);color:var(--ink)}
-#more,#rub,#undo,#redo{flex:none;width:48px;height:48px;padding:0;border-radius:24px}
+#more,#rub,#undo,#redo,#back,#fwd{flex:none;width:48px;height:48px;padding:0;border-radius:24px}
+#back{grid-area:2/4}#fwd{grid-area:2/5} /* under undo and redo */
+#more[aria-expanded=true]{background:var(--ink);color:var(--paper)}
 #more svg{transition:transform .2s}
 #more[aria-expanded=true] svg{transform:rotate(180deg)}
 #deck{position:absolute;top:calc(env(safe-area-inset-top,0px) + 64px);left:max(12px,env(safe-area-inset-left,0px));width:min(480px,calc(100% - 24px));max-height:calc(100% - env(safe-area-inset-top,0px) - 76px);overflow-y:auto;display:grid;gap:8px;padding:12px;border-radius:24px;background:color-mix(in srgb,var(--paper) 72%,transparent)}
 @media(orientation:landscape){
-#chrome{flex-direction:column}
+#chrome{grid-template-columns:48px}
+#back,#fwd{grid-area:auto}
 #lock{flex-direction:column;width:48px;height:auto;padding:12px 0 6px;gap:6px}
 #angle{font-size:17px}
 #deck{top:calc(env(safe-area-inset-top,0px) + 8px);left:calc(max(12px,env(safe-area-inset-left,0px)) + 56px);width:min(480px,calc(100% - 80px));max-height:calc(100% - env(safe-area-inset-top,0px) - 16px)}
 }
+@media(orientation:landscape) and (max-height:470px){ /* a phone on its side: the page buttons go beside undo and redo */
+#chrome{grid-template-columns:48px 48px}#chrome>*{grid-column:1}
+#back{grid-area:4/2}#fwd{grid-area:5/2}
+}
 #nav{display:flex;align-items:center;font-variant-numeric:tabular-nums}
 #nav button{min-width:44px}
 #where{flex:1;text-align:center}
-#pens,#surf,#acts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-#modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-#pens button,#modes button,#surf button,#acts button{padding:0 4px;line-height:1.15;border-radius:12px;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ink) 22%,transparent)}
+#pens,#acts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+#modes,#surf,#rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#pens button,#modes button,#surf button,#rules button,#acts button{padding:0 4px;line-height:1.15;border-radius:12px;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ink) 22%,transparent)}
 #pens button{padding:6px 2px;font-size:14px}
 #pens canvas{display:block;width:60px;height:54px;margin:0 auto 2px}
 #sl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
@@ -109,7 +119,7 @@ input{display:block;width:100%;height:32px;margin:0;accent-color:var(--ink)}
 </style>
 <section id="box" aria-label="Drawing pad">
   <h1>Wordpad</h1>
-  <div id="ink"><i style="color:var(--paper)"></i><i style="color:var(--guide)"></i><i style="color:var(--on)"></i></div>
+  <div id="ink"><i style="color:var(--paper)"></i><i style="color:var(--guide)"></i><i style="color:var(--on)"></i><i style="color:var(--rule)"></i><i style="color:var(--dot)"></i></div>
   <canvas id="bg"></canvas>
   <canvas id="pad"></canvas>
   <p id="hint">Draw with the Pencil. Two fingers move and zoom, and a two-finger tap undoes.</p>
@@ -120,13 +130,15 @@ input{display:block;width:100%;height:32px;margin:0;accent-color:var(--ink)}
     <button id="rub" class="glass" aria-pressed="false" aria-label="Eraser"><svg viewBox="0 0 24 24"><path d="M9 20 4 15a2 2 0 0 1 0-2.8l8.6-8.6a2 2 0 0 1 2.8 0l5 5a2 2 0 0 1 0 2.8L12 20zM8 8.5l7.5 7.5M9 20h12"/></svg></button>
     <button id="undo" class="glass" aria-label="Undo"><svg viewBox="0 0 24 24"><path d="M9 5 4 10l5 5M4 10h10a5 5 0 0 1 0 10h-3"/></svg></button>
     <button id="redo" class="glass" aria-label="Redo"><svg viewBox="0 0 24 24"><path d="m15 5 5 5-5 5M20 10H10a5 5 0 0 0 0 10h3"/></svg></button>
+    <button id="back" class="glass" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg></button>
+    <button id="fwd" class="glass" aria-label="Next"><svg viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></svg></button>
   </div>
   <div id="deck" class="glass" role="group" aria-label="Tools" hidden>
     <div id="nav">
       <button id="prev" aria-label="Previous pages"><svg viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg></button>
       <span id="where"></span>
+      <button id="reset" aria-label="Reset view"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v5h5"/><circle cx="12" cy="12" r="1"/></svg></button>
       <button id="next" aria-label="Next pages"><svg viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></svg></button>
-      <button id="fit">Fit</button>
     </div>
   <div id="pens" role="group" aria-label="Pen"></div>
   <div id="modes" role="group" aria-label="What turns the nib">
@@ -137,7 +149,8 @@ input{display:block;width:100%;height:32px;margin:0;accent-color:var(--ink)}
     <label for="turn"><span>Offset <b id="turnV"></b></span><input id="turn" type="range" min="-90" max="90"></label>
     <label for="over"><span>Override <b id="overV"></b></span><input id="over" type="range" min="0" max="90"></label>
   </div>
-  <div id="surf"><button data-s="pages">Pages</button><button data-s="canvas">Canvas</button><button id="guide">Guides</button><button id="ends">Round ends</button></div>
+  <div id="surf"><button data-s="pages">Pages</button><button data-s="canvas">Canvas</button><button id="ends">Round ends</button></div>
+  <div id="rules" role="group" aria-label="Guides"><button data-g="none">Plain</button><button data-g="lines">7.1 mm lines</button><button data-g="dots">5 mm dots</button></div>
   <div id="acts"><button id="copy">Copy view as SVG</button><button id="clear">Clear view</button><button id="check">Screen check</button></div>
     <textarea id="svgout" readonly hidden aria-label="SVG code"></textarea>
   </div>
@@ -165,12 +178,17 @@ const PENS = [
   { name: 'High contrast', thin: .06 }
 ];
 // Pages are 5 x 8.5 in at 96 units an inch, two side by side, spreads stacked downward forever.
-const PW = 480, PH = 816, GAP = 48, PITCH = PH + GAP, ROW = 204;
-const S = { pen: 2, size: 36, mode: 'dir', off: 0, fix: 30, round: false, guides: true, layout: 'pages', hasPen: false, fitted: true, view: { x: 0, y: 0, z: 1 } };
+const PW = 480, PH = 816, GAP = 48, PITCH = PH + GAP;
+// Guides: a dot every 5 mm, or a ruled line every 7.1 mm. Each page centres its own.
+const MM = 96 / 25.4, DOT = 5 * MM, LINE = 7.1 * MM;
+const DC = Math.floor(PW / DOT), DR = Math.floor(PH / DOT), DX = (PW - (DC - 1) * DOT) / 2, DY = (PH - (DR - 1) * DOT) / 2;
+const LN = Math.floor(PH / LINE), LY = (PH - (LN - 1) * LINE) / 2;
+const S = { pen: 2, size: 36, mode: 'dir', off: 0, fix: 30, round: false, layout: 'pages', hasPen: false, fitted: true, view: { x: 0, y: 0, z: 1 } };
 let strokes = [], past = [], future = [], V = S.view;
 // strokes made before zoom existed had a half-pixel minimum hairline: keep their look
 const modern = a => a.map(s => s.n ? s : { ...s, thin: Math.max(s.thin, 1 / s.w), n: 1 });
 try { Object.assign(S, JSON.parse(localStorage.getItem('tiltnib.set') || '{}')); V = S.view; S.fix = Math.min(179, Math.max(0, S.fix)); if (S.mode !== 'fix') S.lean = S.mode; } catch (e) {}
+S.grid = S.grid || (S.guides === false ? 'none' : 'dots'); delete S.guides; // guides used to be on or off
 let db = null, artT = 0, loaded = false;
 const keep = () => { try { localStorage.setItem('tiltnib.set', JSON.stringify(S)); } catch (e) {} };
 function saveArt() {
@@ -276,7 +294,7 @@ function made(st) {
 /* ---- canvas and view. screen = (world - V) * V.z ---- */
 const pad = $('pad'), ctx = pad.getContext('2d'), bg = $('bg'), bx = bg.getContext('2d');
 const dpr = () => devicePixelRatio || 1, W = () => pad.clientWidth, H = () => pad.clientHeight;
-const paged = () => S.layout === 'pages', narrow = () => W() < 480;
+const paged = () => S.layout === 'pages', single = () => W() < H(); // an upright screen shows one page, a wide one the spread
 function prep(cv, c) {
   const d = dpr(), w = cv.clientWidth, h = cv.clientHeight;
   if (cv.width !== Math.round(w * d) || cv.height !== Math.round(h * d)) { cv.width = Math.round(w * d); cv.height = Math.round(h * d); }
@@ -288,22 +306,39 @@ function spreads() { const o = []; for (let s = Math.max(0, Math.floor(V.y / PIT
 function clipPages(c) { if (!paged()) return; c.beginPath(); for (const s of spreads()) c.rect(0, s * PITCH, PW * 2, PH); c.clip(); }
 const inView = b => b[2] > V.x && b[0] < V.x + W() / V.z && b[3] > V.y && b[1] < V.y + H() / V.z;
 
+const tile = document.createElement('canvas'); let tileKey = '', spots = null;
 function backdrop() {
   prep(bg, bx); world(bx);
-  const [paper, guide, on] = [...document.querySelectorAll('#ink i')].map(e => getComputedStyle(e).color), px = 1 / V.z;
-  const rows = (x0, x1, y0, y1, o) => {
-    if (!S.guides || ROW * V.z < 22) return;
-    bx.strokeStyle = guide; bx.lineWidth = px * 1.25; bx.beginPath();
-    for (let k = Math.floor((y0 - o) / ROW); o + k * ROW < y1; k++) for (const g of [51, 153]) {
-      const y = o + k * ROW + g; if (y > y0 && y < y1) { bx.moveTo(x0, y); bx.lineTo(x1, y); }
-    }
+  const [paper, guide, on, rule, dot] = [...document.querySelectorAll('#ink i')].map(e => getComputedStyle(e).color), px = 1 / V.z;
+  // both guides are left out once the view is too far away to tell them apart
+  const lines = (x0, x1, y, n) => { // n hairlines, the first at y
+    if (S.grid !== 'lines' || LINE * V.z < 6) return;
+    bx.strokeStyle = rule; bx.lineWidth = px; bx.beginPath();
+    for (let i = 0; i < n; i++) { bx.moveTo(x0, y + i * LINE); bx.lineTo(x1, y + i * LINE); }
     bx.stroke();
   };
-  if (!paged()) { rows(V.x, V.x + W() * px, V.y, V.y + H() * px, 0); return; }
+  const dots = (x, y, cols, rows) => { // the first dot at x, y. One dot is drawn at the size it is seen, then repeated
+    if (S.grid !== 'dots' || DOT * V.z < 5) return;
+    const k = dpr() * V.z, n = Math.max(2, Math.round(DOT * k)), key = n + dot;
+    if (key !== tileKey) {
+      tile.width = tile.height = n; tileKey = key;
+      const c = tile.getContext('2d'); c.fillStyle = dot; c.beginPath(); c.arc(n / 2, n / 2, Math.max(.25 * MM * k, .7 * dpr()), 0, 2 * PI); c.fill();
+      spots = bx.createPattern(tile, 'repeat');
+    }
+    spots.setTransform(new DOMMatrix([DOT / n, 0, 0, DOT / n, x - DOT / 2, y - DOT / 2]));
+    bx.fillStyle = spots; bx.fillRect(x - DOT / 2, y - DOT / 2, cols * DOT, rows * DOT);
+  };
+  if (!paged()) {
+    const x0 = V.x, y0 = V.y, x1 = V.x + W() * px, y1 = V.y + H() * px, f = (v, u) => Math.floor(v / u) * u;
+    lines(x0, x1, f(y0, LINE), Math.ceil((y1 - y0) / LINE) + 1);
+    dots(f(x0, DOT), f(y0, DOT), Math.ceil((x1 - x0) / DOT) + 2, Math.ceil((y1 - y0) / DOT) + 2);
+    return;
+  }
   for (const s of spreads()) {
     const y = s * PITCH;
     bx.fillStyle = paper; bx.fillRect(0, y, PW * 2, PH);
-    rows(0, PW * 2, y, y + PH, y);
+    lines(0, PW * 2, y + LY, LN);
+    for (const x of [0, PW]) dots(x + DX, y + DY, DC, DR);
     bx.strokeStyle = guide; bx.lineWidth = px * 1.25; bx.beginPath(); bx.moveTo(PW, y); bx.lineTo(PW, y + PH); bx.stroke();
     if (GAP * V.z > 18) {
       bx.fillStyle = on; bx.font = `600 ${13 * px}px "Cal Sans",system-ui,sans-serif`; bx.textBaseline = 'middle';
@@ -325,17 +360,21 @@ function redraw() {
 }
 // While moving, a busy page slides as a picture and is drawn sharp again once it settles.
 const snap = document.createElement('canvas'); let snapV = null, settleT = 0, moving = false;
+function slide() { // draw the view where it is now: sharp if that is cheap, else by moving the picture
+  clearTimeout(settleT);
+  if (!snapV) { redraw(); return true; }
+  const k = V.z / snapV.z, d = dpr();
+  backdrop(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, pad.width, pad.height);
+  ctx.drawImage(snap, (snapV.x - V.x) * V.z * d, (snapV.y - V.y) * V.z * d, snap.width * k, snap.height * k);
+  where(); return false;
+}
 function moved() {
   S.fitted = false;
   if (moving) return;
   moving = true;
   requestAnimationFrame(() => {
-    moving = false; clearTimeout(settleT);
-    if (cost < 10 && !snapV) { redraw(); keepSoon(); return; }
-    const k = V.z / snapV.z, d = dpr();
-    backdrop(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, pad.width, pad.height);
-    ctx.drawImage(snap, (snapV.x - V.x) * V.z * d, (snapV.y - V.y) * V.z * d, snap.width * k, snap.height * k);
-    where(); settleT = setTimeout(() => { redraw(); keep(); }, 110);
+    moving = false; if (glideT) return;
+    if (slide()) keepSoon(); else settleT = setTimeout(() => { redraw(); keep(); }, 110);
   });
 }
 let keepT = 0; const keepSoon = () => { clearTimeout(keepT); keepT = setTimeout(keep, 300); };
@@ -344,13 +383,36 @@ function shoot() { // take the picture just before the view starts to change
   snap.width = pad.width; snap.height = pad.height; snap.getContext('2d').drawImage(pad, 0, 0); snapV = { ...V };
 }
 const zClamp = z => Math.min(24, Math.max(.06, z));
-const spot = () => { const s = Math.max(0, Math.round((V.y + H() / V.z / 2 - PH / 2) / PITCH)); return narrow() ? s * 2 + (V.x + W() / V.z / 2 > PW ? 1 : 0) : s; };
-function go(n) { // show one whole spread, or one page on a narrow phone
+const spot = () => { const s = Math.max(0, Math.round((V.y + H() / V.z / 2 - PH / 2) / PITCH)); return single() ? s * 2 + (V.x + W() / V.z / 2 > PW ? 1 : 0) : s; };
+const fitZ = () => Math.min((W() - 20) / (single() ? PW : PW * 2), (H() - 36) / PH); // room below for the page numbers
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+let glideT = 0, goal = null; // a glide under way, and the page it is heading for
+function rest() { // stop a glide where it is: something else wants the view
+  if (!glideT) return;
+  cancelAnimationFrame(glideT); glideT = 0; goal = null; S.fitted = false; redraw();
+}
+function go(n, smooth) { // one whole page, or one whole spread, in the middle of the screen. Glides there if asked
   n = Math.max(0, n);
-  const one = narrow(), w = one ? PW : PW * 2, x = one ? (n % 2) * PW : 0, y = (one ? n >> 1 : n) * PITCH;
-  V.z = Math.min((W() - 20) / w, (H() - 20) / PH);
-  V.x = x + w / 2 - W() / V.z / 2; V.y = y + PH / 2 - H() / V.z / 2;
-  S.fitted = true; S.at = n; redraw(); keep();
+  const one = single(), w = one ? PW : PW * 2, x = one ? (n % 2) * PW : 0, y = (one ? n >> 1 : n) * PITCH, z = fitZ();
+  const to = { x: x + w / 2 - W() / z / 2, y: y + PH / 2 - H() / z / 2, z }, from = { ...V }, t0 = performance.now();
+  const mid = v => [v.x + W() / v.z / 2, v.y + H() / v.z / 2], a = mid(from), b = mid(to);
+  const land = () => { glideT = 0; goal = null; Object.assign(V, to); redraw(); keep(); };
+  cancelAnimationFrame(glideT); glideT = 0; clearTimeout(settleT);
+  goal = n; S.fitted = true; S.at = n; S.one = one; // S.at counts pages or spreads: S.one says which
+  if (!smooth || still.matches || Math.hypot(b[0] - a[0], b[1] - a[1]) * V.z < 1 && Math.abs(z / V.z - 1) < .002) { land(); return; }
+  shoot();
+  const tick = now => {
+    const t = Math.min(1, Math.max(0, (now - t0) / 260)), e = 1 - (1 - t) ** 3;
+    if (t >= 1) { land(); return; }
+    V.z = from.z * (z / from.z) ** e;
+    V.x = a[0] + (b[0] - a[0]) * e - W() / V.z / 2; V.y = a[1] + (b[1] - a[1]) * e - H() / V.z / 2;
+    slide(); glideT = requestAnimationFrame(tick);
+  };
+  glideT = requestAnimationFrame(tick);
+}
+function settle() { // after a move by hand: when the view is about a page in size, come to rest on the nearest one
+  const k = V.z / fitZ();
+  if (paged() && !cur && k > .8 && k < 1.25) go(spot(), true);
 }
 function fitAll() {
   const a = [1e9, 1e9, -1e9, -1e9];
@@ -360,17 +422,21 @@ function fitAll() {
     V.z = zClamp(Math.min((W() - 48) / (a[2] - a[0]), (H() - 120) / (a[3] - a[1]), 4));
     V.x = (a[0] + a[2]) / 2 - W() / V.z / 2; V.y = (a[1] + a[3]) / 2 - H() / V.z / 2;
   }
-  redraw(); keep();
+  S.fitted = true; redraw(); keep();
 }
 function where() {
-  const n = spot(), z = Math.round(V.z * 100) + '%';
-  $('prev').hidden = $('next').hidden = !paged();
-  $('where').textContent = !paged() ? z : S.fitted ? (narrow() ? `Page ${n + 1}` : `Pages ${n * 2 + 1}–${n * 2 + 2}`) : `${narrow() ? n + 1 : n * 2 + 1 + '–' + (n * 2 + 2)}, ${z}`;
-  $('prev').disabled = n < 1;
+  const n = spot(), z = Math.round(V.z * 100) + '%', one = single();
+  $('prev').hidden = $('next').hidden = $('back').hidden = $('fwd').hidden = !paged();
+  $('where').textContent = !paged() ? z : S.fitted ? (one ? `Page ${n + 1}` : `Pages ${n * 2 + 1}–${n * 2 + 2}`) : `${one ? n + 1 : n * 2 + 1 + '–' + (n * 2 + 2)}, ${z}`;
+  $('prev').disabled = $('back').disabled = n < 1;
+  $('reset').disabled = S.fitted; // nothing to reset
 }
-$('prev').onclick = () => go(spot() - 1);
-$('next').onclick = () => go(spot() + 1);
-$('fit').onclick = () => paged() ? go(spot()) : fitAll();
+// the arrows turn one page on an upright screen and one spread on a wide one
+const here = () => goal ?? spot();
+$('prev').onclick = $('back').onclick = () => go(here() - 1, true);
+$('next').onclick = $('fwd').onclick = () => go(here() + 1, true);
+// reset puts the page back in the middle at its whole size; on the canvas it shows all the ink
+$('reset').onclick = () => paged() ? go(spot(), true) : fitAll();
 
 /* ---- lean to nib angle ---- */
 let cur = null, curId = null, curType = '', penAt = 0;
@@ -411,11 +477,11 @@ function put(e, r) {
   cur.p.push([x, y, +ang.toFixed(3)]);
   ctx.save(); world(ctx); clipPages(ctx); paint(ctx, cur, cur.p.length - 1); ctx.restore();
 }
-const fingers = new Map(); let grip = null, tap = null;
+const fingers = new Map(); let grip = null, tap = null, roamed = false;
 function hold() { // start or restart the pinch from where the two fingers are now
   if (fingers.size !== 2) { grip = null; return; }
   const [a, b] = [...fingers.values()];
-  shoot(); grip = { ...V, cx: (a.x + b.x) / 2, cy: (a.y + b.y) / 2, d: Math.max(20, Math.hypot(a.x - b.x, a.y - b.y)) };
+  rest(); shoot(); grip = { ...V, cx: (a.x + b.x) / 2, cy: (a.y + b.y) / 2, d: Math.max(20, Math.hypot(a.x - b.x, a.y - b.y)) };
 }
 function pinch() {
   const [a, b] = [...fingers.values()], cx = (a.x + b.x) / 2, cy = (a.y + b.y) / 2;
@@ -424,7 +490,7 @@ function pinch() {
     tap = null; hold(); return;
   }
   const z = zClamp(grip.z * Math.max(20, Math.hypot(a.x - b.x, a.y - b.y)) / grip.d);
-  V.x = grip.x + grip.cx / grip.z - cx / z; V.y = grip.y + grip.cy / grip.z - cy / z; V.z = z; moved();
+  V.x = grip.x + grip.cx / grip.z - cx / z; V.y = grip.y + grip.cy / grip.z - cy / z; V.z = z; moved(); roamed = true;
 }
 const local = (e, r) => ({ x: e.clientX - r.left, y: e.clientY - r.top });
 pad.addEventListener('pointerdown', e => {
@@ -433,7 +499,7 @@ pad.addEventListener('pointerdown', e => {
   const r = pad.getBoundingClientRect();
   if (e.pointerType === 'pen') {
     penAt = Date.now(); S.hasPen = true;
-    if (fingers.size) { fingers.clear(); grip = tap = null; }
+    if (fingers.size) { fingers.clear(); grip = tap = null; roamed = false; }
     if (cur && curType !== 'pen') drop();
     if (snapV || moving) { clearTimeout(settleT); redraw(); }
   } else if (e.pointerType === 'touch') {
@@ -444,6 +510,7 @@ pad.addEventListener('pointerdown', e => {
     if (S.hasPen || fingers.size > 2) return;
   }
   if (cur) return;
+  rest();
   try { pad.setPointerCapture(e.pointerId); } catch (x) {}
   curId = e.pointerId; curType = e.pointerType;
   $('hint').hidden = true; $('svgout').hidden = true; menu(false);
@@ -471,10 +538,11 @@ const lift = e => {
   if (e.type === 'pointercancel') tap = null;
   if (tap && !fingers.size) { if (Date.now() - tap.at < 300) tap.n === 3 ? step(future, past) : step(past, future); tap = null; }
   hold();
+  if (!fingers.size && roamed) { roamed = false; settle(); }
 };
 addEventListener('pointerup', lift); addEventListener('pointercancel', lift);
 pad.addEventListener('wheel', e => {
-  e.preventDefault(); if (cur) return; shoot();
+  e.preventDefault(); if (cur) return; rest(); shoot();
   const k = e.deltaMode ? 16 : 1;
   if (e.ctrlKey || e.metaKey) {
     const p = local(e, pad.getBoundingClientRect()), z = zClamp(V.z * Math.exp(-e.deltaY * k * .008));
@@ -597,7 +665,7 @@ $('lock').onclick = () => {
   sync();
 };
 $('ends').onclick = () => { S.round = !S.round; sync(); };
-$('guide').onclick = () => { S.guides = !S.guides; sync(); redraw(); };
+$('rules').onclick = e => { const b = e.target.closest('[data-g]'); if (b) { S.grid = b.dataset.g; sync(); redraw(); } };
 function menu(open) { $('deck').hidden = !open; $('more').setAttribute('aria-expanded', open); if (open) live(); }
 $('more').onclick = () => menu($('deck').hidden);
 $('surf').addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (!b || b.dataset.s === S.layout) return;
@@ -606,7 +674,8 @@ $('surf').addEventListener('click', e => { const b = e.target.closest('[data-s]'
 function sync() {
   document.querySelectorAll('#pens button').forEach((b, i) => b.setAttribute('aria-pressed', i === S.pen));
   document.querySelectorAll('#modes button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === S.mode));
-  $('ends').setAttribute('aria-pressed', S.round); $('guide').setAttribute('aria-pressed', S.guides);
+  $('ends').setAttribute('aria-pressed', S.round);
+  document.querySelectorAll('[data-g]').forEach(b => b.setAttribute('aria-pressed', b.dataset.g === S.grid));
   document.querySelectorAll('[data-s]').forEach(b => b.setAttribute('aria-pressed', b.dataset.s === S.layout));
   $('box').className = S.layout;
   $('size').value = S.size; $('sizeV').textContent = S.size;
@@ -634,15 +703,16 @@ function tip() { // seen from above: the Pencil's shaft in blue, the nib's edge 
   paint(c, { w: PENS[S.pen].thin === 1 ? 11 : 24, thin: Math.max(.13, PENS[S.pen].thin), round: S.round, p: [[18, 18, ang]] });
 }
 const shownAngle = () => ((Math.round(-ang * DEG) % 180) + 180) % 180;
-function live() { // the four pens each draw an o at the current nib angle
+function live() { // the four pens each draw an o at the current nib angle, thicker as Size goes up
   const shown = shownAngle();
   $('angle').textContent = shown + '°';
   tip();
   if ($('deck').hidden) return;
   minis.forEach((cv, i) => {
     const c = cv.getContext('2d'); prep(cv, c);
-    const p = []; for (let k = 0; k <= 40; k++) p.push([30 + 18 * Math.cos(k * PI / 20), 27 + 18 * Math.sin(k * PI / 20), ang]);
-    paint(c, { w: 12, thin: PENS[i].thin, round: S.round, p });
+    const w = 2 + S.size * .2, r = Math.min(18, 25 - w / 2), p = []; // the o shrinks a little so a thick pen stays in its box
+    for (let k = 0; k <= 40; k++) p.push([30 + r * Math.cos(k * PI / 20), 27 + r * Math.sin(k * PI / 20), ang]);
+    paint(c, { w, thin: Math.max(PENS[i].thin, .75 / w), round: S.round, p });
   });
 }
 /* ---- screen check: temporary. Says how much of the screen the Home Screen app really gets.
@@ -711,8 +781,8 @@ addEventListener('keydown', e => { if (e.key === 'Escape') hush(); });
 document.addEventListener('visibilitychange', () => { if (!document.hidden) ask(); });
 setInterval(ask, 3600000); setTimeout(ask, 3000);
 
-const ro = new ResizeObserver(() => { if (paged() && S.fitted) go(narrow() === S.one ? S.at || 0 : narrow() ? (S.at || 0) * 2 : (S.at || 0) >> 1); else redraw(); S.one = narrow(); });
-S.one = S.one ?? narrow(); sync(); ro.observe($('box')); loadArt();
+const ro = new ResizeObserver(() => { if (paged() && S.fitted) go(single() === S.one ? S.at || 0 : single() ? (S.at || 0) * 2 : (S.at || 0) >> 1); else redraw(); S.one = single(); });
+S.one = S.one ?? single(); sync(); ro.observe($('box')); loadArt();
 document.fonts?.ready.then(redraw);
 const mo = new MutationObserver(() => { redraw(); later(); }); mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { redraw(); later(); });
