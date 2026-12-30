@@ -96,6 +96,16 @@ input{display:block;width:100%;height:32px;margin:0;accent-color:var(--ink)}
 #facts{margin:0 0 8px;font:13px/1.5 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text}
 #read div{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 #read button{border-radius:12px;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ink) 22%,transparent)}
+/* a new version: wordproof.app's toast, in this page's own dress */
+#toast{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);translate:-50% 0;display:flex;align-items:center;gap:6px;width:max-content;max-width:calc(100% - 24px);padding:6px 6px 6px 18px;border-radius:28px;color:var(--ink);background:color-mix(in srgb,var(--paper) 86%,transparent);transition:opacity .2s,translate .2s}
+#toast.out{opacity:0;translate:-50% 12px;pointer-events:none}
+#toast p{flex:1;margin:0 8px 0 0;line-height:1.25}
+#toast b{display:block;font-weight:600}
+#toast span{font-size:13px;color:color-mix(in srgb,var(--ink) 62%,transparent)}
+#toast button{flex:none;border-radius:22px}
+#again{display:flex;align-items:center;gap:6px;padding:0 16px 0 12px;background:var(--ink);color:var(--paper)}
+#again svg{margin:0}
+#shut{width:44px;padding:0}
 </style>
 <section id="box" aria-label="Drawing pad">
   <h1>Wordpad</h1>
@@ -130,6 +140,11 @@ input{display:block;width:100%;height:32px;margin:0;accent-color:var(--ink)}
   <div id="surf"><button data-s="pages">Pages</button><button data-s="canvas">Canvas</button><button id="guide">Guides</button><button id="ends">Round ends</button></div>
   <div id="acts"><button id="copy">Copy view as SVG</button><button id="clear">Clear view</button><button id="check">Screen check</button></div>
     <textarea id="svgout" readonly hidden aria-label="SVG code"></textarea>
+  </div>
+  <div id="toast" class="glass out" role="status" hidden>
+    <p><b>New version available</b><span>Reload to update. The drawing is kept, undo steps are not.</span></p>
+    <button id="again"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 4v5h-5"/></svg>Reload</button>
+    <button id="shut" aria-label="Dismiss"><svg viewBox="0 0 24 24"><path d="m7 7 10 10M17 7 7 17"/></svg></button>
   </div>
   <div id="probe" hidden>
     <i id="safe"></i>
@@ -663,6 +678,38 @@ $('pcopy').onclick = () => {
 };
 addEventListener('resize', () => { if (!$('probe').hidden) probe(true); });
 if (/[?&]probe\b/.test(location.search)) probe(true);
+
+/* ---- a new version. wordproof.app's toast: say so and offer the reload. The page never
+   reloads by itself, and the toast waits for a stroke in hand to finish.
+   wordproof hears of a new version from its service worker. There is none here yet, so the
+   page asks the site for its own source and compares: a little after it opens, when it comes
+   back to the front, and hourly. Like every house toast it leaves after 3 s (held while a
+   finger is on it); it returns at the next check while the page is still the old one. ---- */
+const SELF = document.currentScript.textContent, bread = $('toast'); let src = null, askedAt = 0, toastT = 0;
+function hush() { clearTimeout(toastT); bread.classList.add('out'); toastT = setTimeout(() => bread.hidden = true, 250); }
+function news() {
+  clearTimeout(toastT);
+  if (cur) { toastT = setTimeout(news, 1000); return; } // not in the middle of a stroke
+  bread.hidden = false; bread.offsetWidth; bread.classList.remove('out');
+  toastT = setTimeout(hush, 3000);
+}
+async function ask() {
+  if (document.hidden || Date.now() - askedAt < 60000) return;
+  askedAt = Date.now();
+  try {
+    const r = await fetch(location.pathname, { cache: 'no-store' }), t = r.ok ? await r.text() : '';
+    if (!t.includes('<title>Wordpad</title>')) return; // not this page: offline, an error, a sign-in wall
+    if (src === null && t.includes(SELF)) src = t;      // the site has what is running here
+    else if (t !== src) news();
+  } catch (e) {}
+}
+bread.onpointerenter = () => clearTimeout(toastT);
+bread.onpointerleave = () => { if (!bread.classList.contains('out')) toastT = setTimeout(hush, 3000); };
+$('again').onclick = () => { if (cur) return; keep(); saveArt(); setTimeout(() => location.reload(), 200); };
+$('shut').onclick = hush;
+addEventListener('keydown', e => { if (e.key === 'Escape') hush(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) ask(); });
+setInterval(ask, 3600000); setTimeout(ask, 3000);
 
 const ro = new ResizeObserver(() => { if (paged() && S.fitted) go(narrow() === S.one ? S.at || 0 : narrow() ? (S.at || 0) * 2 : (S.at || 0) >> 1); else redraw(); S.one = narrow(); });
 S.one = S.one ?? narrow(); sync(); ro.observe($('box')); loadArt();
