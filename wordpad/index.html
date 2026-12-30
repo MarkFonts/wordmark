@@ -25,9 +25,9 @@
 --deck:light-dark(#ffd21f,#2b2609);--on:light-dark(#11110f,#ffe57a);--sel:light-dark(#11110f,#ffd21f);--onsel:light-dark(#ffd21f,#11110f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%}
-html{background:var(--deck)}
-body{margin:0;display:flex;flex-direction:column;background:var(--deck);color:var(--on);font:500 15px/1.3 "Cal Sans",system-ui,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-text-size-adjust:100%}
+/* --tall is set by the script when iOS hands the Home Screen app a page shorter than the screen */
+html{height:var(--tall,100%);background:var(--deck)}
+body{height:100%;margin:0;display:flex;flex-direction:column;background:var(--deck);color:var(--on);font:500 15px/1.3 "Cal Sans",system-ui,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-text-size-adjust:100%}
 button{font:inherit;font-weight:600;color:inherit;background:none;border:0;border-radius:8px;min-height:44px;padding:0 10px;cursor:pointer;touch-action:manipulation}
 button:disabled{opacity:.35}
 button[aria-pressed=true]{background:var(--sel);color:var(--onsel)}
@@ -60,6 +60,7 @@ box-shadow:inset 0 1px 1px light-dark(#fffc,#fff5),inset 0 0 0 1px light-dark(#f
 #lock svg{margin:0}
 #lock[aria-pressed=true]{background:var(--ink)}
 #lock[aria-pressed=true] rect{fill:currentColor}
+#lock.seek{box-shadow:0 0 0 3px var(--ink)}
 #angle{min-width:2.1em;text-align:center;font:600 20px/1 "Cal Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums}
 #tip{flex:none;width:36px;height:36px;border-radius:50%;background:var(--paper);color:var(--ink)}
 #more,#rub,#undo,#redo,#back,#fwd{flex:none;width:48px;height:48px;padding:0;border-radius:24px}
@@ -170,6 +171,26 @@ input{display:block;width:100%;height:32px;margin:0;accent-color:var(--ink)}
 {
 const $ = id => document.getElementById(id);
 const PI = Math.PI, DEG = 180 / PI;
+/* iOS gives a Home Screen app with a see-through status bar a page that starts at the top of
+   the screen but stops short of the bottom, by about the height of the status bar. What is
+   left shows as a bar of desk colour. The app fills the screen, so the page is made as tall
+   as the screen's own shape says it should be. Only on iOS, only as a Home Screen app, and
+   only for a small gap, so a window that is short on purpose is left alone. */
+let reached = 0; const reachLog = [];
+function reach() {
+  const up = matchMedia('(orientation: portrait)').matches, a = Math.min(screen.width, screen.height), b = Math.max(screen.width, screen.height);
+  // the root's own box is measured, not innerHeight: innerHeight follows the stretch and lags while the screen turns
+  const root = document.documentElement, wide = root.clientWidth, have = root.clientHeight;
+  const want = wide * (up ? b / a : a / b), gap = want - have;
+  reachLog.push([wide, have, innerHeight, Math.round(want)].join(' ')); if (reachLog.length > 6) reachLog.shift();
+  reached = navigator.standalone === true && gap > .5 && gap < want * .16 ? gap : 0;
+  root.style.setProperty('--tall', reached ? want + 'px' : '100%');
+  if (reached && (scrollX || scrollY)) scrollTo(0, 0);
+}
+// iOS shortens the page a moment after it opens and says nothing, so the pad's own resize (below) asks again
+addEventListener('resize', reach); window.visualViewport?.addEventListener('resize', reach);
+addEventListener('scroll', () => { if (reached && (scrollX || scrollY)) scrollTo(0, 0); }); // a stretched page is taller than iOS thinks: never let it slide
+reach();
 // thin = thin stroke as a share of the thick stroke. Edit these to change the pens.
 const PENS = [
   { name: 'Monoline', thin: 1 },
@@ -186,7 +207,7 @@ const LN = Math.floor(PH / LINE), LY = (PH - (LN - 1) * LINE) / 2;
 const S = { pen: 2, size: 36, mode: 'dir', off: 0, fix: 30, round: false, layout: 'pages', hasPen: false, fitted: true, view: { x: 0, y: 0, z: 1 } };
 let strokes = [], past = [], future = [], V = S.view;
 // strokes made before zoom existed had a half-pixel minimum hairline: keep their look
-const modern = a => a.map(s => s.n ? s : { ...s, thin: Math.max(s.thin, 1 / s.w), n: 1 });
+const modern = a => a.map(s => s.n || s.rub ? s : { ...s, thin: Math.max(s.thin, 1 / s.w), n: 1 });
 try { Object.assign(S, JSON.parse(localStorage.getItem('tiltnib.set') || '{}')); V = S.view; S.fix = Math.min(179, Math.max(0, S.fix)); if (S.mode !== 'fix') S.lean = S.mode; } catch (e) {}
 S.grid = S.grid || (S.guides === false ? 'none' : 'dots'); delete S.guides; // guides used to be on or off
 let db = null, artT = 0, loaded = false;
@@ -280,6 +301,11 @@ function fine(st) {
 const cache = new WeakMap(); // finished stroke -> its outline and bounds
 function made(st) {
   let m = cache.get(st);
+  if (!m && st.rub) { // a pass of the eraser: only its bounds are kept
+    const b = [1e9, 1e9, -1e9, -1e9];
+    for (const q of st.p) { b[0] = Math.min(b[0], q[0] - st.r); b[1] = Math.min(b[1], q[1] - st.r); b[2] = Math.max(b[2], q[0] + st.r); b[3] = Math.max(b[3], q[1] + st.r); }
+    cache.set(st, m = { b });
+  }
   if (!m) {
     const path = new Path2D(), f = fine(st), b = [1e9, 1e9, -1e9, -1e9];
     f.p.forEach((_, i) => shapes(f, i).forEach(h => { h.forEach((q, j) => {
@@ -353,8 +379,9 @@ function redraw() {
   const t = performance.now();
   backdrop(); prep(pad, ctx);
   ctx.save(); world(ctx); clipPages(ctx);
-  for (const s of strokes) { const m = made(s); if (inView(m.b)) ctx.fill(m.path); }
-  if (cur && !cur.erase) paint(ctx, cur);
+  // in the order they were made: a pass of the eraser takes out only the ink that was there before it
+  for (const s of strokes) { const m = made(s); if (inView(m.b)) s.rub ? wipe(ctx, s) : ctx.fill(m.path); }
+  if (cur && cur.p.length) cur.erase ? wipe(ctx, cur) : paint(ctx, cur);
   ctx.restore();
   cost = performance.now() - t; snapV = null; where();
 }
@@ -416,7 +443,7 @@ function settle() { // after a move by hand: when the view is about a page in si
 }
 function fitAll() {
   const a = [1e9, 1e9, -1e9, -1e9];
-  for (const s of strokes) { const b = made(s).b; a[0] = Math.min(a[0], b[0]); a[1] = Math.min(a[1], b[1]); a[2] = Math.max(a[2], b[2]); a[3] = Math.max(a[3], b[3]); }
+  for (const s of strokes) { if (s.rub) continue; const b = made(s).b; a[0] = Math.min(a[0], b[0]); a[1] = Math.min(a[1], b[1]); a[2] = Math.max(a[2], b[2]); a[3] = Math.max(a[3], b[3]); }
   if (!strokes.length) { V.x = V.y = 0; V.z = 1; }
   else {
     V.z = zClamp(Math.min((W() - 48) / (a[2] - a[0]), (H() - 120) / (a[3] - a[1]), 4));
@@ -450,12 +477,12 @@ function lean(e) {
   return { tilt: 90 - alt * DEG, az };
 }
 let held = null; // how the Pencil itself is leaning, for the preview
-function aim(e, snap) {
+function aim(e, snap, mode = S.mode) {
   if (e.pointerType === 'pen') { held = lean(e); later(); }
-  if (e.pointerType !== 'pen' || S.mode === 'fix') { setAng(-S.fix / DEG); return; }
+  if (e.pointerType !== 'pen' || mode === 'fix') { setAng(-S.fix / DEG); return; }
   const { tilt, az } = lean(e);
   let a, k = .4;
-  if (S.mode === 'dir') {               // the nib's edge sits square to the way the Pencil leans
+  if (mode === 'dir') {               // the nib's edge sits square to the way the Pencil leans
     a = az + PI / 2 - S.off / DEG;
     k *= Math.min(1, Math.max(0, (tilt - 4) / 14)); // direction means little when the Pencil is upright
     if (snap && tilt > 6) k = 1;
@@ -468,9 +495,11 @@ function setAng(a) { ang = a; vx = Math.cos(2 * a); vy = Math.sin(2 * a); later(
 /* ---- pointer input: the Pencil draws, two fingers move and zoom ---- */
 function put(e, r) {
   const q = V.z > 2 ? 3 : 2, x = +(V.x + (e.clientX - r.left) / V.z).toFixed(q), y = +(V.y + (e.clientY - r.top) / V.z).toFixed(q), l = cur.p[cur.p.length - 1];
-  if (cur.erase) { // the eraser has no nib: it rubs from where it was to where it is
-    erase(cur.at || [x, y], [x, y]); cur.at = [x, y];
+  if (cur.erase) { // the eraser has no nib: it rubs out a round path, and only where it goes
     ring.hidden = false; ring.style.transform = `translate(${e.clientX - r.left}px,${e.clientY - r.top}px)`;
+    if (l && Math.hypot(x - l[0], y - l[1]) * V.z < .8) return;
+    cur.p.push([x, y]);
+    ctx.save(); world(ctx); clipPages(ctx); wipe(ctx, cur, cur.p.length - 1); ctx.restore();
     return;
   }
   if (l && Math.hypot(x - l[0], y - l[1]) * V.z < .8 && Math.abs(turnBy(l[2], ang)) < .02) return;
@@ -500,7 +529,7 @@ pad.addEventListener('pointerdown', e => {
   if (e.pointerType === 'pen') {
     penAt = Date.now(); S.hasPen = true;
     if (fingers.size) { fingers.clear(); grip = tap = null; roamed = false; }
-    if (cur && curType !== 'pen') drop();
+    if (cur && curType !== 'pen') { drop(); redraw(); }
     if (snapV || moving) { clearTimeout(settleT); redraw(); }
   } else if (e.pointerType === 'touch') {
     if ((cur && curType === 'pen') || Date.now() - penAt < 400) return; // a palm beside the Pencil
@@ -518,7 +547,7 @@ pad.addEventListener('pointerdown', e => {
   aim(e, true);
   ctx.fillStyle = getComputedStyle(pad).color;
   // the pen's size is a size on screen, whatever the zoom
-  cur = rubbing ? { erase: 1, base: strokes, hit: 0, at: null, p: [] }
+  cur = rubbing ? { erase: 1, r: +(RUB / V.z).toFixed(3), p: [] }
     : { w: +(S.size / V.z).toFixed(3), thin: Math.max(PENS[S.pen].thin, 1 / S.size), round: S.round, n: 1, p: [] };
   put(e, r);
 });
@@ -558,9 +587,10 @@ function end(e) {
   const s = cur; cur = null;
   penAt = curType === 'pen' ? Date.now() : penAt;
   if (!s.erase) commit(strokes.concat(s));
-  else { // one pass of the eraser is one step of undo
+  else { // one pass of the eraser is one step of undo, and a pass that met no ink is no step at all
     ring.hidden = true;
-    if (s.hit) { const left = strokes; strokes = s.base; commit(left); }
+    const it = { rub: 1, r: s.r, p: s.p }, next = clean(strokes.concat(it), it);
+    if (!same(next, strokes)) commit(next);
   }
   redraw();
 }
@@ -574,37 +604,63 @@ function commit(next) { past.push(strokes); future = []; strokes = next; if (pas
 function step(from, to) { if (!from.length || cur) return; to.push(strokes); strokes = from.pop(); redraw(); sync(); }
 $('undo').onclick = () => step(past, future);
 $('redo').onclick = () => step(future, past);
-$('clear').onclick = () => { const left = strokes.filter(s => !inView(made(s).b)); if (left.length < strokes.length) { commit(left); redraw(); } };
+$('clear').onclick = () => { const left = clean(strokes.filter(s => s.rub || !inView(made(s).b))); if (left.length < strokes.length) { commit(left); redraw(); } };
 addEventListener('keydown', e => {
   if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); e.shiftKey ? step(future, past) : step(past, future); }
 });
 
-/* ---- copy as SVG: one path per stroke, overlaps kept. Takes what is in view. ---- */
+/* ---- copy as SVG: one path per stroke, overlaps kept. Takes what is in view.
+   Where the eraser has shaved ink, the strokes before it sit in a group with a mask. ---- */
 function svg() {
-  let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
-  const paths = strokes.filter(s => inView(made(s).b)).map(fine).map(s => '<path d="' + s.p.map((_, i) => shapes(s, i).map(h => 'M' + h.map(v => {
-    x0 = Math.min(x0, v[0]); y0 = Math.min(y0, v[1]); x1 = Math.max(x1, v[0]); y1 = Math.max(y1, v[1]);
-    return v[0].toFixed(2) + ' ' + v[1].toFixed(2);
-  }).join('L') + 'Z').join('')).join('') + '"/>').join('\n');
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${[x0, y0, x1 - x0, y1 - y0].map(n => n.toFixed(1)).join(' ')}">\n${paths}\n</svg>`;
+  const bb = [1e9, 1e9, -1e9, -1e9], n2 = v => v.toFixed(2);
+  const path = s => '<path d="' + s.p.map((_, i) => shapes(s, i).map(h => 'M' + h.map(v => {
+    bb[0] = Math.min(bb[0], v[0]); bb[1] = Math.min(bb[1], v[1]); bb[2] = Math.max(bb[2], v[0]); bb[3] = Math.max(bb[3], v[1]);
+    return n2(v[0]) + ' ' + n2(v[1]);
+  }).join('L') + 'Z').join('')).join('') + '"/>\n';
+  let body = '', masks = [], open = false;
+  for (const s of strokes) {
+    if (!s.rub) { if (inView(made(s).b)) { body += path(made(s).f); open = false; } continue; }
+    if (!body || !meets(made(s).b, bb)) continue;
+    const line = `<polyline points="${s.p.concat(s.p.length < 2 ? [[s.p[0][0] + .01, s.p[0][1]]] : []).map(q => n2(q[0]) + ',' + n2(q[1])).join(' ')}" stroke-width="${n2(s.r * 2)}"/>`;
+    if (open) masks[masks.length - 1] += line; // passes one after another share a mask
+    else { masks.push(line); body = `<g mask="url(#rub${masks.length})">\n${body}</g>\n`; open = true; }
+  }
+  const box = [bb[0], bb[1], bb[2] - bb[0], bb[3] - bb[1]].map(n => n.toFixed(1)), [x, y, w, h] = box;
+  const defs = masks.length ? '<defs>\n' + masks.map((m, i) => `<mask id="rub${i + 1}" maskUnits="userSpaceOnUse" x="${x}" y="${y}" width="${w}" height="${h}"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#fff"/><g fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round">${m}</g></mask>\n`).join('') + '</defs>\n' : '';
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${box.join(' ')}">\n${defs}${body}</svg>`;
 }
 let noteT;
 $('copy').onclick = () => {
-  if (!strokes.some(s => inView(made(s).b))) { $('copy').textContent = 'Nothing in view'; clearTimeout(noteT); noteT = setTimeout(() => $('copy').textContent = 'Copy view as SVG', 1500); return; }
+  if (!strokes.some(s => !s.rub && inView(made(s).b))) { $('copy').textContent = 'Nothing in view'; clearTimeout(noteT); noteT = setTimeout(() => $('copy').textContent = 'Copy view as SVG', 1500); return; }
   const t = svg(), b = $('copy'), fail = () => { const o = $('svgout'); o.value = t; o.hidden = false; o.focus(); o.select(); };
   try { navigator.clipboard.writeText(t).then(() => { b.textContent = 'Copied'; clearTimeout(noteT); noteT = setTimeout(() => b.textContent = 'Copy view as SVG', 1500); }, fail); } catch (e) { fail(); }
 };
 
-/* ---- eraser: round, one size on screen, no nib. It removes the ink it touches and cuts a
-   stroke in two where it crosses. A cut stroke keeps its smoothed points (e: 1), so the ink
-   that is left does not move. One pass of the eraser is one step of undo. ---- */
-const RUB = 14, ring = $('ring'); let rubbing = false, drawT = 0;
+/* ---- eraser: round, one size on screen, no nib. A pass of the eraser is kept in the list of
+   strokes, in its place in time, as the path it took: { rub: 1, r, p: [[x, y], ...] }. Drawing
+   the list in order, each pass rubs out whatever ink came before it and only where it went, so
+   a thick stroke can be shaved or notched. When the Pencil lifts, every piece of a stroke that
+   has been rubbed out entirely is deleted (the stroke is cut there; what is left keeps its
+   smoothed points, e: 1, and does not move), and a pass that no longer rubs any ink is dropped.
+   One pass is one step of undo. ---- */
+const RUB = 14, ring = $('ring'); let rubbing = false;
 ring.style.width = ring.style.height = RUB * 2 + 'px'; ring.style.margin = -RUB + 'px';
+function wipe(c, it, from = 0) { // rub out along the pass, from point `from` on
+  const p = it.p, i0 = Math.max(0, from - 1);
+  c.save(); c.globalCompositeOperation = 'destination-out'; c.lineWidth = it.r * 2; c.lineCap = c.lineJoin = 'round';
+  c.beginPath(); c.moveTo(p[i0][0], p[i0][1]);
+  for (let i = i0 + 1; i < p.length; i++) c.lineTo(p[i][0], p[i][1]);
+  if (p.length - i0 < 2) c.lineTo(p[i0][0] + .01, p[i0][1]); // a dab
+  c.stroke(); c.restore();
+}
 const dist = (p, a, b) => { // from point p to the line a-b
   const vx = b[0] - a[0], vy = b[1] - a[1], l = vx * vx + vy * vy, t = l ? Math.max(0, Math.min(1, ((p[0] - a[0]) * vx + (p[1] - a[1]) * vy) / l)) : 0;
   return Math.hypot(p[0] - a[0] - t * vx, p[1] - a[1] - t * vy);
 };
 const side = (a, b, c) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
+const meets = (a, b) => a[2] >= b[0] && a[0] <= b[2] && a[3] >= b[1] && a[1] <= b[3];
+const same = (a, b) => a.length === b.length && a.every((v, i) => v === b[i]);
+const boxOf = hs => { const b = [1e9, 1e9, -1e9, -1e9]; for (const h of hs) for (const v of h) { b[0] = Math.min(b[0], v[0]); b[1] = Math.min(b[1], v[1]); b[2] = Math.max(b[2], v[0]); b[3] = Math.max(b[3], v[1]); } return b; };
 function touches(h, a, b, r) { // does the eraser, moving from a to b, reach the outline h?
   let pos = 0, neg = 0;
   for (let i = 0; i < h.length; i++) {
@@ -615,36 +671,78 @@ function touches(h, a, b, r) { // does the eraser, moving from a to b, reach the
   }
   return h.length > 2 && (!pos || !neg); // a is inside the outline
 }
-function cut(s, f, a, b, r) { // the pieces of stroke s that the eraser leaves, or null if it missed
-  const n = f.p.length, gone = new Uint8Array(n), split = new Uint8Array(n); let any = 0;
-  for (let i = 0; i < n; i++) {
-    const p = f.p[i], o = f.p[i - 1];
-    if (dist(p, a, b) > r + s.w * .75 + (o ? Math.hypot(p[0] - o[0], p[1] - o[1]) : 0)) continue;
-    if (touches(hull(nib(p[0], p[1], p[2], s.w, s.thin, s.round)), a, b, r)) gone[i] = any = 1;
-    if (o && (gone[i] || gone[i - 1] || shapes(f, i).some(h => touches(h, a, b, r)))) split[i] = any = 1;
+function legs(rubs, b) { // the stretches of these passes that could reach the box b, as [from, to, radius]
+  const out = [];
+  for (const it of rubs) for (let i = it.p.length > 1 ? 1 : 0; i < it.p.length; i++) {
+    const a = it.p[Math.max(0, i - 1)], q = it.p[i], r = it.r;
+    if (Math.max(a[0], q[0]) + r < b[0] || Math.min(a[0], q[0]) - r > b[2] || Math.max(a[1], q[1]) + r < b[1] || Math.min(a[1], q[1]) - r > b[3]) continue;
+    out.push([a, q, r]);
+  }
+  return out;
+}
+function covered(h, ls, b) { // is the whole of outline h rubbed out? Judged at its corners, along its edges and at points inside
+  let r = 1e9; for (const l of ls) r = Math.min(r, l[2]);
+  const st = Math.max(r / 5, Math.sqrt((b[2] - b[0]) * (b[3] - b[1]) / 600)), slack = st / 2; // a little short of the eraser's edge, so nothing seen is taken
+  const under = p => { for (const l of ls) if (dist(p, l[0], l[1]) <= l[2] - slack) return true; return false; };
+  for (const v of h) if (!under(v)) return false;
+  for (let i = 0; i < h.length; i++) {
+    const v = h[i], w = h[(i + 1) % h.length], n = Math.ceil(Math.hypot(w[0] - v[0], w[1] - v[1]) / st);
+    for (let j = 1; j < n; j++) if (!under([v[0] + (w[0] - v[0]) * j / n, v[1] + (w[1] - v[1]) * j / n])) return false;
+  }
+  for (let x = b[0] + st / 2; x < b[2]; x += st) for (let y = b[1] + st / 2; y < b[3]; y += st) {
+    let pos = 0, neg = 0;
+    for (let i = 0; i < h.length && !(pos && neg); i++) { const k = side(h[i], h[(i + 1) % h.length], [x, y]); if (k > 0) pos++; else if (k < 0) neg++; }
+    if (!(pos && neg) && !under([x, y])) return false;
+  }
+  return true;
+}
+const near = (f, i, w, b) => { // could the piece of stroke ending at point i reach the box b?
+  const p = f.p[i], o = f.p[i - 1], m = w * .75 + (o ? Math.hypot(p[0] - o[0], p[1] - o[1]) : 0);
+  return p[0] + m >= b[0] && p[0] - m <= b[2] && p[1] + m >= b[1] && p[1] - m <= b[3];
+};
+function trim(s, rubs, fb) { // what is left of stroke s under these passes: null if nothing changed, else its pieces
+  const f = made(s).f, n = f.p.length, gone = new Uint8Array(n); let any = 0;
+  for (let i = n > 1 ? 1 : 0; i < n; i++) {
+    if (!near(f, i, s.w, fb)) continue;
+    const hs = shapes(f, i), b = boxOf(hs), ls = legs(rubs, b);
+    if (ls.length && hs.every(h => covered(h, ls, boxOf([h])))) gone[i] = any = 1;
   }
   if (!any) return null;
-  const parts = []; let run = [];
-  for (let i = 0; i < n; i++) {
-    if ((gone[i] || split[i]) && run.length) { parts.push(run); run = []; }
-    if (!gone[i]) run.push([+f.p[i][0].toFixed(3), +f.p[i][1].toFixed(3), +f.p[i][2].toFixed(4)]);
-  }
-  if (run.length) parts.push(run);
-  return parts.map(p => ({ ...s, p, e: 1 }));
+  const parts = []; let run = [f.p[0]];
+  for (let i = 1; i < n; i++) { if (gone[i]) { if (run.length > 1) parts.push(run); run = []; } run.push(f.p[i]); }
+  if (run.length > 1) parts.push(run); // a point left on its own lay inside a piece that is gone
+  return parts.map(p => ({ ...s, p: p.map(q => [+q[0].toFixed(3), +q[1].toFixed(3), +q[2].toFixed(4)]), e: 1 }));
 }
-function erase(a, b) { // a and b in page units
-  const r = RUB / V.z, x0 = Math.min(a[0], b[0]) - r, y0 = Math.min(a[1], b[1]) - r, x1 = Math.max(a[0], b[0]) + r, y1 = Math.max(a[1], b[1]) + r;
-  let out = null;
-  strokes.forEach((s, i) => {
-    const m = made(s), parts = m.b[2] < x0 || m.b[0] > x1 || m.b[3] < y0 || m.b[1] > y1 ? null : cut(s, m.f, a, b, r);
-    if (parts) { out = out || strokes.slice(0, i); out.push(...parts); } else if (out) out.push(s);
+function reaches(it, s) { // does this pass of the eraser rub any of stroke s?
+  const m = made(s), b = made(it).b;
+  if (!meets(m.b, b)) return false;
+  const ls = legs([it], m.b);
+  for (let i = m.f.p.length > 1 ? 1 : 0; i < m.f.p.length; i++) {
+    if (!near(m.f, i, s.w, b)) continue;
+    for (const h of shapes(m.f, i)) for (const l of ls) if (touches(h, l[0], l[1], l[2])) return true;
+  }
+  return false;
+}
+// Tidies a list of strokes. With `fresh`, the pass just made: ink it finished off is deleted first.
+function clean(list, fresh) {
+  const fb = fresh && made(fresh).b; let out = list;
+  if (fresh) {
+    out = [];
+    list.forEach((s, i) => {
+      const b = !s.rub && made(s).b, rubs = b && meets(b, fb) ? list.slice(i + 1).filter(t => t.rub && meets(made(t).b, b)) : [];
+      const parts = rubs.length ? trim(s, rubs, fb) : null;
+      if (parts) out.push(...parts); else out.push(s);
+    });
+  }
+  const ink = [];
+  return out.filter(s => { // a pass stays only while there is ink before it for it to rub
+    if (!s.rub) { ink.push(s); return true; }
+    if (fresh && !meets(made(s).b, fb)) return true; // nothing changed over there
+    return ink.some(t => reaches(s, t));
   });
-  if (!out) return;
-  strokes = out; cur.hit = 1;
-  if (!drawT) drawT = requestAnimationFrame(() => { drawT = 0; redraw(); });
 }
 function drop() { // give up the stroke, or the erasing, in hand
-  if (cur && cur.erase) { strokes = cur.base; ring.hidden = true; }
+  if (cur && cur.erase) ring.hidden = true;
   cur = null;
 }
 $('rub').onclick = () => { rubbing = !rubbing; sync(); };
@@ -659,11 +757,40 @@ $('turn').oninput = e => { const v = +e.target.value; if (S.mode !== 'fix') setA
 // touching the override locks the nib; choosing a lean mode lets it go
 $('over').oninput = e => { S.mode = 'fix'; S.fix = +e.target.value; setAng(-S.fix / DEG); sync(); };
 // the lock holds the nib at the angle it has right now, also in the middle of a stroke
-$('lock').onclick = () => {
-  if (S.mode === 'fix') S.mode = S.lean || 'dir';
-  else { S.lean = S.mode; S.mode = 'fix'; S.fix = shownAngle(); setAng(-S.fix / DEG); }
-  sync();
+const lockBtn = $('lock'); let seek = null, seekAt = 0;
+function lockNow() { S.lean = S.mode === 'fix' ? S.lean || 'dir' : S.mode; S.mode = 'fix'; S.fix = shownAngle(); setAng(-S.fix / DEG); sync(); }
+lockBtn.onclick = () => {
+  if (performance.now() - seekAt < 600) return; // the Pencil's own press has been dealt with below
+  if (S.mode === 'fix') { S.mode = S.lean || 'dir'; sync(); } else lockNow();
 };
+/* Press the Pencil on the lock and lean it: the nib in the button follows, with no ink on the
+   page, and lifting locks the nib there. It starts once the press has lasted a moment or the
+   Pencil has leaned a little; a plain tap still only turns the lock on or off. */
+const SEEK_MS = 350, SEEK_TILT = 5, SEEK_AZ = .2;
+function seeking(e) {
+  const l = lean(e), d = Math.abs(Math.atan2(Math.sin(l.az - seek.az), Math.cos(l.az - seek.az)));
+  if (!seek.on && (performance.now() - seek.t > SEEK_MS || Math.abs(l.tilt - seek.tilt) > SEEK_TILT || (Math.min(l.tilt, seek.tilt) > 8 && d > SEEK_AZ))) {
+    seek.on = true; lockBtn.classList.add('seek'); aim(e, true, seek.mode); return;
+  }
+  seek.on ? aim(e, false, seek.mode) : (held = l, later());
+}
+lockBtn.addEventListener('pointerdown', e => {
+  if (e.pointerType !== 'pen' || cur || seek) return;
+  penAt = Date.now(); S.hasPen = true;
+  try { lockBtn.setPointerCapture(e.pointerId); } catch (x) {}
+  const l = lean(e);
+  seek = { id: e.pointerId, t: performance.now(), tilt: l.tilt, az: l.az, was: ang, on: false, last: e, mode: S.mode === 'fix' ? S.lean || 'dir' : S.mode };
+  seek.tick = setInterval(() => { if (seek && !seek.on) seeking(seek.last); }, 120); // a Pencil held dead still sends nothing
+});
+lockBtn.addEventListener('pointermove', e => { if (seek && e.pointerId === seek.id) { penAt = Date.now(); seek.last = e; seeking(e); } });
+function sought(e) {
+  if (!seek || e.pointerId !== seek.id) return;
+  const k = seek; seek = null; clearInterval(k.tick); lockBtn.classList.remove('seek'); penAt = Date.now(); seekAt = performance.now();
+  if (e.type === 'pointercancel') { setAng(k.was); return; }
+  if (k.on) lockNow(); // found by leaning: hold it there
+  else if (S.mode === 'fix') { S.mode = S.lean || 'dir'; sync(); } else lockNow(); // a plain tap
+}
+lockBtn.addEventListener('pointerup', sought); lockBtn.addEventListener('pointercancel', sought);
 $('ends').onclick = () => { S.round = !S.round; sync(); };
 $('rules').onclick = e => { const b = e.target.closest('[data-g]'); if (b) { S.grid = b.dataset.g; sync(); redraw(); } };
 function menu(open) { $('deck').hidden = !open; $('more').setAttribute('aria-expanded', open); if (open) live(); }
@@ -685,7 +812,7 @@ function sync() {
   $('turn').value = S.off; $('turnV').textContent = S.off + '°'; $('turn').parentNode.className = fix ? 'off' : '';
   $('over').value = S.fix; $('overV').textContent = fix ? S.fix + '°' : 'Off'; $('over').parentNode.className = fix ? '' : 'off';
   $('undo').disabled = !past.length; $('redo').disabled = !future.length;
-  $('clear').disabled = $('copy').disabled = !strokes.length;
+  $('clear').disabled = $('copy').disabled = !strokes.some(s => !s.rub);
   if (strokes.length) $('hint').hidden = true;
   save(); later();
 }
@@ -732,6 +859,10 @@ function probe(open) {
     'page             ' + innerWidth + ' x ' + innerHeight + (tall ? ' portrait' : ' landscape'),
     'screen           ' + sw + ' x ' + sh,
     'screen - page    ' + n(sw - innerWidth) + ' wide, ' + n(sh - innerHeight) + ' tall',
+    'page stretched   ' + (reached ? n(reached) + ' pt, to reach the bottom of the screen' : 'no'),
+    'pad              ' + W() + ' x ' + H(),
+    'html, body       ' + document.documentElement.clientHeight + ', ' + document.body.clientHeight + ' tall; --tall ' + document.documentElement.style.getPropertyValue('--tall'),
+    'measured         ' + reachLog.join(' | ') + '  (wide, tall, innerHeight, wanted)',
     'visible area     ' + (vv ? n(vv.width) + ' x ' + n(vv.height) + ' at ' + n(vv.offsetLeft) + ', ' + n(vv.offsetTop) : 'not reported'),
     'safe area        ' + ['Top', 'Right', 'Bottom', 'Left'].map(k => k.toLowerCase() + ' ' + n(parseFloat(cs['padding' + k]) || 0)).join(', '),
     'buttons start    ' + n($('chrome').getBoundingClientRect().top) + ' pt below the page top',
@@ -781,7 +912,7 @@ addEventListener('keydown', e => { if (e.key === 'Escape') hush(); });
 document.addEventListener('visibilitychange', () => { if (!document.hidden) ask(); });
 setInterval(ask, 3600000); setTimeout(ask, 3000);
 
-const ro = new ResizeObserver(() => { if (paged() && S.fitted) go(single() === S.one ? S.at || 0 : single() ? (S.at || 0) * 2 : (S.at || 0) >> 1); else redraw(); S.one = single(); });
+const ro = new ResizeObserver(() => { reach(); if (paged() && S.fitted) go(single() === S.one ? S.at || 0 : single() ? (S.at || 0) * 2 : (S.at || 0) >> 1); else redraw(); S.one = single(); });
 S.one = S.one ?? single(); sync(); ro.observe($('box')); loadArt();
 document.fonts?.ready.then(redraw);
 const mo = new MutationObserver(() => { redraw(); later(); }); mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
