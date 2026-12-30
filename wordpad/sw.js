@@ -7,8 +7,8 @@
 
    FILES is everything the page needs besides itself: keep it in step with FILES in
    .github/workflows/deploy-wordpad.yml (the deploy checks this). */
-const CACHE = 'wordpad-1';
-const FILES = ['manifest.webmanifest', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'favicon.svg', 'favicon.png', 'CalSans-2.021.woff2'];
+const CACHE = 'wordpad-3';
+const FILES = ['manifest.webmanifest', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'favicon.svg', 'favicon.png', 'CalSans-2.021.woff2', 'CalSansNumerals-draft13c.woff2'];
 const HOME = new URL('./', location).pathname; // /wordpad/
 const ours = text => text.includes('<title>Wordpad</title>'); // not a sign-in wall or an error page
 
