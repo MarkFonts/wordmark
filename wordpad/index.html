@@ -15,16 +15,18 @@
 <meta name="theme-color" content="#ffd21f" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#2b2609" media="(prefers-color-scheme: dark)">
 <meta name="claude:search" content="A full-screen broad-nib lettering pad for Apple Pencil. Leaning the Pencil rotates the nib while you draw on endless 5 by 8.5 inch page spreads or an infinite canvas. Pinch to zoom; the pen keeps its thickness on screen. Four pens run from monoline to sharp thick-and-thin. White pages on a pencil-yellow desk, with floating glass buttons. Also called a calligraphy sketchbook or tilt pen.">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cal+Sans&family=Instrument+Sans:wght@500;600&display=swap">
+<link rel="preload" href="CalSans-2.021.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+/* All type is Cal Sans 2.021, served with the page: the lean upright variable build (calsans-cossui).
+   Its optical size follows the type size by itself; the other axes stay at their defaults. */
+@font-face{font-family:"Cal Sans";src:url(CalSans-2.021.woff2) format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
 :root{color-scheme:light dark;--paper:light-dark(#fff,#151513);--ink:light-dark(#11110f,#f6f3e6);--guide:light-dark(#b9c9e8,#38445c);
 --deck:light-dark(#ffd21f,#2b2609);--on:light-dark(#11110f,#ffe57a);--sel:light-dark(#11110f,#ffd21f);--onsel:light-dark(#ffd21f,#11110f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 html{background:var(--deck)}
-body{margin:0;display:flex;flex-direction:column;background:var(--deck);color:var(--on);font:500 15px/1.3 "Instrument Sans",system-ui,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-text-size-adjust:100%}
+body{margin:0;display:flex;flex-direction:column;background:var(--deck);color:var(--on);font:500 15px/1.3 "Cal Sans",system-ui,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-text-size-adjust:100%}
 button{font:inherit;font-weight:600;color:inherit;background:none;border:0;border-radius:8px;min-height:44px;padding:0 10px;cursor:pointer;touch-action:manipulation}
 button:disabled{opacity:.35}
 button[aria-pressed=true]{background:var(--sel);color:var(--onsel)}
@@ -42,6 +44,7 @@ h1{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:ins
 #pad{cursor:crosshair}
 #ink i{display:none}
 #hint{position:absolute;inset:44% 24px auto;margin:0 auto;max-width:32ch;text-align:center;pointer-events:none;font-size:16px}
+#ring{position:absolute;left:0;top:0;border-radius:50%;pointer-events:none;box-shadow:0 0 0 1.5px var(--ink),0 0 0 3px color-mix(in srgb,var(--paper) 70%,transparent)}
 button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
 :focus-visible{outline-color:var(--ink)}
 svg{width:22px;height:22px;display:block;margin:auto;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
@@ -54,9 +57,9 @@ box-shadow:inset 0 1px 1px light-dark(#fffc,#fff5),inset 0 0 0 1px light-dark(#f
 #lock svg{margin:0}
 #lock[aria-pressed=true]{background:var(--ink)}
 #lock[aria-pressed=true] rect{fill:currentColor}
-#angle{min-width:2.1em;text-align:center;font:400 20px/1 "Cal Sans","Instrument Sans",sans-serif;font-variant-numeric:tabular-nums}
+#angle{min-width:2.1em;text-align:center;font:600 20px/1 "Cal Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums}
 #tip{flex:none;width:36px;height:36px;border-radius:50%;background:var(--paper);color:var(--ink)}
-#more{width:48px;height:48px;padding:0;border-radius:24px}
+#more,#rub,#undo,#redo{flex:none;width:48px;height:48px;padding:0;border-radius:24px}
 #more svg{transition:transform .2s}
 #more[aria-expanded=true] svg{transform:rotate(180deg)}
 #deck{position:absolute;top:calc(env(safe-area-inset-top,0px) + 64px);left:max(12px,env(safe-area-inset-left,0px));width:min(480px,calc(100% - 24px));max-height:calc(100% - env(safe-area-inset-top,0px) - 76px);overflow-y:auto;display:grid;gap:8px;padding:12px;border-radius:24px;background:color-mix(in srgb,var(--paper) 72%,transparent)}
@@ -86,7 +89,7 @@ input{display:block;width:100%;height:32px;margin:0;accent-color:var(--ink)}
 #probe{position:fixed;inset:0;pointer-events:none;color:var(--ink)}
 #safe{position:fixed;visibility:hidden;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
 #rule{position:fixed;top:0;left:0;right:0;height:2px;background:var(--ink)}
-#rule b{position:fixed;left:70%;width:10px;height:1px;background:var(--ink);font:600 11px/1 "Instrument Sans",system-ui,sans-serif}
+#rule b{position:fixed;left:70%;width:10px;height:1px;background:var(--ink);font:600 11px/1 "Cal Sans",system-ui,sans-serif}
 #rule b[data-n]{width:22px}
 #rule b[data-n]::after{content:attr(data-n);position:absolute;left:28px;top:-5px}
 #read{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(440px,calc(100% - 24px));padding:12px;border-radius:24px;pointer-events:auto;background:color-mix(in srgb,var(--paper) 86%,transparent)}
@@ -100,14 +103,16 @@ input{display:block;width:100%;height:32px;margin:0;accent-color:var(--ink)}
   <canvas id="bg"></canvas>
   <canvas id="pad"></canvas>
   <p id="hint">Draw with the Pencil. Two fingers move and zoom, and a two-finger tap undoes.</p>
+  <i id="ring" hidden></i>
   <div id="chrome">
     <button id="lock" class="glass" aria-pressed="false" aria-label="Lock nib angle"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path id="bow" d="M8 11V7a4 4 0 0 1 7.6-1.7"/></svg><span id="angle">30°</span><canvas id="tip"></canvas></button>
     <button id="more" class="glass" aria-label="Tools" aria-expanded="false" aria-controls="deck"><svg viewBox="0 0 24 24"><path d="m6 9.5 6 6 6-6"/></svg></button>
+    <button id="rub" class="glass" aria-pressed="false" aria-label="Eraser"><svg viewBox="0 0 24 24"><path d="M9 20 4 15a2 2 0 0 1 0-2.8l8.6-8.6a2 2 0 0 1 2.8 0l5 5a2 2 0 0 1 0 2.8L12 20zM8 8.5l7.5 7.5M9 20h12"/></svg></button>
+    <button id="undo" class="glass" aria-label="Undo"><svg viewBox="0 0 24 24"><path d="M9 5 4 10l5 5M4 10h10a5 5 0 0 1 0 10h-3"/></svg></button>
+    <button id="redo" class="glass" aria-label="Redo"><svg viewBox="0 0 24 24"><path d="m15 5 5 5-5 5M20 10H10a5 5 0 0 0 0 10h3"/></svg></button>
   </div>
   <div id="deck" class="glass" role="group" aria-label="Tools" hidden>
     <div id="nav">
-      <button id="undo" aria-label="Undo"><svg viewBox="0 0 24 24"><path d="M9 5 4 10l5 5M4 10h10a5 5 0 0 1 0 10h-3"/></svg></button>
-      <button id="redo" aria-label="Redo"><svg viewBox="0 0 24 24"><path d="m15 5 5 5-5 5M20 10H10a5 5 0 0 0 0 10h3"/></svg></button>
       <button id="prev" aria-label="Previous pages"><svg viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg></button>
       <span id="where"></span>
       <button id="next" aria-label="Next pages"><svg viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></svg></button>
@@ -225,7 +230,7 @@ function paint(c, st, from = 0) {
 // Rounds off the corners between samples: a smooth curve through the recorded points, turning as it goes.
 function fine(st) {
   const p = st.p.map(q => q.slice()), n = p.length;
-  if (n < 3) return st;
+  if (st.e || n < 3) return st; // a stroke the eraser has cut already holds its smoothed points
   for (let i = 1; i < n; i++) p[i][2] = p[i - 1][2] + turnBy(p[i - 1][2], p[i][2]);
   const d = p.map((q, i) => i ? Math.hypot(q[0] - p[i - 1][0], q[1] - p[i - 1][1]) || 1e-6 : 0);
   const v = p.map((q, i) => { const a = p[Math.max(0, i - 1)], b = p[Math.min(n - 1, i + 1)], l = (d[i] || 0) + (d[i + 1] || 0) || 1; return [0, 1, 2].map(k => (b[k] - a[k]) / l); });
@@ -248,7 +253,7 @@ function made(st) {
       j ? path.lineTo(q[0], q[1]) : path.moveTo(q[0], q[1]);
       b[0] = Math.min(b[0], q[0]); b[1] = Math.min(b[1], q[1]); b[2] = Math.max(b[2], q[0]); b[3] = Math.max(b[3], q[1]);
     }); path.closePath(); }));
-    cache.set(st, m = { path, b });
+    cache.set(st, m = { path, b, f });
   }
   return m;
 }
@@ -286,7 +291,7 @@ function backdrop() {
     rows(0, PW * 2, y, y + PH, y);
     bx.strokeStyle = guide; bx.lineWidth = px * 1.25; bx.beginPath(); bx.moveTo(PW, y); bx.lineTo(PW, y + PH); bx.stroke();
     if (GAP * V.z > 18) {
-      bx.fillStyle = on; bx.font = `600 ${13 * px}px "Instrument Sans",system-ui,sans-serif`; bx.textBaseline = 'middle';
+      bx.fillStyle = on; bx.font = `600 ${13 * px}px "Cal Sans",system-ui,sans-serif`; bx.textBaseline = 'middle';
       bx.textAlign = 'left'; bx.fillText(s * 2 + 1, 2 * px, y + PH + 12 * px);
       bx.textAlign = 'right'; bx.fillText(s * 2 + 2, PW * 2 - 2 * px, y + PH + 12 * px);
     }
@@ -299,7 +304,7 @@ function redraw() {
   backdrop(); prep(pad, ctx);
   ctx.save(); world(ctx); clipPages(ctx);
   for (const s of strokes) { const m = made(s); if (inView(m.b)) ctx.fill(m.path); }
-  if (cur) paint(ctx, cur);
+  if (cur && !cur.erase) paint(ctx, cur);
   ctx.restore();
   cost = performance.now() - t; snapV = null; where();
 }
@@ -382,6 +387,11 @@ function setAng(a) { ang = a; vx = Math.cos(2 * a); vy = Math.sin(2 * a); later(
 /* ---- pointer input: the Pencil draws, two fingers move and zoom ---- */
 function put(e, r) {
   const q = V.z > 2 ? 3 : 2, x = +(V.x + (e.clientX - r.left) / V.z).toFixed(q), y = +(V.y + (e.clientY - r.top) / V.z).toFixed(q), l = cur.p[cur.p.length - 1];
+  if (cur.erase) { // the eraser has no nib: it rubs from where it was to where it is
+    erase(cur.at || [x, y], [x, y]); cur.at = [x, y];
+    ring.hidden = false; ring.style.transform = `translate(${e.clientX - r.left}px,${e.clientY - r.top}px)`;
+    return;
+  }
   if (l && Math.hypot(x - l[0], y - l[1]) * V.z < .8 && Math.abs(turnBy(l[2], ang)) < .02) return;
   cur.p.push([x, y, +ang.toFixed(3)]);
   ctx.save(); world(ctx); clipPages(ctx); paint(ctx, cur, cur.p.length - 1); ctx.restore();
@@ -409,12 +419,12 @@ pad.addEventListener('pointerdown', e => {
   if (e.pointerType === 'pen') {
     penAt = Date.now(); S.hasPen = true;
     if (fingers.size) { fingers.clear(); grip = tap = null; }
-    if (cur && curType !== 'pen') cur = null;
+    if (cur && curType !== 'pen') drop();
     if (snapV || moving) { clearTimeout(settleT); redraw(); }
   } else if (e.pointerType === 'touch') {
     if ((cur && curType === 'pen') || Date.now() - penAt < 400) return; // a palm beside the Pencil
     fingers.set(e.pointerId, local(e, r));
-    if (fingers.size === 2) { if (cur) { cur = null; redraw(); } document.body.classList.remove('drawing'); tap = { at: Date.now(), n: 2 }; hold(); return; }
+    if (fingers.size === 2) { if (cur) { drop(); redraw(); } document.body.classList.remove('drawing'); tap = { at: Date.now(), n: 2 }; hold(); return; }
     if (fingers.size === 3 && tap) tap.n = 3;
     if (S.hasPen || fingers.size > 2) return;
   }
@@ -426,7 +436,8 @@ pad.addEventListener('pointerdown', e => {
   aim(e, true);
   ctx.fillStyle = getComputedStyle(pad).color;
   // the pen's size is a size on screen, whatever the zoom
-  cur = { w: +(S.size / V.z).toFixed(3), thin: Math.max(PENS[S.pen].thin, 1 / S.size), round: S.round, n: 1, p: [] };
+  cur = rubbing ? { erase: 1, base: strokes, hit: 0, at: null, p: [] }
+    : { w: +(S.size / V.z).toFixed(3), thin: Math.max(PENS[S.pen].thin, 1 / S.size), round: S.round, n: 1, p: [] };
   put(e, r);
 });
 pad.addEventListener('pointermove', e => {
@@ -460,10 +471,15 @@ for (const t of ['gesturestart', 'gesturechange']) document.addEventListener(t, 
 function end(e) {
   if (e.pointerId === curId) document.body.classList.remove('drawing');
   if (!cur || e.pointerId !== curId) return;
+  if (e.type === 'pointercancel' && curType === 'touch') { drop(); redraw(); return; }
   const s = cur; cur = null;
-  if (e.type === 'pointercancel' && curType === 'touch') { redraw(); return; }
   penAt = curType === 'pen' ? Date.now() : penAt;
-  commit(strokes.concat(s)); redraw();
+  if (!s.erase) commit(strokes.concat(s));
+  else { // one pass of the eraser is one step of undo
+    ring.hidden = true;
+    if (s.hit) { const left = strokes; strokes = s.base; commit(left); }
+  }
+  redraw();
 }
 pad.addEventListener('pointerup', end); pad.addEventListener('pointercancel', end);
 pad.addEventListener('touchstart', e => e.preventDefault(), { passive: false });
@@ -496,10 +512,64 @@ $('copy').onclick = () => {
   try { navigator.clipboard.writeText(t).then(() => { b.textContent = 'Copied'; clearTimeout(noteT); noteT = setTimeout(() => b.textContent = 'Copy view as SVG', 1500); }, fail); } catch (e) { fail(); }
 };
 
+/* ---- eraser: round, one size on screen, no nib. It removes the ink it touches and cuts a
+   stroke in two where it crosses. A cut stroke keeps its smoothed points (e: 1), so the ink
+   that is left does not move. One pass of the eraser is one step of undo. ---- */
+const RUB = 14, ring = $('ring'); let rubbing = false, drawT = 0;
+ring.style.width = ring.style.height = RUB * 2 + 'px'; ring.style.margin = -RUB + 'px';
+const dist = (p, a, b) => { // from point p to the line a-b
+  const vx = b[0] - a[0], vy = b[1] - a[1], l = vx * vx + vy * vy, t = l ? Math.max(0, Math.min(1, ((p[0] - a[0]) * vx + (p[1] - a[1]) * vy) / l)) : 0;
+  return Math.hypot(p[0] - a[0] - t * vx, p[1] - a[1] - t * vy);
+};
+const side = (a, b, c) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
+function touches(h, a, b, r) { // does the eraser, moving from a to b, reach the outline h?
+  let pos = 0, neg = 0;
+  for (let i = 0; i < h.length; i++) {
+    const v = h[i], w = h[(i + 1) % h.length], k = side(v, w, a);
+    if (k > 0) pos++; else if (k < 0) neg++;
+    if (side(a, b, v) * side(a, b, w) < 0 && k * side(v, w, b) < 0) return true;
+    if (Math.min(dist(a, v, w), dist(b, v, w), dist(v, a, b), dist(w, a, b)) < r) return true;
+  }
+  return h.length > 2 && (!pos || !neg); // a is inside the outline
+}
+function cut(s, f, a, b, r) { // the pieces of stroke s that the eraser leaves, or null if it missed
+  const n = f.p.length, gone = new Uint8Array(n), split = new Uint8Array(n); let any = 0;
+  for (let i = 0; i < n; i++) {
+    const p = f.p[i], o = f.p[i - 1];
+    if (dist(p, a, b) > r + s.w * .75 + (o ? Math.hypot(p[0] - o[0], p[1] - o[1]) : 0)) continue;
+    if (touches(hull(nib(p[0], p[1], p[2], s.w, s.thin, s.round)), a, b, r)) gone[i] = any = 1;
+    if (o && (gone[i] || gone[i - 1] || shapes(f, i).some(h => touches(h, a, b, r)))) split[i] = any = 1;
+  }
+  if (!any) return null;
+  const parts = []; let run = [];
+  for (let i = 0; i < n; i++) {
+    if ((gone[i] || split[i]) && run.length) { parts.push(run); run = []; }
+    if (!gone[i]) run.push([+f.p[i][0].toFixed(3), +f.p[i][1].toFixed(3), +f.p[i][2].toFixed(4)]);
+  }
+  if (run.length) parts.push(run);
+  return parts.map(p => ({ ...s, p, e: 1 }));
+}
+function erase(a, b) { // a and b in page units
+  const r = RUB / V.z, x0 = Math.min(a[0], b[0]) - r, y0 = Math.min(a[1], b[1]) - r, x1 = Math.max(a[0], b[0]) + r, y1 = Math.max(a[1], b[1]) + r;
+  let out = null;
+  strokes.forEach((s, i) => {
+    const m = made(s), parts = m.b[2] < x0 || m.b[0] > x1 || m.b[3] < y0 || m.b[1] > y1 ? null : cut(s, m.f, a, b, r);
+    if (parts) { out = out || strokes.slice(0, i); out.push(...parts); } else if (out) out.push(s);
+  });
+  if (!out) return;
+  strokes = out; cur.hit = 1;
+  if (!drawT) drawT = requestAnimationFrame(() => { drawT = 0; redraw(); });
+}
+function drop() { // give up the stroke, or the erasing, in hand
+  if (cur && cur.erase) { strokes = cur.base; ring.hidden = true; }
+  cur = null;
+}
+$('rub').onclick = () => { rubbing = !rubbing; sync(); };
+
 /* ---- controls ---- */
 $('pens').innerHTML = PENS.map((p, i) => `<button data-i="${i}"><canvas></canvas>${p.name}</button>`).join('');
 const minis = [...document.querySelectorAll('#pens canvas')];
-$('pens').onclick = e => { const b = e.target.closest('button'); if (b) { S.pen = +b.dataset.i; sync(); } };
+$('pens').onclick = e => { const b = e.target.closest('button'); if (b) { S.pen = +b.dataset.i; rubbing = false; sync(); } };
 $('modes').onclick = e => { const b = e.target.closest('button'); if (b) { S.mode = b.dataset.m; if (S.mode !== 'fix') S.lean = S.mode; if (S.mode === 'fix') setAng(-S.fix / DEG); sync(); } };
 $('size').oninput = e => { S.size = +e.target.value; sync(); };
 $('turn').oninput = e => { const v = +e.target.value; if (S.mode !== 'fix') setAng(ang - (v - S.off) / DEG); S.off = v; sync(); };
@@ -526,7 +596,7 @@ function sync() {
   $('box').className = S.layout;
   $('size').value = S.size; $('sizeV').textContent = S.size;
   const fix = S.mode === 'fix';
-  $('lock').setAttribute('aria-pressed', fix);
+  $('lock').setAttribute('aria-pressed', fix); $('rub').setAttribute('aria-pressed', rubbing);
   $('bow').setAttribute('d', fix ? 'M8 11V7a4 4 0 0 1 8 0v4' : 'M8 11V7a4 4 0 0 1 7.6-1.7');
   $('turn').value = S.off; $('turnV').textContent = S.off + '°'; $('turn').parentNode.className = fix ? 'off' : '';
   $('over').value = S.fix; $('overV').textContent = fix ? S.fix + '°' : 'Off'; $('over').parentNode.className = fix ? '' : 'off';
