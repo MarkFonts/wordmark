@@ -68,7 +68,7 @@ box-shadow:inset 0 1px 1px light-dark(#fffc,#fff5),inset 0 0 0 1px light-dark(#f
 body:not(.arrows) #back,body:not(.arrows) #fwd{display:none} /* the floating pair is a choice in the tools: Page arrows */
 #more[aria-expanded=true]{background:var(--ink);color:var(--paper)}
 #more svg{stroke-width:4}
-#deck{position:absolute;top:calc(env(safe-area-inset-top,0px) + 64px);left:max(12px,env(safe-area-inset-left,0px));width:min(480px,calc(100% - 24px));max-height:calc(100% - env(safe-area-inset-top,0px) - 76px);overflow-y:auto;display:grid;gap:8px;padding:12px;border-radius:24px;background:color-mix(in srgb,var(--paper) 72%,transparent)}
+#deck{position:absolute;top:calc(env(safe-area-inset-top,0px) + 64px);left:max(12px,env(safe-area-inset-left,0px));width:min(480px,calc(100% - 24px));max-height:calc(100% - env(safe-area-inset-top,0px) - 76px);overflow-y:auto;display:grid;gap:7px;padding:12px;border-radius:24px;background:color-mix(in srgb,var(--paper) 72%,transparent)}
 /* Where the buttons stand is a choice in the tools. place() in the script puts it on the body:
    at-top (the plain arrangement above), at-bottom, at-left or at-right. Until one is chosen
    they go in the Duo's pocket, else down the left of a wide screen, else along the top. */
@@ -116,6 +116,7 @@ body:not(.arrows) #back,body:not(.arrows) #fwd{display:none} /* the floating pai
 #sl label{display:block}
 #sl span{display:flex;justify-content:space-between}
 #acts{grid-template-columns:1fr 1fr}
+#sharep.all{grid-column:1/-1}
 #bar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,2.2fr);gap:6px}
 #bar button{min-height:calc(2.3em + 12px);padding:0 4px;line-height:1.15;border-radius:12px;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ink) 22%,transparent)}
 #bar svg{width:26px;height:26px;stroke-width:1.8}
@@ -186,7 +187,7 @@ input{display:block;width:100%;height:32px;margin:0;accent-color:var(--ink)}
   <div id="bar" role="group" aria-label="Where the buttons stand">
     <button data-b="left" aria-label="Buttons on the left"><svg viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="2.5"/><path d="M10 8v8"/></svg></button><button data-b="top" aria-label="Buttons along the top"><svg viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="2.5"/><path d="M10 7h4"/></svg></button><button data-b="bottom" aria-label="Buttons along the bottom"><svg viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="2.5"/><path d="M10 17h4"/></svg></button><button data-b="right" aria-label="Buttons on the right"><svg viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="2.5"/><path d="M14 8v8"/></svg></button><button id="arrows" aria-pressed="false">Page arrows</button>
   </div>
-  <div id="acts"><button id="copy">Copy view as SVG</button><button id="clear">Clear view</button><button id="saveb">Save sketchbook</button><button id="openb">Open sketchbook</button><button id="check">Screen check</button></div>
+  <div id="acts"><button id="copy">Copy view as SVG</button><button id="clear">Clear view</button><button id="sharep">Share page as SVG</button><button id="shares">Share spread as SVG</button><button id="saveb">Save sketchbook</button><button id="openb">Open sketchbook</button><button id="check">Screen check</button></div>
     <p id="kept"></p><input id="pick" type="file" accept=".json,application/json" aria-label="Sketchbook file">
     <textarea id="svgout" readonly hidden aria-label="SVG code"></textarea>
   </div>
@@ -512,6 +513,9 @@ function where() {
   $('where').textContent = !paged() ? z : S.fitted ? (one ? `Page ${n + 1}` : `Pages ${n * 2 + 1}–${n * 2 + 2}`) : `${one ? n + 1 : n * 2 + 1 + '–' + (n * 2 + 2)}, ${z}`;
   $('prev').disabled = $('back').disabled = n < 1;
   $('reset').disabled = S.fitted; // nothing to reset
+  const sp = $('sharep'), label = !paged() ? 'Share view as SVG' : one ? 'Share page as SVG' : 'Share pages as SVG';
+  if ((sp.dataset.t || sp.textContent) !== label) { clearTimeout(sp.sayT); sp.dataset.t = sp.textContent = label; }
+  sp.classList.toggle('all', !paged()); $('shares').hidden = !paged();
 }
 // the arrows turn one page on an upright screen and one spread on a wide one
 const here = () => goal ?? spot();
@@ -664,17 +668,19 @@ addEventListener('keydown', e => {
   if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); e.shiftKey ? step(future, past) : step(past, future); }
 });
 
-/* ---- copy as SVG: one path per stroke, overlaps kept. Takes what is in view.
+/* ---- SVG: one path per stroke, overlaps kept. Takes what is in view, or, given the box of a
+   page or a spread, what touches that: then the picture is the whole page at its real size
+   (96 units to the inch), with the ink where it sits on the paper.
    Where the eraser has shaved ink, the strokes before it sit in a group with a mask. ---- */
-function svg() {
-  const bb = [1e9, 1e9, -1e9, -1e9], n2 = v => v.toFixed(2);
+function svg(area) {
+  const bb = [1e9, 1e9, -1e9, -1e9], n2 = v => v.toFixed(2), on = area ? b => meets(b, area) : inView;
   const path = s => '<path d="' + s.p.map((_, i) => shapes(s, i).map(h => 'M' + h.map(v => {
     bb[0] = Math.min(bb[0], v[0]); bb[1] = Math.min(bb[1], v[1]); bb[2] = Math.max(bb[2], v[0]); bb[3] = Math.max(bb[3], v[1]);
     return n2(v[0]) + ' ' + n2(v[1]);
   }).join('L') + 'Z').join('')).join('') + '"/>\n';
   let body = '', masks = [], open = false;
   for (const s of strokes) {
-    if (!s.rub) { if (inView(made(s).b)) { body += path(made(s).f); open = false; } continue; }
+    if (!s.rub) { if (on(made(s).b)) { body += path(made(s).f); open = false; } continue; }
     if (!body || !meets(made(s).b, bb)) continue;
     const line = `<polyline points="${s.p.concat(s.p.length < 2 ? [[s.p[0][0] + .01, s.p[0][1]]] : []).map(q => n2(q[0]) + ',' + n2(q[1])).join(' ')}" stroke-width="${n2(s.r * 2)}"/>`;
     if (open) masks[masks.length - 1] += line; // passes one after another share a mask
@@ -682,7 +688,8 @@ function svg() {
   }
   const box = [bb[0], bb[1], bb[2] - bb[0], bb[3] - bb[1]].map(n => n.toFixed(1)), [x, y, w, h] = box;
   const defs = masks.length ? '<defs>\n' + masks.map((m, i) => `<mask id="rub${i + 1}" maskUnits="userSpaceOnUse" x="${x}" y="${y}" width="${w}" height="${h}"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#fff"/><g fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round">${m}</g></mask>\n`).join('') + '</defs>\n' : '';
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${box.join(' ')}">\n${defs}${body}</svg>`;
+  const size = area ? ` width="${(area[2] - area[0]) / 96}in" height="${(area[3] - area[1]) / 96}in"` : '';
+  return `<svg xmlns="http://www.w3.org/2000/svg"${size} viewBox="${area ? [area[0], area[1], area[2] - area[0], area[3] - area[1]].join(' ') : box.join(' ')}">\n${defs}${body}</svg>`;
 }
 let noteT;
 $('copy').onclick = () => {
@@ -836,13 +843,33 @@ const say = (b, t) => { const was = b.dataset.t || (b.dataset.t = b.textContent)
 $('saveb').onclick = async () => {
   const d = new Date(), two = n => String(n).padStart(2, '0'), b = $('saveb');
   const name = `Wordpad ${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())} ${two(d.getHours())}.${two(d.getMinutes())}.json`;
-  const file = new File([book()], name, { type: 'application/json' });
-  if ('standalone' in navigator) try { // iPhone and iPad: the share sheet, where Save to Files is
-    if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file] }); say(b, 'Done'); return; }
+  hand([new File([book()], name, { type: 'application/json' })], b);
+};
+async function hand(files, b) { // files leave by the share sheet on iPhone and iPad, where Save to Files is; elsewhere as downloads
+  if ('standalone' in navigator) try {
+    if (navigator.canShare && navigator.canShare({ files })) { await navigator.share({ files }); say(b, 'Done'); return; }
   } catch (e) { if (e.name === 'AbortError') return; } // the sheet was closed: nothing saved, nothing to say
-  const a = document.createElement('a'), url = URL.createObjectURL(file);
-  a.href = url; a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 30000);
+  for (const f of files) {
+    const a = document.createElement('a'), url = URL.createObjectURL(f);
+    a.href = url; a.download = f.name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 30000);
+  }
   say(b, 'Saved');
+}
+/* Share as SVG. In pages: the page in front, or its whole spread, each the real size of the
+   paper. With the spread in front, Share pages sends its two pages as two files (one, if the
+   other is bare). On the canvas there are no pages, so one button shares what is in view. */
+const pageBox = n => [(n % 2) * PW, (n >> 1) * PITCH, (n % 2) * PW + PW, (n >> 1) * PITCH + PH];
+const inked = box => strokes.some(s => !s.rub && (box ? meets(made(s).b, box) : inView(made(s).b)));
+const asSvg = (box, name) => new File([svg(box)], name + '.svg', { type: 'image/svg+xml' });
+$('sharep').onclick = () => {
+  const b = $('sharep'), n = spot();
+  const files = !paged() ? (inked() ? [asSvg(null, 'Wordpad')] : [])
+    : (single() ? [n] : [n * 2, n * 2 + 1]).filter(k => inked(pageBox(k))).map(k => asSvg(pageBox(k), 'Wordpad page ' + (k + 1)));
+  files.length ? hand(files, b) : say(b, 'Nothing here');
+};
+$('shares').onclick = () => {
+  const b = $('shares'), s = single() ? spot() >> 1 : spot(), box = [0, s * PITCH, PW * 2, s * PITCH + PH];
+  inked(box) ? hand([asSvg(box, `Wordpad pages ${s * 2 + 1}-${s * 2 + 2}`)], b) : say(b, 'Nothing here');
 };
 $('openb').onclick = () => { $('pick').value = ''; $('pick').click(); };
 $('pick').onchange = async e => {
@@ -864,7 +891,8 @@ async function stay() {
 }
 
 /* ---- controls ---- */
-$('pens').innerHTML = PENS.map((p, i) => `<button data-i="${i}"><canvas></canvas><span>${p.name}</span></button>`).join('');
+// a two-word pen name always breaks between its words, so the three contrasts read alike at any width
+$('pens').innerHTML = PENS.map((p, i) => `<button data-i="${i}"><canvas></canvas><span>${p.name.replace(' ', '<br>')}</span></button>`).join('');
 const minis = [...document.querySelectorAll('#pens canvas')];
 $('pens').onclick = e => { const b = e.target.closest('button'); if (b) { S.pen = +b.dataset.i; rubbing = false; sync(); } };
 $('modes').onclick = e => { const b = e.target.closest('button'); if (b) { S.mode = b.dataset.m; if (S.mode !== 'fix') S.lean = S.mode; if (S.mode === 'fix') setAng(-S.fix / DEG); sync(); } };
@@ -930,7 +958,7 @@ function sync() {
   $('turn').value = S.off; $('turnV').textContent = S.off + '°'; $('turn').parentNode.className = fix ? 'off' : '';
   $('over').value = S.fix; $('overV').textContent = fix ? S.fix + '°' : 'Off'; $('over').parentNode.className = fix ? '' : 'off';
   $('undo').disabled = !past.length; $('redo').disabled = !future.length;
-  $('clear').disabled = $('copy').disabled = $('saveb').disabled = !strokes.some(s => !s.rub);
+  $('clear').disabled = $('copy').disabled = $('saveb').disabled = $('sharep').disabled = $('shares').disabled = !strokes.some(s => !s.rub);
   $('openb').disabled = !loaded;
   if (strokes.length) $('hint').hidden = true;
   save(); later();
@@ -1032,6 +1060,11 @@ $('shut').onclick = hush;
 addEventListener('keydown', e => { if (e.key === 'Escape') hush(); });
 document.addEventListener('visibilitychange', () => { if (!document.hidden) ask(); });
 setInterval(ask, 3600000); setTimeout(ask, 3000);
+
+/* ---- offline: sw.js keeps a copy of the page and its files, so the PWA opens with no
+   connection. It never reloads the page: a new version still arrives only by the toast above,
+   or when the app is opened afresh. Nothing here listens for the worker changing. ---- */
+navigator.serviceWorker?.register('sw.js').catch(() => {});
 
 const ro = new ResizeObserver(() => { reach(); edge(); if (paged() && S.fitted) go(single() === S.one ? S.at || 0 : single() ? (S.at || 0) * 2 : (S.at || 0) >> 1); else redraw(); S.one = single(); });
 S.one = S.one ?? single(); sync(); ro.observe($('box')); loadArt();
